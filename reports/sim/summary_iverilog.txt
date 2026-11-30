@@ -1,0 +1,8 @@
+Regression  sim=iverilog  seed=1  date=2026-11-30T17:37:29-06:00
+host=vm  Icarus Verilog version 12.0 (stable) ()
+PASS  tb_alu                 TEST PASSED: tb_alu (20215 checks, seed 1)
+PASS  tb_imm_gen             TEST PASSED: tb_imm_gen (25020 checks, seed 1)
+PASS  tb_branch_cmp          TEST PASSED: tb_branch_cmp (20603 checks, seed 1)
+PASS  tb_regfile             TEST PASSED: tb_regfile (40198 checks, seed 1)
+PASS  tb_regfile_noreset     TEST PASSED: tb_regfile_noreset (40134 checks, seed 1)
+ALL TESTS PASSED

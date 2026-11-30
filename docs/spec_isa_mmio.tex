@@ -1,0 +1,276 @@
+% =====================================================================
+%  RV32I SoC with 2x2 INT8 MAC Accelerator
+%  ISA, Memory-Map and MMIO Specification  --  v1.0 (FROZEN)
+%  Milestone 1, item (i)
+%  Build: pdflatex spec_isa_mmio.tex  (run twice)
+% =====================================================================
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{hdr}{RGB}{31,58,95}
+\titleformat{\section}{\large\bfseries\color{hdr}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{hdr}}{\thesubsection}{0.5em}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=1.4em}
+\emergencystretch=2em
+\newcommand{\code}[1]{\texttt{#1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{hdr} RV32I SoC with a $2\times2$ INT8 MAC Accelerator\par}
+\vspace{2pt}
+{\large ISA, Memory-Map and MMIO Specification\par}
+\vspace{4pt}
+{\small Version 1.0 \quad$|$\quad \textbf{Frozen} 30 November 2026 \quad$|$\quad Milestone 1, item (i)\par}
+\end{center}
+
+\section{Purpose and authority}
+This document freezes the architectural contract that all RTL, testbenches,
+firmware, and synthesis constraints of the course baseline depend on. The course
+project specification (\code{course\_rv32i\_accelerator.tex}) remains the
+authority for scope; this document makes its interfaces precise. Any change
+after the freeze increments the version and is recorded in
+Section~\ref{sec:changes}.
+
+\section{Conformance statement}
+The core implements the unprivileged \textbf{RV32I Base Integer Instruction
+Set, Version 2.1} (RISC-V ISA Manual Vol.~I, ver.~20260120), with
+\code{XLEN}=32, little-endian, byte-addressed memory, and no extensions
+(Zicsr, Zifencei, Zicntr, M, C, A, and all others are excluded).
+
+\textbf{Deliberate deviation.} No privileged architecture is implemented. Every
+condition that RISC-V defines as a synchronous exception \emph{halts} the core
+with a sticky cause code (Section~\ref{sec:faults}) instead of trapping to a
+handler. Software therefore cannot recover from exceptions. The design is
+\emph{not} claimed to be RISC-V compliant; it is claimed to execute the RV32I
+instructions of Table~\ref{tab:isa} with RV32I~v2.1 semantics.
+
+\section{Supported instructions}
+\begin{table}[h]\small
+\caption{Instruction support (all 40 RV32I encodings).}\label{tab:isa}
+\begin{tabularx}{\textwidth}{@{}llL@{}}
+\toprule
+\textbf{Class} & \textbf{Instructions} & \textbf{Treatment} \\
+\midrule
+U-type     & \code{LUI}, \code{AUIPC} & Executed. \code{AUIPC} adds to the PC of the \code{AUIPC} itself. \\
+Jumps      & \code{JAL}, \code{JALR} & Executed. \code{JALR} target $=(rs1+imm)\,\&\,\sim1$; \code{rs1} is read before \code{rd} is written. \\
+Branches   & \code{BEQ BNE BLT BGE BLTU BGEU} & Executed. \\
+Loads      & \code{LB LH LW LBU LHU} & Executed; natural alignment required. \\
+Stores     & \code{SB SH SW} & Executed; natural alignment required. \\
+OP-IMM     & \code{ADDI SLTI SLTIU XORI ORI ANDI SLLI SRLI SRAI} & Executed. \code{SLTIU} compares unsigned against the \emph{sign-extended} immediate. \\
+OP         & \code{ADD SUB SLL SLT SLTU XOR SRL SRA OR AND} & Executed. Shift amount is \code{rs2[4:0]}. \\
+MISC-MEM   & \code{FENCE} (incl.\ \code{FENCE.TSO}, \code{PAUSE}) & No-op. Fields other than opcode and \code{funct3}=000 are ignored. \\
+SYSTEM     & \code{ECALL}, \code{EBREAK} & Halt with cause 11 / 3. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+HINT encodings (e.g.\ ALU operations with \code{rd}=\code{x0}) execute normally
+and have no architectural effect. Loads with \code{rd}=\code{x0} still perform the
+memory access, which is why MMIO reads must be side-effect-free.
+
+\subsection{Illegal-instruction definition}
+An instruction is \textbf{illegal} (cause 2) if any of the following holds:
+\begin{itemize}
+\item \code{instr[1:0]}$\neq$\code{11} (16-bit/compressed encodings; includes \code{0x0000\_0000}).
+\item \code{opcode} is not one of the eleven opcodes in Table~\ref{tab:isa}.
+\item \code{JALR} with \code{funct3}$\neq$\code{000}.
+\item Branch with \code{funct3}$\in\{$\code{010},\code{011}$\}$.
+\item Load with \code{funct3}$\in\{$\code{011},\code{110},\code{111}$\}$; store with \code{funct3}$\notin\{$\code{000},\code{001},\code{010}$\}$.
+\item \code{SLLI} with \code{instr[31:25]}$\neq$\code{0000000};
+      \code{SRLI/SRAI} with \code{instr[31:25]}$\notin\{$\code{0000000},\code{0100000}$\}$
+      (this includes \code{shamt[5]}=1, reserved in RV32I).
+\item OP with \code{funct7}$\notin\{$\code{0000000},\code{0100000}$\}$, or
+      \code{funct7}=\code{0100000} with \code{funct3}$\notin\{$\code{000},\code{101}$\}$.
+\item MISC-MEM with \code{funct3}$\neq$\code{000} (\code{FENCE.I} is excluded with Zifencei).
+\item SYSTEM other than exactly \code{0x0000\_0073} (\code{ECALL}) or
+      \code{0x0010\_0073} (\code{EBREAK}); all CSR, \code{MRET}, \code{WFI} encodings.
+\end{itemize}
+
+\section{Memory map}
+\begin{table}[h]\small
+\caption{System memory map (byte addresses).}\label{tab:map}
+\begin{tabularx}{\textwidth}{@{}lllL@{}}
+\toprule
+\textbf{Region} & \textbf{Range} & \textbf{Size} & \textbf{Access} \\
+\midrule
+IMEM        & \code{0x0000\_0000}--\code{0x0000\_0FFF} & 4 KiB & Fetch only. Loads/stores here are access faults. Reset PC = \code{0x0000\_0000}. \\
+DMEM        & \code{0x0001\_0000}--\code{0x0001\_0FFF} & 4 KiB & Load/store. \code{.data}, \code{.rodata}, \code{.bss}, stack; initial \code{sp}=\code{0x0001\_1000}. \\
+ACC         & \code{0x4000\_0000}--\code{0x4000\_00FF} & 256 B & Accelerator register bank (Section~\ref{sec:acc}). \\
+TEST        & \code{0x4000\_1000}--\code{0x4000\_10FF} & 256 B & Simulation-only test device (Section~\ref{sec:test}). \\
+Unmapped    & all other addresses & --- & Fetch: cause 1. Load: cause 5. Store: cause 7. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Decoding uses full 32-bit comparison against each region (no aliasing).
+Within ACC and TEST, offsets without a register read as zero and ignore writes
+(RAZ/WI); they do not fault.
+
+\section{Fault and halt model}\label{sec:faults}
+Cause codes reuse the RISC-V \code{mcause} exception numbering.
+\begin{table}[h]\small
+\caption{Fault causes, \code{fault\_tval} contents, and check priority (1 = highest).}\label{tab:faults}
+\begin{tabularx}{\textwidth}{@{}clLc@{}}
+\toprule
+\textbf{Code} & \textbf{Name} & \textbf{Condition / \code{fault\_tval}} & \textbf{Prio.} \\
+\midrule
+1  & Instruction access fault   & PC outside IMEM / the PC & 1 \\
+2  & Illegal instruction        & Section 3.1 / the instruction word & 2 \\
+3  & Breakpoint                 & \code{EBREAK} / the PC & 3 \\
+11 & Environment call           & \code{ECALL} / 0 & 3 \\
+0  & Instruction addr.\ misaligned & Taken branch, \code{JAL}, or \code{JALR} with target\code{[1:0]}$\neq$0 / the target & 4 \\
+4  & Load address misaligned    & \code{LH/LHU} with \code{addr[0]}=1; \code{LW} with \code{addr[1:0]}$\neq$0 / the address & 4 \\
+6  & Store address misaligned   & \code{SH} with \code{addr[0]}=1; \code{SW} with \code{addr[1:0]}$\neq$0 / the address & 4 \\
+5  & Load access fault          & Aligned load to unmapped or IMEM address / the address & 5 \\
+7  & Store access fault         & Aligned store to unmapped or IMEM address / the address & 5 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Precise halt.} The faulting instruction does not commit: no register
+write, no memory or MMIO write, no PC update. On that clock edge the core
+latches \code{halted}=1, \code{fault\_cause}, \code{fault\_pc} (PC of the
+faulting instruction), and \code{fault\_tval}. These remain stable until reset.
+While halted, \code{dmem\_we}=\code{dmem\_re}=0 and the PC is held.
+A misaligned \emph{not-taken} branch target is not a fault.
+
+\textbf{End-of-program convention.} Programs report pass/fail through
+\code{TEST\_STATUS} and then execute \code{ECALL}. The testbench treats a halt
+with cause 11 as a clean stop and any other cause as unexpected unless the test
+declares that cause as its expected outcome (fault-injection tests).
+
+\section{Core interface and timing}
+\begin{table}[h]\small
+\caption{\code{rv32i\_core} ports. All outputs are functions of the current
+architectural state and the current instruction (single-cycle datapath).}
+\begin{tabularx}{\textwidth}{@{}llcL@{}}
+\toprule
+\textbf{Port} & \textbf{Width} & \textbf{Dir} & \textbf{Meaning} \\
+\midrule
+\code{clk}, \code{rst\_n} & 1 & in & Clock; active-low reset (async assert, sync deassert at SoC top) \\
+\code{imem\_addr}  & 32 & out & Fetch byte address (= PC) \\
+\code{imem\_rdata} & 32 & in  & Instruction word, combinational read \\
+\code{imem\_err}   & 1  & in  & Fetch address outside IMEM \\
+\code{dmem\_addr}  & 32 & out & Data byte address (unaligned bits retained) \\
+\code{dmem\_wdata} & 32 & out & Store data, already shifted to its byte lanes \\
+\code{dmem\_be}    & 4  & out & Byte enables; bit $i$ = byte lane $i$ (\code{addr[1:0]}=$i$) \\
+\code{dmem\_we}    & 1  & out & Store request (sampled at rising edge) \\
+\code{dmem\_re}    & 1  & out & Load request (qualifies \code{dmem\_err}; reads have no side effects) \\
+\code{dmem\_rdata} & 32 & in  & Full aligned word, combinational; core does lane select and extension \\
+\code{dmem\_err}   & 1  & in  & Address unmapped or in IMEM, valid when \code{dmem\_re|dmem\_we} \\
+\code{halted}      & 1  & out & Sticky halt flag \\
+\code{fault\_cause}& 4  & out & Table~\ref{tab:faults} code (valid when halted) \\
+\code{fault\_pc}, \code{fault\_tval} & 32 & out & PC of faulting instruction; auxiliary value \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Cycle behavior.} In each cycle: PC $\to$ IMEM $\to$ decode $\to$ register
+read $\to$ ALU/address $\to$ DMEM/MMIO read $\to$ write-back. At the rising edge,
+PC, register file, and any memory/MMIO write update together. \code{dmem\_be}
+and \code{dmem\_we} are deasserted for misaligned or faulting stores; the
+address decoder additionally never writes an unmapped location.
+
+\section{Accelerator register bank}\label{sec:acc}
+Base \code{0x4000\_0000}. All registers are 32-bit; byte enables are honored.
+\begin{table}[h]\small
+\caption{Accelerator registers.}\label{tab:acc}
+\begin{tabularx}{\textwidth}{@{}lllL@{}}
+\toprule
+\textbf{Offset} & \textbf{Name} & \textbf{Access} & \textbf{Fields and reset value} \\
+\midrule
+\code{0x00} & \code{CTRL}   & W (reads 0) & bit0 \code{START}: writing 1 with \code{be[0]}=1 requests a transaction. Self-clearing. \\
+\code{0x04} & \code{STATUS} & R & bit0 \code{BUSY}, bit1 \code{DONE}, bit2 \code{ERR}; others 0. Reset \code{0x0}. \\
+\code{0x08} & \code{A}      & RW & \code{A00}[7:0], \code{A01}[15:8], \code{A10}[23:16], \code{A11}[31:24], signed INT8. Reset 0. \\
+\code{0x0C} & \code{B}      & RW & \code{B00}[7:0], \code{B01}[15:8], \code{B10}[23:16], \code{B11}[31:24], signed INT8. Reset 0. \\
+\code{0x10} & \code{C00}    & R  & signed INT32, $A_{00}B_{00}+A_{01}B_{10}$. Reset 0. \\
+\code{0x14} & \code{C01}    & R  & $A_{00}B_{01}+A_{01}B_{11}$ \\
+\code{0x18} & \code{C10}    & R  & $A_{10}B_{00}+A_{11}B_{10}$ \\
+\code{0x1C} & \code{C11}    & R  & $A_{10}B_{01}+A_{11}B_{11}$ \\
+\code{0x20} & \code{ID}     & R  & Constant \code{0xACC0\_0202} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Behavior.}
+\begin{itemize}
+\item A \code{START} is \emph{accepted} at a rising edge when the store commits and
+      \code{BUSY}=0. On acceptance: \code{BUSY}$\leftarrow$1, \code{DONE}$\leftarrow$0,
+      \code{ERR}$\leftarrow$0.
+\item \code{DONE}=1 and \code{BUSY}=0 no later than 4 cycles after acceptance. The
+      exact latency is fixed in the accelerator architecture and is documented
+      there; firmware must poll and must not assume it.
+\item \code{C00}--\code{C11} are valid when \code{DONE}=1 and stay stable until the next accepted \code{START}.
+\item While \code{BUSY}=1, writes to \code{A}, \code{B}, or \code{CTRL.START} are ignored and set \code{ERR}=1.
+\item Writes to read-only registers are ignored without setting \code{ERR}. Reads never change state.
+\item Bounds: $|A_{ik}B_{kj}|\le 2^{14}$, so $C_{ij}\in[-32512,\,32768]$; no overflow is possible in 32 bits.
+\end{itemize}
+
+\section{Simulation test device}\label{sec:test}
+Base \code{0x4000\_1000}; instantiated only in the simulation harness, outside the
+synthesis boundary.
+\begin{itemize}
+\item \code{+0x00 TEST\_STATUS} (RW): writing 1 means pass; any other nonzero value
+      is a fail code; writing 0 is ignored. The testbench reports and finishes on the
+      first nonzero write.
+\item \code{+0x04 CYCLE} (R): free-running 32-bit cycle count since reset release.
+      Used for software-versus-accelerator timing (Zicntr is excluded).
+\end{itemize}
+
+\section{Software environment and images}
+\begin{itemize}
+\item Toolchain: GNU \code{as}/\code{ld}/\code{objcopy}, \code{-march=rv32i -mabi=ilp32}.
+\item \code{crt0.S}: set \code{sp}=\code{0x0001\_1000}, zero \code{.bss}, call \code{main};
+      write \code{TEST\_STATUS} = 1 if \code{main} returns 0, else \code{0x8000\_0000|ret}; then \code{ECALL}.
+\item Linker script: \code{.text} in IMEM; \code{.rodata}, \code{.data}, \code{.bss} in DMEM
+      (IMEM is not load-accessible). \code{.data} initial values come from \code{dmem.hex}.
+\item Images \code{imem.hex}, \code{dmem.hex}: one 32-bit word per line in hexadecimal,
+      line $n$ = word at region base $+4n$, byte at the lowest address in bits [7:0].
+      Loaded with \code{\$readmemh}. Byte order is verified against a known instruction.
+\end{itemize}
+
+\section{Reset}
+Single active-low reset \code{rst\_n}: asserted asynchronously, released synchronously
+by a two-flop synchronizer in the SoC top. All state elements of the core and
+accelerator, including registers \code{x1}--\code{x31}, are reset to zero in the
+baseline. Removing register-file reset is reserved as an area optimization.
+
+\section{Synthesis boundary}
+Synthesized: \code{rv32i\_core}, the accelerator, the address decoder and read mux.
+Excluded: IMEM, DMEM, test device, testbench. Memory access times are budgeted as
+\code{set\_input\_delay}/\code{set\_output\_delay} on the core ports; the budget
+values are chosen in Milestone 1, item (v), and every reported clock period is
+stated together with them.
+
+\section{RTL conventions}
+\begin{itemize}
+\item SystemVerilog-2012, \code{`default\_nettype none} in every RTL file; one module per file; file name = module name.
+\item Prefixes: \code{rv32i\_} (core), \code{acc\_} (accelerator), \code{soc\_} (integration), \code{tb\_} (testbenches).
+\item \code{always\_ff} with nonblocking assignments for state; \code{always\_comb} with blocking assignments and a default for every output (no latches); one procedural driver per signal.
+\item Active-low signals end in \code{\_n}; register outputs end in \code{\_q}, next-state in \code{\_d}.
+\item Shared constants live in \code{rv32i\_pkg}.
+\end{itemize}
+
+\section{Change log}\label{sec:changes}
+\begin{tabularx}{\textwidth}{@{}llL@{}}
+\toprule
+\textbf{Version} & \textbf{Date} & \textbf{Change} \\
+\midrule
+1.0 & 2026-11-30 & Initial freeze. Adopts the memory map and register map proposed in the review appendix of the course specification, plus byte-enable, RAZ/WI, fault-code (\code{mcause} numbering), \code{fault\_tval}, ECALL end-of-program, and reset decisions. \\
+\bottomrule
+\end{tabularx}
+
+\end{document}

@@ -1,0 +1,4 @@
+[0] seed = 1
+RESET_REGS = 0
+TEST PASSED: tb_regfile_noreset (40134 checks, seed 1)
+tb/tb_util.svh:49: $finish called at 200767000 (1ps)

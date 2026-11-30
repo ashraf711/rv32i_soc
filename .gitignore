@@ -1,0 +1,12 @@
+build/
+build_*.out
+*.vcd
+*.vpd
+*.fsdb
+ucli.key
+csrc/
+simv*
+*.aux
+*.log
+!reports/sim/*.log
+*.out

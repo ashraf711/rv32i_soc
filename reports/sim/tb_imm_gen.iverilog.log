@@ -1,0 +1,3 @@
+[0] seed = 1
+TEST PASSED: tb_imm_gen (25020 checks, seed 1)
+tb/tb_util.svh:49: $finish called at 25020000 (1ps)
