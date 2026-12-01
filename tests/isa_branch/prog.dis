@@ -1,0 +1,85 @@
+
+../tests/isa_branch/prog.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	80000437          	lui	x8,0x80000
+   4:	800004b7          	lui	x9,0x80000
+   8:	fff48493          	addi	x9,x9,-1 # 7fffffff <__stack_top+0x7ffeefff>
+   c:	fff00913          	addi	x18,x0,-1
+  10:	00100993          	addi	x19,x0,1
+  14:	00100a13          	addi	x20,x0,1
+  18:	00100193          	addi	x3,x0,1
+  1c:	01498463          	beq	x19,x20,24 <_start+0x24>
+  20:	0f40006f          	jal	x0,114 <test_fail>
+  24:	00200193          	addi	x3,x0,2
+  28:	0f298663          	beq	x19,x18,114 <test_fail>
+  2c:	00300193          	addi	x3,x0,3
+  30:	01299463          	bne	x19,x18,38 <_start+0x38>
+  34:	0e00006f          	jal	x0,114 <test_fail>
+  38:	00400193          	addi	x3,x0,4
+  3c:	0d499c63          	bne	x19,x20,114 <test_fail>
+  40:	00500193          	addi	x3,x0,5
+  44:	00944463          	blt	x8,x9,4c <_start+0x4c>
+  48:	0cc0006f          	jal	x0,114 <test_fail>
+  4c:	00600193          	addi	x3,x0,6
+  50:	0c84c263          	blt	x9,x8,114 <test_fail>
+  54:	00700193          	addi	x3,x0,7
+  58:	01394463          	blt	x18,x19,60 <_start+0x60>
+  5c:	0b80006f          	jal	x0,114 <test_fail>
+  60:	00800193          	addi	x3,x0,8
+  64:	0b49c863          	blt	x19,x20,114 <test_fail>
+  68:	00900193          	addi	x3,x0,9
+  6c:	0084d463          	bge	x9,x8,74 <_start+0x74>
+  70:	0a40006f          	jal	x0,114 <test_fail>
+  74:	00a00193          	addi	x3,x0,10
+  78:	0149d463          	bge	x19,x20,80 <_start+0x80>
+  7c:	0980006f          	jal	x0,114 <test_fail>
+  80:	00b00193          	addi	x3,x0,11
+  84:	09395863          	bge	x18,x19,114 <test_fail>
+  88:	00c00193          	addi	x3,x0,12
+  8c:	0129e463          	bltu	x19,x18,94 <_start+0x94>
+  90:	0840006f          	jal	x0,114 <test_fail>
+  94:	00d00193          	addi	x3,x0,13
+  98:	07396e63          	bltu	x18,x19,114 <test_fail>
+  9c:	00e00193          	addi	x3,x0,14
+  a0:	0749ea63          	bltu	x19,x20,114 <test_fail>
+  a4:	00f00193          	addi	x3,x0,15
+  a8:	01397463          	bgeu	x18,x19,b0 <_start+0xb0>
+  ac:	0680006f          	jal	x0,114 <test_fail>
+  b0:	01000193          	addi	x3,x0,16
+  b4:	00947463          	bgeu	x8,x9,bc <_start+0xbc>
+  b8:	05c0006f          	jal	x0,114 <test_fail>
+  bc:	01100193          	addi	x3,x0,17
+  c0:	05307a63          	bgeu	x0,x19,114 <test_fail>
+  c4:	01200193          	addi	x3,x0,18
+  c8:	00007463          	bgeu	x0,x0,d0 <_start+0xd0>
+  cc:	0480006f          	jal	x0,114 <test_fail>
+  d0:	00000293          	addi	x5,x0,0
+  d4:	00a00313          	addi	x6,x0,10
+
+000000d8 <loop>:
+  d8:	006282b3          	add	x5,x5,x6
+  dc:	fff30313          	addi	x6,x6,-1
+  e0:	fe031ce3          	bne	x6,x0,d8 <loop>
+  e4:	01400193          	addi	x3,x0,20
+  e8:	03700f93          	addi	x31,x0,55
+  ec:	03f29463          	bne	x5,x31,114 <test_fail>
+  f0:	01500193          	addi	x3,x0,21
+  f4:	01300363          	beq	x0,x19,fa <loop+0x22>
+  f8:	01600193          	addi	x3,x0,22
+  fc:	00000f93          	addi	x31,x0,0
+ 100:	01f01a63          	bne	x0,x31,114 <test_fail>
+ 104:	400012b7          	lui	x5,0x40001
+ 108:	00100313          	addi	x6,x0,1
+ 10c:	0062a023          	sw	x6,0(x5) # 40001000 <__stack_top+0x3fff0000>
+ 110:	00000073          	ecall
+
+00000114 <test_fail>:
+ 114:	400012b7          	lui	x5,0x40001
+ 118:	bad00337          	lui	x6,0xbad00
+ 11c:	00336333          	or	x6,x6,x3
+ 120:	0062a023          	sw	x6,0(x5) # 40001000 <__stack_top+0x3fff0000>
+ 124:	00000073          	ecall

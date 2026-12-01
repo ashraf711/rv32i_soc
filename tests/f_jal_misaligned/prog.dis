@@ -1,0 +1,17 @@
+
+../tests/f_jal_misaligned/prog.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	5a5a6537          	lui	x10,0x5a5a6
+   4:	a5a50513          	addi	x10,x10,-1446 # 5a5a5a5a <__stack_top+0x5a594a5a>
+   8:	000103b7          	lui	x7,0x10
+   c:	00a3a023          	sw	x10,0(x7) # 10000 <__bss_end>
+  10:	006000ef          	jal	x1,16 <_start+0x16>
+  14:	deadc537          	lui	x10,0xdeadc
+  18:	eef50513          	addi	x10,x10,-273 # deadbeef <__stack_top+0xdeacaeef>
+  1c:	400012b7          	lui	x5,0x40001
+  20:	00a2a023          	sw	x10,0(x5) # 40001000 <__stack_top+0x3fff0000>
+  24:	00000073          	ecall

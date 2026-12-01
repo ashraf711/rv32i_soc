@@ -1,0 +1,12 @@
+lint clean: rv32i_alu
+lint clean: rv32i_branch_cmp
+lint clean: rv32i_imm_gen
+lint clean: rv32i_regfile
+lint clean: rv32i_decoder
+lint clean: rv32i_lsu
+lint clean: rv32i_core
+lint clean: acc_mac_pe
+lint clean: acc_mac_array
+lint clean: acc_top
+lint clean: soc_addr_decoder
+lint clean: soc_top

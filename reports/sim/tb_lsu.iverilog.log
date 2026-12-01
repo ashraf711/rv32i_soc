@@ -1,0 +1,3 @@
+[0] seed = 1
+TEST PASSED: tb_lsu (62005 checks, seed 1)
+tb/tb_util.svh:49: $finish called at 30004000 (1ps)

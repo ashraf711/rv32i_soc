@@ -1,0 +1,5 @@
+[0] seed = 1
+WARNING: tb/tb_decoder.sv:53: $readmemh(/home/claude/rv32i_soc/tests/vectors/decoder_vectors.hex): Not enough words in the file for the requested range [0:65535].
+loaded 26774 vectors from /home/claude/rv32i_soc/tests/vectors/decoder_vectors.hex
+TEST PASSED: tb_decoder (41948 checks, seed 1)
+tb/tb_util.svh:49: $finish called at 26774000 (1ps)

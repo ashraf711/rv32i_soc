@@ -86,6 +86,15 @@ package rv32i_pkg;
   } imm_sel_e;
 
   // ------------------------------------------------------------------
+  // Write-back source select
+  // ------------------------------------------------------------------
+  typedef enum logic [1:0] {
+    WB_ALU = 2'd0,   // ALU result (OP, OP-IMM, LUI, AUIPC)
+    WB_MEM = 2'd1,   // aligned/extended load data
+    WB_PC4 = 2'd2    // link address (JAL, JALR)
+  } wb_sel_e;
+
+  // ------------------------------------------------------------------
   // Fault causes (RISC-V mcause exception numbering), spec Table 3
   // ------------------------------------------------------------------
   localparam logic [3:0] CAUSE_INSTR_MISALIGNED = 4'd0;
@@ -122,6 +131,12 @@ package rv32i_pkg;
   localparam logic [7:0] ACC_C11    = 8'h1C;
   localparam logic [7:0] ACC_ID_OFF = 8'h20;
   localparam logic [31:0] ACC_ID_VALUE = 32'hACC0_0202;
+
+  // Simulation test-device offsets (spec v1.1, sec. 8)
+  localparam logic [7:0] TEST_STATUS_OFF  = 8'h00;
+  localparam logic [7:0] TEST_CYCLE_OFF   = 8'h04;
+  localparam logic [7:0] TEST_CONSOLE_OFF = 8'h08;
+  localparam logic [7:0] TEST_VALUE_OFF   = 8'h0C;
 
 endpackage
 /* verilator lint_on UNUSEDPARAM */

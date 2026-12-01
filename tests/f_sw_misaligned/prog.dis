@@ -1,0 +1,19 @@
+
+../tests/f_sw_misaligned/prog.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	5a5a6537          	lui	x10,0x5a5a6
+   4:	a5a50513          	addi	x10,x10,-1446 # 5a5a5a5a <__stack_top+0x5a594a5a>
+   8:	000103b7          	lui	x7,0x10
+   c:	00a3a023          	sw	x10,0(x7) # 10000 <__bss_end>
+  10:	000102b7          	lui	x5,0x10
+  14:	fff00313          	addi	x6,x0,-1
+  18:	0062a323          	sw	x6,6(x5) # 10006 <__bss_end+0x6>
+  1c:	deadc537          	lui	x10,0xdeadc
+  20:	eef50513          	addi	x10,x10,-273 # deadbeef <__stack_top+0xdeacaeef>
+  24:	400012b7          	lui	x5,0x40001
+  28:	00a2a023          	sw	x10,0(x5) # 40001000 <__stack_top+0x3fff0000>
+  2c:	00000073          	ecall

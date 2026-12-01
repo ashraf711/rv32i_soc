@@ -1,0 +1,152 @@
+
+../tests/acc_basic/prog.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	40000437          	lui	x8,0x40000
+   4:	02042283          	lw	x5,32(x8) # 40000020 <__stack_top+0x3ffef020>
+   8:	00100193          	addi	x3,x0,1
+   c:	acc00fb7          	lui	x31,0xacc00
+  10:	202f8f93          	addi	x31,x31,514 # acc00202 <__stack_top+0xacbef202>
+  14:	21f29663          	bne	x5,x31,220 <test_fail>
+  18:	02442283          	lw	x5,36(x8)
+  1c:	00200193          	addi	x3,x0,2
+  20:	00000f93          	addi	x31,x0,0
+  24:	1ff29e63          	bne	x5,x31,220 <test_fail>
+  28:	00042283          	lw	x5,0(x8)
+  2c:	00300193          	addi	x3,x0,3
+  30:	00000f93          	addi	x31,x0,0
+  34:	1ff29663          	bne	x5,x31,220 <test_fail>
+  38:	02245283          	lhu	x5,34(x8)
+  3c:	00400193          	addi	x3,x0,4
+  40:	0000bfb7          	lui	x31,0xb
+  44:	cc0f8f93          	addi	x31,x31,-832 # acc0 <test_fail+0xaaa0>
+  48:	1df29c63          	bne	x5,x31,220 <test_fail>
+  4c:	02140283          	lb	x5,33(x8)
+  50:	00500193          	addi	x3,x0,5
+  54:	00200f93          	addi	x31,x0,2
+  58:	1df29463          	bne	x5,x31,220 <test_fail>
+  5c:	040302b7          	lui	x5,0x4030
+  60:	20128293          	addi	x5,x5,513 # 4030201 <__stack_top+0x401f201>
+  64:	00542423          	sw	x5,8(x8)
+  68:	080702b7          	lui	x5,0x8070
+  6c:	60528293          	addi	x5,x5,1541 # 8070605 <__stack_top+0x805f605>
+  70:	00542623          	sw	x5,12(x8)
+  74:	00100313          	addi	x6,x0,1
+  78:	00642023          	sw	x6,0(x8)
+  7c:	00442383          	lw	x7,4(x8)
+  80:	00a00193          	addi	x3,x0,10
+  84:	00100f93          	addi	x31,x0,1
+  88:	19f39c63          	bne	x7,x31,220 <test_fail>
+  8c:	00442383          	lw	x7,4(x8)
+  90:	00b00193          	addi	x3,x0,11
+  94:	00200f93          	addi	x31,x0,2
+  98:	19f39463          	bne	x7,x31,220 <test_fail>
+  9c:	01042283          	lw	x5,16(x8)
+  a0:	00c00193          	addi	x3,x0,12
+  a4:	01300f93          	addi	x31,x0,19
+  a8:	17f29c63          	bne	x5,x31,220 <test_fail>
+  ac:	01442283          	lw	x5,20(x8)
+  b0:	00d00193          	addi	x3,x0,13
+  b4:	01600f93          	addi	x31,x0,22
+  b8:	17f29463          	bne	x5,x31,220 <test_fail>
+  bc:	01842283          	lw	x5,24(x8)
+  c0:	00e00193          	addi	x3,x0,14
+  c4:	02b00f93          	addi	x31,x0,43
+  c8:	15f29c63          	bne	x5,x31,220 <test_fail>
+  cc:	01c42283          	lw	x5,28(x8)
+  d0:	00f00193          	addi	x3,x0,15
+  d4:	03200f93          	addi	x31,x0,50
+  d8:	15f29463          	bne	x5,x31,220 <test_fail>
+  dc:	00042423          	sw	x0,8(x8)
+  e0:	f8000293          	addi	x5,x0,-128
+  e4:	00540423          	sb	x5,8(x8)
+  e8:	005405a3          	sb	x5,11(x8)
+  ec:	00842303          	lw	x6,8(x8)
+  f0:	01400193          	addi	x3,x0,20
+  f4:	80000fb7          	lui	x31,0x80000
+  f8:	080f8f93          	addi	x31,x31,128 # 80000080 <__stack_top+0x7ffef080>
+  fc:	13f31263          	bne	x6,x31,220 <test_fail>
+ 100:	808082b7          	lui	x5,0x80808
+ 104:	08028293          	addi	x5,x5,128 # 80808080 <__stack_top+0x807f7080>
+ 108:	00542623          	sw	x5,12(x8)
+ 10c:	00100313          	addi	x6,x0,1
+ 110:	00642023          	sw	x6,0(x8)
+ 114:	00042423          	sw	x0,8(x8)
+ 118:	00442383          	lw	x7,4(x8)
+ 11c:	01500193          	addi	x3,x0,21
+ 120:	00500f93          	addi	x31,x0,5
+ 124:	0ff39e63          	bne	x7,x31,220 <test_fail>
+ 128:	00842303          	lw	x6,8(x8)
+ 12c:	01600193          	addi	x3,x0,22
+ 130:	80000fb7          	lui	x31,0x80000
+ 134:	080f8f93          	addi	x31,x31,128 # 80000080 <__stack_top+0x7ffef080>
+ 138:	0ff31463          	bne	x6,x31,220 <test_fail>
+ 13c:	01042283          	lw	x5,16(x8)
+ 140:	01700193          	addi	x3,x0,23
+ 144:	00004fb7          	lui	x31,0x4
+ 148:	0df29c63          	bne	x5,x31,220 <test_fail>
+ 14c:	01442283          	lw	x5,20(x8)
+ 150:	01800193          	addi	x3,x0,24
+ 154:	00004fb7          	lui	x31,0x4
+ 158:	0df29463          	bne	x5,x31,220 <test_fail>
+ 15c:	01842283          	lw	x5,24(x8)
+ 160:	01900193          	addi	x3,x0,25
+ 164:	00004fb7          	lui	x31,0x4
+ 168:	0bf29c63          	bne	x5,x31,220 <test_fail>
+ 16c:	01c42283          	lw	x5,28(x8)
+ 170:	01a00193          	addi	x3,x0,26
+ 174:	00004fb7          	lui	x31,0x4
+ 178:	0bf29463          	bne	x5,x31,220 <test_fail>
+ 17c:	00442383          	lw	x7,4(x8)
+ 180:	01b00193          	addi	x3,x0,27
+ 184:	00600f93          	addi	x31,x0,6
+ 188:	09f39c63          	bne	x7,x31,220 <test_fail>
+ 18c:	808082b7          	lui	x5,0x80808
+ 190:	08028293          	addi	x5,x5,128 # 80808080 <__stack_top+0x807f7080>
+ 194:	00542423          	sw	x5,8(x8)
+ 198:	00100313          	addi	x6,x0,1
+ 19c:	00642023          	sw	x6,0(x8)
+
+000001a0 <poll>:
+ 1a0:	00442383          	lw	x7,4(x8)
+ 1a4:	0023fe13          	andi	x28,x7,2
+ 1a8:	fe0e0ce3          	beq	x28,x0,1a0 <poll>
+ 1ac:	01e00193          	addi	x3,x0,30
+ 1b0:	00200f93          	addi	x31,x0,2
+ 1b4:	07f39663          	bne	x7,x31,220 <test_fail>
+ 1b8:	01042283          	lw	x5,16(x8)
+ 1bc:	01f00193          	addi	x3,x0,31
+ 1c0:	00008fb7          	lui	x31,0x8
+ 1c4:	05f29e63          	bne	x5,x31,220 <test_fail>
+ 1c8:	01c42283          	lw	x5,28(x8)
+ 1cc:	02000193          	addi	x3,x0,32
+ 1d0:	00008fb7          	lui	x31,0x8
+ 1d4:	05f29663          	bne	x5,x31,220 <test_fail>
+ 1d8:	7f7f82b7          	lui	x5,0x7f7f8
+ 1dc:	f7f28293          	addi	x5,x5,-129 # 7f7f7f7f <__stack_top+0x7f7e6f7f>
+ 1e0:	00542423          	sw	x5,8(x8)
+ 1e4:	00642023          	sw	x6,0(x8)
+ 1e8:	00642023          	sw	x6,0(x8)
+ 1ec:	00442383          	lw	x7,4(x8)
+ 1f0:	02800193          	addi	x3,x0,40
+ 1f4:	00500f93          	addi	x31,x0,5
+ 1f8:	03f39463          	bne	x7,x31,220 <test_fail>
+ 1fc:	01042283          	lw	x5,16(x8)
+ 200:	02900193          	addi	x3,x0,41
+ 204:	ffff8fb7          	lui	x31,0xffff8
+ 208:	100f8f93          	addi	x31,x31,256 # ffff8100 <__stack_top+0xfffe7100>
+ 20c:	01f29a63          	bne	x5,x31,220 <test_fail>
+ 210:	400012b7          	lui	x5,0x40001
+ 214:	00100313          	addi	x6,x0,1
+ 218:	0062a023          	sw	x6,0(x5) # 40001000 <__stack_top+0x3fff0000>
+ 21c:	00000073          	ecall
+
+00000220 <test_fail>:
+ 220:	400012b7          	lui	x5,0x40001
+ 224:	bad00337          	lui	x6,0xbad00
+ 228:	00336333          	or	x6,x6,x3
+ 22c:	0062a023          	sw	x6,0(x5) # 40001000 <__stack_top+0x3fff0000>
+ 230:	00000073          	ecall

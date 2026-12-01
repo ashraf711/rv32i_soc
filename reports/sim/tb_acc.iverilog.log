@@ -1,0 +1,5 @@
+[0] seed = 1
+WARNING: tb/tb_acc.sv:134: $readmemh(/home/claude/rv32i_soc/tests/vectors/acc_vectors.hex): Not enough words in the file for the requested range [0:4095].
+loaded 2008 golden vectors from /home/claude/rv32i_soc/tests/vectors/acc_vectors.hex
+TEST PASSED: tb_acc (36195 checks, seed 1)
+tb/tb_util.svh:49: $finish called at 241157000 (1ps)

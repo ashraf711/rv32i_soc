@@ -1,0 +1,6 @@
+[0] seed = 1
+----------------------------------------------------------------
+cycles=18513 retired=18510 halted=1 cause=11 fault_pc=00000044 tval=00000000
+TEST_STATUS=00000001 (written=1)
+TEST PASSED: tb_soc (37034 checks, seed 1)
+tb/tb_util.svh:49: $finish called at 185170000 (1ps)
