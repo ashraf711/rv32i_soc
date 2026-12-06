@@ -1,0 +1,76 @@
+ 
+****************************************
+Report : area
+Design : soc_top
+Version: V-2023.12-SP5
+Date   : Sun Dec  6 14:14:20 2026
+****************************************
+
+Library(s) Used:
+
+    saed90nm_max (File: /apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_max.db)
+
+Number of ports:                         2844
+Number of nets:                         18795
+Number of cells:                        15877
+Number of combinational cells:          14526
+Number of sequential cells:              1291
+Number of macros/black boxes:               0
+Number of buf/inv:                       6611
+Number of references:                      13
+
+Combinational area:             123271.373919
+Buf/Inv area:                    46651.392574
+Noncombinational area:           41863.680752
+Macro/Black Box area:                0.000000
+Net Interconnect area:           10567.055904
+
+Total cell area:                165135.054671
+Total area:                     175702.110575
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area              Local cell area
+                                  --------------------  ------------------------------- 
+Hierarchical cell                 Absolute     Percent  Combi-       Noncombi-   Black-
+                                  Total        Total    national     national    boxes   Design
+--------------------------------  -----------  -------  -----------  ----------  ------  --------------------------------------------
+soc_top                           165135.0547    100.0    2207.2320     64.5120  0.0000  soc_top
+u_acc                              31068.0580     18.8    3817.2672   2198.9376  0.0000  acc_top
+u_acc/u_array                      25051.8531     15.2      22.1184      0.0000  0.0000  acc_mac_array_N2_ACC_W32
+u_acc/u_array/g_row[0].g_col[0].u_pe   6232.7809     3.8    597.1968  1032.1920  0.0000  acc_mac_pe_ACC_W32_3
+u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2   2195.2512     1.3   2195.2512     0.0000 0.0000 acc_mac_pe_ACC_W32_3_DW01_add_3
+u_acc/u_array/g_row[0].g_col[0].u_pe/mult_32   2408.1408     1.5   2064.3840     0.0000 0.0000 acc_mac_pe_ACC_W32_3_DW02_mult_0
+u_acc/u_array/g_row[0].g_col[0].u_pe/mult_32/FS_1    343.7568     0.2    343.7568     0.0000 0.0000 acc_mac_pe_ACC_W32_3_DW01_add_2
+u_acc/u_array/g_row[0].g_col[1].u_pe   6270.5665     3.8    597.1968  1032.1920  0.0000  acc_mac_pe_ACC_W32_2
+u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2   2212.7616     1.3   2212.7616     0.0000 0.0000 acc_mac_pe_ACC_W32_2_DW01_add_3
+u_acc/u_array/g_row[0].g_col[1].u_pe/mult_32   2428.4160     1.5   2082.8160     0.0000 0.0000 acc_mac_pe_ACC_W32_2_DW02_mult_0_DW02_mult_1
+u_acc/u_array/g_row[0].g_col[1].u_pe/mult_32/FS_1    345.6000     0.2    345.6000     0.0000 0.0000 acc_mac_pe_ACC_W32_2_DW01_add_2
+u_acc/u_array/g_row[1].g_col[0].u_pe   6261.3505     3.8    597.1968  1032.1920  0.0000  acc_mac_pe_ACC_W32_1
+u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2   2218.2912     1.3   2218.2912     0.0000 0.0000 acc_mac_pe_ACC_W32_1_DW01_add_3
+u_acc/u_array/g_row[1].g_col[0].u_pe/mult_32   2413.6704     1.5   2069.9136     0.0000 0.0000 acc_mac_pe_ACC_W32_1_DW02_mult_0_DW02_mult_2
+u_acc/u_array/g_row[1].g_col[0].u_pe/mult_32/FS_1    343.7568     0.2    343.7568     0.0000 0.0000 acc_mac_pe_ACC_W32_1_DW01_add_2
+u_acc/u_array/g_row[1].g_col[1].u_pe   6265.0369     3.8    597.1968  1032.1920  0.0000  acc_mac_pe_ACC_W32_0
+u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2   2218.2912     1.3   2218.2912     0.0000 0.0000 acc_mac_pe_ACC_W32_0_DW01_add_3
+u_acc/u_array/g_row[1].g_col[1].u_pe/mult_32   2417.3568     1.5   2069.9136     0.0000 0.0000 acc_mac_pe_ACC_W32_0_DW02_mult_0_DW02_mult_3
+u_acc/u_array/g_row[1].g_col[1].u_pe/mult_32/FS_1    347.4432     0.2    347.4432     0.0000 0.0000 acc_mac_pe_ACC_W32_0_DW01_add_2
+u_core                            131276.3919     79.5    9226.1376   3326.0545  0.0000  rv32i_core_1
+u_core/add_134                       981.5040      0.6     981.5040      0.0000  0.0000  rv32i_core_1_DW01_add_3
+u_core/add_135                      2072.6784      1.3    2072.6784      0.0000  0.0000  rv32i_core_1_DW01_add_2
+u_core/u_alu                       20997.7347     12.7    5219.9425      0.0000  0.0000  rv32i_alu
+u_core/u_alu/add_1_root_add_37_2    5041.1521      3.1    5041.1521      0.0000  0.0000  rv32i_alu_DW01_add_4
+u_core/u_alu/sll_50                 2231.1936      1.4    2231.1936      0.0000  0.0000  rv32i_alu_DW01_ash_0_DW01_ash_1
+u_core/u_alu/sra_52                 4213.5553      2.6    4213.5553      0.0000  0.0000  rv32i_alu_DW_rash_2
+u_core/u_alu/srl_51                 4291.8913      2.6    4291.8913      0.0000  0.0000  rv32i_alu_DW_rash_6
+u_core/u_branch_cmp                 2794.2912      1.7    1152.9216      0.0000  0.0000  rv32i_branch_cmp
+u_core/u_branch_cmp/r57             1641.3696      1.0    1641.3696      0.0000  0.0000  rv32i_branch_cmp_DW01_cmp6_1
+u_core/u_decoder                    1153.8432      0.7    1153.8432      0.0000  0.0000  rv32i_decoder
+u_core/u_imm_gen                     550.1952      0.3     550.1952      0.0000  0.0000  rv32i_imm_gen
+u_core/u_lsu                        1927.9872      1.2    1927.9872      0.0000  0.0000  rv32i_lsu
+u_core/u_regfile                   88245.9657     53.4   56100.5571  32145.4086  0.0000  rv32i_regfile_1
+u_decode                             518.8608      0.3     518.8608      0.0000  0.0000  soc_addr_decoder
+--------------------------------  -----------  -------  -----------  ----------  ------  --------------------------------------------
+Total                                                   123271.3739  41863.6808  0.0000
+
+1

@@ -26,6 +26,7 @@
 #   make par                                4 IC Compiler place & route -> build/icc-par
 #   make gls_par                            5 post-P&R gate-level simulation
 #   make power [POWER_TEST=fw_acc]          6 PrimeTime PX power      -> build/pt-pwr
+#   make power_icc                          6' fallback: power in ICC if pt_shell fails
 #   make impl_all                           steps 1-6 in order for soc_top
 #   make syn_all                            synthesize soc_top, rv32i_core, acc_top
 #   make sweep DESIGN=soc_top PERIODS="12 10 8 6"   clock-period sweep
@@ -106,7 +107,7 @@ else
 endif
 
 .PHONY: compile sim unit prog programs random all_tests sw vectors lint syn syn_all fm gls_syn par gls_par \
-        power impl_all sweep clean clean_impl
+        power power_icc impl_all sweep clean clean_impl
 
 # ---------------------------------------------------------------------
 # Simulation
@@ -173,13 +174,16 @@ lint:
 DESIGN     ?= soc_top
 CLK_NS     ?= 10.0
 POWER_TEST ?= fw_acc
+# PrimeTime on RHEL 9 (blackhawk) loads an older libk5crypto and fails with
+# "undefined symbol: krb5int_c_deprecated_enctype"; preloading the system copy fixes it.
+PT_ENV     ?= $(if $(wildcard /lib64/libk5crypto.so.3),LD_PRELOAD=/lib64/libk5crypto.so.3)
 PERIODS    ?= 12 10 8 7 6
 TOOLENV     = PROJ_ROOT=$(CURDIR) DESIGN=$(DESIGN)
 SCR         = $(CURDIR)/syn/scripts
 # show the tool's one-line summary and any errors; if the tool wrote no
 # SUMMARY line, it failed: show the end of its log
 define show
-	@if grep -q "SUMMARY:" $(1); then grep -E "^(Error|ERROR)|SUMMARY:" $(1) | head -20; \
+	@if grep -q "^SUMMARY:" $(1); then grep "^SUMMARY:" $(1); grep -E "^(Error|ERROR)" $(1) | sort | uniq -c | sort -rn | head -8; \
 	 else echo "FAILED: no SUMMARY line in $(1); last lines:"; tail -15 $(1); exit 1; fi
 endef
 # fail early with a helpful message if a Synopsys tool is not on PATH
@@ -191,7 +195,7 @@ syn:
 	$(call need,dc_shell)
 	@mkdir -p build/dc-syn/$(DESIGN) reports/impl/dc-syn/$(DESIGN)
 	@echo "dc_shell: $(DESIGN) at $(CLK_NS) ns (log: build/dc-syn/$(DESIGN)/dc.log)"
-	cd build/dc-syn/$(DESIGN) && $(TOOLENV) CLK_NS=$(CLK_NS) dc_shell -f $(SCR)/run-dc.tcl > dc.log 2>&1 || true
+	cd build/dc-syn/$(DESIGN) && $(TOOLENV) CLK_NS=$(CLK_NS) dc_shell -f $(SCR)/run-dc.tcl < /dev/null > dc.log 2>&1 || true
 	$(call show,build/dc-syn/$(DESIGN)/dc.log)
 	@cp -r build/dc-syn/$(DESIGN)/reports build/dc-syn/$(DESIGN)/summary.txt reports/impl/dc-syn/$(DESIGN)/ 2>/dev/null || true
 
@@ -203,7 +207,7 @@ syn_all:
 fm:
 	$(call need,fm_shell)
 	@test -f build/dc-syn/$(DESIGN)/output/$(DESIGN)_syn.ddc || { echo "run make syn DESIGN=$(DESIGN) first"; exit 1; }
-	cd build/dc-syn/$(DESIGN) && $(TOOLENV) fm_shell -f $(SCR)/run-fm.tcl > fm.log 2>&1 || true
+	cd build/dc-syn/$(DESIGN) && $(TOOLENV) fm_shell -f $(SCR)/run-fm.tcl < /dev/null > fm.log 2>&1 || true
 	$(call show,build/dc-syn/$(DESIGN)/fm.log)
 	@cp build/dc-syn/$(DESIGN)/fm_summary.txt build/dc-syn/$(DESIGN)/reports/$(DESIGN)_formality.rpt \
 	    reports/impl/dc-syn/$(DESIGN)/ 2>/dev/null || true
@@ -216,7 +220,7 @@ par:
 	@test -f build/dc-syn/soc_top/output/soc_top_syn.ddc || { echo "run make syn first"; exit 1; }
 	@mkdir -p build/icc-par reports/impl/icc-par
 	@echo "icc_shell: place & route soc_top (log: build/icc-par/icc.log; this takes a while)"
-	cd build/icc-par && PROJ_ROOT=$(CURDIR) icc_shell -shared_license -f $(SCR)/run-icc.tcl > icc.log 2>&1 || true
+	cd build/icc-par && PROJ_ROOT=$(CURDIR) icc_shell -shared_license -f $(SCR)/run-icc.tcl < /dev/null > icc.log 2>&1 || true
 	$(call show,build/icc-par/icc.log)
 	@cp -r build/icc-par/reports build/icc-par/summary.txt reports/impl/icc-par/ 2>/dev/null || true
 
@@ -228,8 +232,18 @@ power:
 	scripts/run_gls.sh par $(POWER_TEST)
 	cd build/vcs-post-par && vcd2saif -input soc.vcd -output soc.saif > vcd2saif.log 2>&1
 	@mkdir -p build/pt-pwr reports/impl/pt-pwr
-	cd build/pt-pwr && PROJ_ROOT=$(CURDIR) POWER_TEST=$(POWER_TEST) pt_shell -f $(SCR)/run-pt.tcl > pt.log 2>&1 || true
+	cd build/pt-pwr && $(PT_ENV) PROJ_ROOT=$(CURDIR) POWER_TEST=$(POWER_TEST) pt_shell -f $(SCR)/run-pt.tcl < /dev/null > pt.log 2>&1 || true
 	$(call show,build/pt-pwr/pt.log)
+	@cp -r build/pt-pwr/reports build/pt-pwr/summary.txt reports/impl/pt-pwr/ 2>/dev/null || true
+
+# Fallback when pt_shell does not run: power in IC Compiler on the routed
+# design with the same SAIF activity (needs make par and make power's VCD/SAIF).
+power_icc:
+	$(call need,icc_shell)
+	@test -f build/vcs-post-par/soc.saif || { echo "no build/vcs-post-par/soc.saif: run make power (or its gls+vcd2saif part) first"; exit 1; }
+	@mkdir -p build/pt-pwr reports/impl/pt-pwr
+	cd build/pt-pwr && PROJ_ROOT=$(CURDIR) POWER_TEST=$(POWER_TEST) icc_shell -shared_license -f $(SCR)/run-icc-power.tcl < /dev/null > icc_power.log 2>&1 || true
+	$(call show,build/pt-pwr/icc_power.log)
 	@cp -r build/pt-pwr/reports build/pt-pwr/summary.txt reports/impl/pt-pwr/ 2>/dev/null || true
 
 impl_all:

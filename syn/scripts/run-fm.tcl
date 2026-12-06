@@ -9,15 +9,18 @@ source [file join [file dirname [info script]] common.tcl]
 set DESIGN [env_or DESIGN soc_top]
 file mkdir reports
 
-set_app_var search_path "$DB_DIR $RTL_DIR"
+# Formality resolves relative file names through search_path, so "." must be
+# on it; the DC outputs are also given by absolute path to be safe.
+set_app_var search_path ". $DB_DIR $RTL_DIR"
+set OUT [file normalize output]
 set_app_var synopsys_auto_setup true
-set_svf output/${DESIGN}_syn.svf
+set_svf $OUT/${DESIGN}_syn.svf
 
 read_db -technology_library $TARGET_DB
 read_sverilog -r $RTL_PATHS -work_library WORK
 set_top r:/WORK/$DESIGN
 
-read_ddc -i output/${DESIGN}_syn.ddc
+read_ddc -i $OUT/${DESIGN}_syn.ddc
 set_top i:/WORK/$DESIGN
 
 match

@@ -1,0 +1,2637 @@
+Warning: There are infeasible paths detected in your design that were ignored during optimization. Please run 'report_timing -attributes' and/or 'create_qor_snapshot/query_qor_snapshot -infeasible_paths' to identify these paths.  (OPT-1721)
+ 
+****************************************
+Report : constraint
+        -all_violators
+Design : soc_top
+Version: V-2023.12-SP5
+Date   : Sun Dec  6 14:14:21 2026
+****************************************
+
+
+   max_delay/setup ('clk' group)
+
+                             Required        Actual
+   Endpoint                 Path Delay     Path Delay        Slack
+   -----------------------------------------------------------------
+   u_core/u_regfile/regs_q_reg[27][23]/D
+                                9.19          76.16 r       -66.96  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][25]/D
+                                9.19          76.16 r       -66.96  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][27]/D
+                                9.19          76.16 r       -66.96  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][13]/D
+                                9.19          76.16 r       -66.96  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][19]/D
+                                9.19          76.16 r       -66.96  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][18]/D
+                                9.19          76.16 r       -66.96  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][3]/D
+                                9.19          76.16 r       -66.96  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][28]/D
+                                9.19          76.16 r       -66.96  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][29]/D
+                                9.20          76.15 r       -66.96  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][29]/D
+                                9.20          76.15 r       -66.95  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][20]/D
+                                9.20          76.15 r       -66.95  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][22]/D
+                                9.20          76.15 r       -66.95  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][14]/D
+                                9.18          76.13 r       -66.95  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][14]/D
+                                9.19          76.14 r       -66.95  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][14]/D
+                                9.19          76.14 r       -66.95  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][14]/D
+                                9.19          76.14 r       -66.95  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][14]/D
+                                9.19          76.14 r       -66.95  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][15]/D
+                                9.19          76.13 r       -66.94  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][11]/D
+                                9.19          76.13 r       -66.93  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][11]/D
+                                9.19          76.12 r       -66.93  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][11]/D
+                                9.20          76.13 r       -66.93  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][11]/D
+                                9.20          76.13 r       -66.93  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][11]/D
+                                9.20          76.13 r       -66.93  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][1]/D
+                                9.19          76.12 r       -66.93  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][20]/D
+                                9.19          76.11 r       -66.92  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][20]/D
+                                9.19          76.11 r       -66.92  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][31]/D
+                                9.19          76.11 r       -66.91  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][31]/D
+                                9.19          76.11 r       -66.91  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][31]/D
+                                9.19          76.11 r       -66.91  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][31]/D
+                                9.19          76.11 r       -66.91  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][12]/D
+                                9.20          76.11 r       -66.91  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][30]/D
+                                9.19          76.11 r       -66.91  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][17]/D
+                                9.19          76.11 r       -66.91  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][21]/D
+                                9.19          76.10 r       -66.91  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][20]/D
+                                9.19          76.11 r       -66.91  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][4]/D
+                                9.19          76.11 r       -66.91  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][4]/D
+                                9.19          76.11 r       -66.91  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][16]/D
+                                9.20          76.10 r       -66.91  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][7]/D
+                                9.20          76.10 r       -66.91  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][8]/D
+                                9.20          76.10 r       -66.91  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][28]/D
+                                9.19          76.10 r       -66.91  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][19]/D
+                                9.19          76.10 r       -66.91  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][11]/D
+                                9.20          76.10 r       -66.90  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][11]/D
+                                9.20          76.10 r       -66.90  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][27]/D
+                                9.19          76.09 r       -66.90  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][18]/D
+                                9.19          76.09 r       -66.90  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][14]/D
+                                9.20          76.10 r       -66.90  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][27]/D
+                                9.20          76.08 r       -66.89  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][29]/D
+                                9.20          76.08 r       -66.89  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][18]/D
+                                9.20          76.08 r       -66.89  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][6]/D
+                                9.27          76.15 f       -66.89  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][28]/D
+                                9.20          76.08 r       -66.88  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][26]/D
+                                9.20          76.08 r       -66.88  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][25]/D
+                                9.20          76.07 r       -66.87  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][29]/D
+                                9.20          76.07 r       -66.87  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][11]/D
+                                9.20          76.06 r       -66.86  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][23]/D
+                                9.19          76.06 r       -66.86  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][23]/D
+                                9.19          76.06 r       -66.86  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][25]/D
+                                9.19          76.06 r       -66.86  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][4]/D
+                                9.20          76.06 r       -66.86  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][4]/D
+                                9.20          76.06 r       -66.86  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][22]/D
+                                9.19          76.04 r       -66.85  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][17]/D
+                                9.19          76.04 r       -66.85  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][19]/D
+                                9.19          76.03 r       -66.84  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][28]/D
+                                9.19          76.03 r       -66.84  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][31]/D
+                                9.19          76.03 r       -66.84  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][14]/D
+                                9.19          76.03 r       -66.84  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][29]/D
+                                9.19          76.03 r       -66.84  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][6]/D
+                                9.27          76.11 f       -66.84  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][7]/D
+                                9.19          76.03 r       -66.83  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][22]/D
+                                9.19          76.03 r       -66.83  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][0]/D
+                                9.19          76.03 r       -66.83  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][0]/D
+                                9.19          76.03 r       -66.83  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][0]/D
+                                9.19          76.03 r       -66.83  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][0]/D
+                                9.19          76.03 r       -66.83  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][17]/D
+                                9.27          76.10 f       -66.83  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][17]/D
+                                9.27          76.10 f       -66.83  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][17]/D
+                                9.27          76.10 f       -66.83  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][17]/D
+                                9.27          76.10 f       -66.83  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][17]/D
+                                9.27          76.10 f       -66.83  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][17]/D
+                                9.27          76.10 f       -66.83  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][17]/D
+                                9.27          76.10 f       -66.83  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][17]/D
+                                9.27          76.10 f       -66.83  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][17]/D
+                                9.27          76.10 f       -66.83  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][17]/D
+                                9.27          76.10 f       -66.83  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][17]/D
+                                9.27          76.10 f       -66.83  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][8]/D
+                                9.20          76.02 r       -66.82  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][8]/D
+                                9.20          76.02 r       -66.82  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][8]/D
+                                9.20          76.02 r       -66.82  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][8]/D
+                                9.20          76.02 r       -66.82  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][8]/D
+                                9.20          76.02 r       -66.82  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][8]/D
+                                9.20          76.02 r       -66.82  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][6]/D
+                                9.27          76.08 f       -66.82  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][31]/D
+                                9.20          76.01 r       -66.81  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][21]/D
+                                9.20          76.01 r       -66.81  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][14]/D
+                                9.20          76.01 r       -66.81  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][22]/D
+                                9.20          76.01 r       -66.81  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][6]/D
+                                9.27          76.08 f       -66.81  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][6]/D
+                                9.27          76.08 f       -66.81  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][0]/D
+                                9.27          76.08 f       -66.81  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][0]/D
+                                9.27          76.08 f       -66.81  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][0]/D
+                                9.27          76.08 f       -66.81  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][0]/D
+                                9.27          76.08 f       -66.81  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][3]/D
+                                9.20          76.00 r       -66.81  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][18]/D
+                                9.19          76.00 r       -66.80  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][11]/D
+                                9.20          76.00 r       -66.80  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][30]/D
+                                9.27          76.07 f       -66.80  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][30]/D
+                                9.27          76.07 f       -66.80  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][30]/D
+                                9.27          76.07 f       -66.80  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][30]/D
+                                9.27          76.07 f       -66.80  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][30]/D
+                                9.27          76.07 f       -66.80  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][30]/D
+                                9.27          76.07 f       -66.80  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][21]/D
+                                9.19          75.99 r       -66.80  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][21]/D
+                                9.19          75.99 r       -66.80  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][30]/D
+                                9.19          75.99 r       -66.80  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][30]/D
+                                9.19          75.99 r       -66.80  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][15]/D
+                                9.19          75.99 r       -66.79  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][15]/D
+                                9.19          75.99 r       -66.79  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][15]/D
+                                9.19          75.99 r       -66.79  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][15]/D
+                                9.27          76.06 f       -66.79  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][15]/D
+                                9.27          76.06 f       -66.79  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][24]/D
+                                9.27          76.06 f       -66.79  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][24]/D
+                                9.27          76.06 f       -66.79  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][24]/D
+                                9.27          76.06 f       -66.79  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][24]/D
+                                9.27          76.06 f       -66.79  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][15]/D
+                                9.27          76.05 f       -66.79  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][1]/D
+                                9.19          75.98 r       -66.78  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][1]/D
+                                9.19          75.98 r       -66.78  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][1]/D
+                                9.19          75.98 r       -66.78  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][9]/D
+                                9.20          75.98 r       -66.78  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][30]/D
+                                9.19          75.97 r       -66.78  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][3]/D
+                                9.19          75.97 r       -66.78  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][0]/D
+                                9.27          76.05 f       -66.78  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][26]/D
+                                9.20          75.98 r       -66.78  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][17]/D
+                                9.20          75.98 r       -66.78  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][6]/D
+                                9.27          76.04 f       -66.77  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][27]/D
+                                9.20          75.97 r       -66.77  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][28]/D
+                                9.20          75.96 r       -66.77  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][28]/D
+                                9.20          75.96 r       -66.77  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][21]/D
+                                9.20          75.96 r       -66.77  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][21]/D
+                                9.20          75.96 r       -66.77  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][30]/D
+                                9.20          75.96 r       -66.76  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][18]/D
+                                9.27          76.03 f       -66.76  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][18]/D
+                                9.27          76.03 f       -66.76  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][6]/D
+                                9.19          75.95 r       -66.76  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][18]/D
+                                9.27          76.02 f       -66.76  (VIOLATED)
+   u_core/pc_q_reg[5]/D         9.18          75.94 r       -66.76  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][29]/D
+                                9.20          75.96 r       -66.76  (VIOLATED)
+   u_core/pc_q_reg[16]/D        9.18          75.94 r       -66.76  (VIOLATED)
+   u_core/pc_q_reg[17]/D        9.18          75.94 r       -66.76  (VIOLATED)
+   u_core/pc_q_reg[20]/D        9.18          75.94 r       -66.76  (VIOLATED)
+   u_core/pc_q_reg[21]/D        9.18          75.94 r       -66.76  (VIOLATED)
+   u_core/pc_q_reg[19]/D        9.18          75.93 r       -66.76  (VIOLATED)
+   u_core/pc_q_reg[15]/D        9.18          75.93 r       -66.76  (VIOLATED)
+   u_core/pc_q_reg[18]/D        9.18          75.93 r       -66.76  (VIOLATED)
+   u_core/pc_q_reg[13]/D        9.18          75.94 r       -66.76  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][28]/D
+                                9.19          75.95 r       -66.75  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][24]/D
+                                9.20          75.95 r       -66.75  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][24]/D
+                                9.20          75.95 r       -66.75  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][24]/D
+                                9.20          75.95 r       -66.75  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][24]/D
+                                9.20          75.95 r       -66.75  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][13]/D
+                                9.20          75.95 r       -66.75  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][2]/D
+                                9.20          75.95 r       -66.75  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][6]/D
+                                9.19          75.94 r       -66.74  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][15]/D
+                                9.27          76.01 f       -66.74  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][6]/D
+                                9.19          75.93 r       -66.74  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][22]/D
+                                9.19          75.93 r       -66.73  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][24]/D
+                                9.19          75.93 r       -66.73  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][24]/D
+                                9.19          75.93 r       -66.73  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][7]/D
+                                9.20          75.93 r       -66.73  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][8]/D
+                                9.20          75.93 r       -66.73  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][1]/D
+                                9.19          75.93 r       -66.73  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][1]/D
+                                9.19          75.93 r       -66.73  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][1]/D
+                                9.19          75.93 r       -66.73  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][1]/D
+                                9.19          75.93 r       -66.73  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][24]/D
+                                9.27          76.00 f       -66.73  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][24]/D
+                                9.27          76.00 f       -66.73  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][24]/D
+                                9.20          75.92 r       -66.73  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][24]/D
+                                9.20          75.92 r       -66.73  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][19]/D
+                                9.20          75.92 r       -66.73  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][19]/D
+                                9.20          75.92 r       -66.73  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][19]/D
+                                9.20          75.92 r       -66.73  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][19]/D
+                                9.20          75.92 r       -66.73  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][28]/D
+                                9.20          75.92 r       -66.72  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][24]/D
+                                9.19          75.91 r       -66.71  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][18]/D
+                                9.27          75.98 f       -66.71  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][19]/D
+                                9.19          75.90 r       -66.71  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][19]/D
+                                9.19          75.90 r       -66.71  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][18]/D
+                                9.27          75.97 f       -66.71  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][7]/D
+                                9.20          75.90 r       -66.70  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][8]/D
+                                9.20          75.90 r       -66.70  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][14]/D
+                                9.20          75.90 r       -66.70  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][26]/D
+                                9.20          75.90 r       -66.70  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][24]/D
+                                9.20          75.90 r       -66.70  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][24]/D
+                                9.20          75.90 r       -66.70  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][10]/D
+                                9.19          75.89 r       -66.70  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][12]/D
+                                9.19          75.89 r       -66.70  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][20]/D
+                                9.20          75.89 r       -66.69  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][20]/D
+                                9.20          75.89 r       -66.69  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][20]/D
+                                9.20          75.89 r       -66.69  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][24]/D
+                                9.20          75.88 r       -66.68  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][27]/D
+                                9.20          75.88 r       -66.68  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][27]/D
+                                9.20          75.88 r       -66.68  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][27]/D
+                                9.20          75.88 r       -66.68  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][27]/D
+                                9.20          75.88 r       -66.68  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][27]/D
+                                9.20          75.88 r       -66.68  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][27]/D
+                                9.20          75.88 r       -66.68  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][19]/D
+                                9.20          75.87 r       -66.68  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][19]/D
+                                9.20          75.87 r       -66.68  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][19]/D
+                                9.20          75.87 r       -66.68  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][12]/D
+                                9.19          75.86 r       -66.67  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][12]/D
+                                9.19          75.86 r       -66.67  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][4]/D
+                                9.19          75.86 r       -66.67  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][28]/D
+                                9.19          75.86 r       -66.66  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][19]/D
+                                9.19          75.86 r       -66.66  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][27]/D
+                                9.19          75.85 r       -66.66  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][25]/D
+                                9.19          75.85 r       -66.66  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][24]/D
+                                9.19          75.84 r       -66.65  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][21]/D
+                                9.19          75.85 r       -66.65  (VIOLATED)
+   u_core/pc_q_reg[25]/D        9.18          75.83 r       -66.65  (VIOLATED)
+   u_core/pc_q_reg[24]/D        9.18          75.83 r       -66.65  (VIOLATED)
+   u_core/pc_q_reg[22]/D        9.18          75.83 r       -66.65  (VIOLATED)
+   u_core/pc_q_reg[26]/D        9.18          75.83 r       -66.65  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][31]/D
+                                9.19          75.84 r       -66.65  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][31]/D
+                                9.19          75.84 r       -66.65  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][31]/D
+                                9.19          75.84 r       -66.65  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][13]/D
+                                9.20          75.84 r       -66.64  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][29]/D
+                                9.20          75.84 r       -66.64  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][20]/D
+                                9.20          75.84 r       -66.64  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][2]/D
+                                9.27          75.90 f       -66.63  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][2]/D
+                                9.27          75.90 f       -66.63  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][19]/D
+                                9.20          75.83 r       -66.63  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][18]/D
+                                9.20          75.83 r       -66.63  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][16]/D
+                                9.20          75.83 r       -66.63  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][2]/D
+                                9.27          75.89 f       -66.63  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][29]/D
+                                9.19          75.81 r       -66.63  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][28]/D
+                                9.20          75.82 r       -66.62  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][25]/D
+                                9.20          75.82 r       -66.62  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][25]/D
+                                9.20          75.82 r       -66.62  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][21]/D
+                                9.20          75.81 r       -66.62  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][23]/D
+                                9.19          75.80 r       -66.61  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][4]/D
+                                9.19          75.80 r       -66.61  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][14]/D
+                                9.27          75.86 f       -66.59  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][14]/D
+                                9.27          75.86 f       -66.59  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][14]/D
+                                9.20          75.79 r       -66.59  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][25]/D
+                                9.20          75.79 r       -66.59  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][28]/D
+                                9.19          75.78 r       -66.59  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][2]/D
+                                9.27          75.86 f       -66.59  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][2]/D
+                                9.27          75.86 f       -66.59  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][2]/D
+                                9.27          75.85 f       -66.58  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][5]/D
+                                9.20          75.77 r       -66.58  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][14]/D
+                                9.20          75.77 r       -66.57  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][3]/D
+                                9.20          75.77 r       -66.57  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][5]/D
+                                9.19          75.75 r       -66.56  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][9]/D
+                                9.19          75.74 r       -66.55  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][9]/D
+                                9.19          75.73 r       -66.54  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][24]/D
+                                9.20          75.73 r       -66.54  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][31]/D
+                                9.19          75.72 r       -66.53  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][16]/D
+                                9.20          75.73 r       -66.53  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][8]/D
+                                9.19          75.72 r       -66.53  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][13]/D
+                                9.19          75.72 r       -66.53  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][14]/D
+                                9.27          75.78 f       -66.51  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][18]/D
+                                9.19          75.70 r       -66.51  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][16]/D
+                                9.27          75.77 f       -66.50  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][16]/D
+                                9.27          75.77 f       -66.50  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][16]/D
+                                9.27          75.77 f       -66.50  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][31]/D
+                                9.19          75.70 r       -66.50  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][27]/D
+                                9.20          75.70 r       -66.50  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][17]/D
+                                9.20          75.70 r       -66.50  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][26]/D
+                                9.20          75.70 r       -66.50  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][11]/D
+                                9.20          75.70 r       -66.50  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][12]/D
+                                9.20          75.70 r       -66.50  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][9]/D
+                                9.20          75.69 r       -66.49  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][23]/D
+                                9.20          75.69 r       -66.49  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][12]/D
+                                9.19          75.69 r       -66.49  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][6]/D
+                                9.19          75.69 r       -66.49  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][20]/D
+                                9.19          75.68 r       -66.49  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][22]/D
+                                9.19          75.68 r       -66.49  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][28]/D
+                                9.19          75.67 r       -66.48  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][28]/D
+                                9.19          75.67 r       -66.48  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][8]/D
+                                9.19          75.67 r       -66.47  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][8]/D
+                                9.19          75.67 r       -66.47  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][8]/D
+                                9.19          75.67 r       -66.47  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][8]/D
+                                9.20          75.67 r       -66.47  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][22]/D
+                                9.20          75.66 r       -66.46  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][20]/D
+                                9.19          75.64 r       -66.45  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][5]/D
+                                9.19          75.64 r       -66.45  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][5]/D
+                                9.19          75.64 r       -66.45  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][23]/D
+                                9.20          75.65 r       -66.45  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][28]/D
+                                9.20          75.64 r       -66.45  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][28]/D
+                                9.20          75.64 r       -66.45  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][19]/D
+                                9.20          75.63 r       -66.44  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][19]/D
+                                9.20          75.63 r       -66.44  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][19]/D
+                                9.20          75.63 r       -66.44  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][20]/D
+                                9.19          75.63 r       -66.43  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][20]/D
+                                9.19          75.63 r       -66.43  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][20]/D
+                                9.19          75.63 r       -66.43  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][28]/D
+                                9.19          75.62 r       -66.43  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][28]/D
+                                9.19          75.62 r       -66.43  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][28]/D
+                                9.19          75.62 r       -66.43  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][28]/D
+                                9.19          75.62 r       -66.43  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][16]/D
+                                9.20          75.63 r       -66.43  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][16]/D
+                                9.20          75.63 r       -66.43  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][2]/D
+                                9.20          75.62 r       -66.43  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][5]/D
+                                9.19          75.61 r       -66.42  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][20]/D
+                                9.20          75.62 r       -66.42  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][5]/D
+                                9.20          75.62 r       -66.42  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][5]/D
+                                9.20          75.62 r       -66.42  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][5]/D
+                                9.20          75.62 r       -66.42  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][5]/D
+                                9.20          75.62 r       -66.42  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][5]/D
+                                9.20          75.62 r       -66.42  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][5]/D
+                                9.20          75.62 r       -66.42  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][5]/D
+                                9.20          75.62 r       -66.42  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][6]/D
+                                9.20          75.61 r       -66.41  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][14]/D
+                                9.19          75.61 r       -66.41  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][24]/D
+                                9.20          75.60 r       -66.40  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][29]/D
+                                9.20          75.60 r       -66.40  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][20]/D
+                                9.19          75.60 r       -66.40  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][13]/D
+                                9.19          75.59 r       -66.40  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][16]/D
+                                9.19          75.59 r       -66.40  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][22]/D
+                                9.19          75.59 r       -66.40  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][7]/D
+                                9.27          75.66 f       -66.39  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][2]/D
+                                9.19          75.59 r       -66.39  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][30]/D
+                                9.19          75.59 r       -66.39  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][5]/D
+                                9.20          75.59 r       -66.39  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][13]/D
+                                9.19          75.58 r       -66.39  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][0]/D
+                                9.19          75.58 r       -66.39  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][27]/D
+                                9.20          75.58 r       -66.38  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][22]/D
+                                9.20          75.58 r       -66.38  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][22]/D
+                                9.20          75.58 r       -66.38  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][9]/D
+                                9.19          75.57 r       -66.38  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][14]/D
+                                9.20          75.58 r       -66.38  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][14]/D
+                                9.20          75.57 r       -66.37  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][16]/D
+                                9.20          75.57 r       -66.37  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][15]/D
+                                9.20          75.57 r       -66.37  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][29]/D
+                                9.20          75.57 r       -66.37  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][17]/D
+                                9.19          75.57 r       -66.37  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][27]/D
+                                9.20          75.57 r       -66.37  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][23]/D
+                                9.20          75.57 r       -66.37  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][29]/D
+                                9.20          75.57 r       -66.37  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][20]/D
+                                9.20          75.57 r       -66.37  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][22]/D
+                                9.20          75.56 r       -66.37  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][3]/D
+                                9.20          75.56 r       -66.37  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][0]/D
+                                9.20          75.56 r       -66.37  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][15]/D
+                                9.20          75.56 r       -66.37  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][9]/D
+                                9.19          75.55 r       -66.36  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][7]/D
+                                9.27          75.62 f       -66.35  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][7]/D
+                                9.27          75.62 f       -66.35  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][7]/D
+                                9.27          75.62 f       -66.35  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][23]/D
+                                9.20          75.54 r       -66.35  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][24]/D
+                                9.20          75.54 r       -66.35  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][17]/D
+                                9.19          75.53 r       -66.34  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][17]/D
+                                9.19          75.53 r       -66.34  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][16]/D
+                                9.19          75.52 r       -66.32  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][23]/D
+                                9.19          75.52 r       -66.32  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][4]/D
+                                9.19          75.50 r       -66.31  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][3]/D
+                                9.20          75.51 r       -66.31  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][14]/D
+                                9.20          75.51 r       -66.31  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][28]/D
+                                9.20          75.50 r       -66.30  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][16]/D
+                                9.19          75.50 r       -66.30  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][26]/D
+                                9.20          75.49 r       -66.30  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][22]/D
+                                9.19          75.49 r       -66.29  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][22]/D
+                                9.19          75.49 r       -66.29  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][4]/D
+                                9.19          75.47 r       -66.28  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][26]/D
+                                9.20          75.47 r       -66.28  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][29]/D
+                                9.20          75.47 r       -66.28  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][6]/D
+                                9.19          75.46 r       -66.27  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][12]/D
+                                9.19          75.46 r       -66.27  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][22]/D
+                                9.19          75.46 r       -66.27  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][1]/D
+                                9.19          75.46 r       -66.27  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][23]/D
+                                9.19          75.46 r       -66.27  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][20]/D
+                                9.19          75.46 r       -66.26  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][21]/D
+                                9.18          75.43 r       -66.25  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][29]/D
+                                9.20          75.45 r       -66.25  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][18]/D
+                                9.20          75.45 r       -66.25  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][27]/D
+                                9.20          75.45 r       -66.25  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][20]/D
+                                9.20          75.45 r       -66.25  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][4]/D
+                                9.20          75.45 r       -66.25  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][8]/D
+                                9.19          75.44 r       -66.25  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][26]/D
+                                9.20          75.44 r       -66.24  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][2]/D
+                                9.19          75.43 r       -66.24  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][18]/D
+                                9.20          75.43 r       -66.24  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][18]/D
+                                9.20          75.43 r       -66.24  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][3]/D
+                                9.19          75.43 r       -66.23  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][20]/D
+                                9.20          75.43 r       -66.23  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][22]/D
+                                9.19          75.42 r       -66.23  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][29]/D
+                                9.19          75.42 r       -66.22  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][29]/D
+                                9.19          75.42 r       -66.22  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][15]/D
+                                9.19          75.41 r       -66.22  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][15]/D
+                                9.19          75.41 r       -66.22  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][15]/D
+                                9.20          75.41 r       -66.21  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][25]/D
+                                9.20          75.41 r       -66.21  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][17]/D
+                                9.20          75.41 r       -66.21  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][17]/D
+                                9.20          75.41 r       -66.21  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][17]/D
+                                9.20          75.41 r       -66.21  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][14]/D
+                                9.20          75.40 r       -66.21  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][28]/D
+                                9.20          75.40 r       -66.21  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][0]/D
+                                9.20          75.40 r       -66.20  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][3]/D
+                                9.19          75.39 r       -66.20  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][3]/D
+                                9.19          75.39 r       -66.19  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][18]/D
+                                9.19          75.38 r       -66.19  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][23]/D
+                                9.20          75.38 r       -66.18  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][23]/D
+                                9.20          75.38 r       -66.18  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][28]/D
+                                9.20          75.38 r       -66.18  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][10]/D
+                                9.19          75.37 r       -66.17  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][10]/D
+                                9.19          75.37 r       -66.17  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][10]/D
+                                9.19          75.37 r       -66.17  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][5]/D
+                                9.19          75.36 r       -66.17  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][17]/D
+                                9.19          75.37 r       -66.17  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][19]/D
+                                9.19          75.37 r       -66.17  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][26]/D
+                                9.19          75.37 r       -66.17  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][28]/D
+                                9.19          75.37 r       -66.17  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][0]/D
+                                9.27          75.44 f       -66.17  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][0]/D
+                                9.27          75.44 f       -66.17  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][1]/D
+                                9.19          75.36 r       -66.17  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][1]/D
+                                9.19          75.36 r       -66.17  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][1]/D
+                                9.19          75.36 r       -66.17  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][20]/D
+                                9.19          75.36 r       -66.17  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][31]/D
+                                9.19          75.36 r       -66.17  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][23]/D
+                                9.19          75.36 r       -66.17  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][20]/D
+                                9.19          75.36 r       -66.16  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][11]/D
+                                9.27          75.43 f       -66.16  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][13]/D
+                                9.20          75.36 r       -66.16  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][11]/D
+                                9.27          75.43 f       -66.16  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][29]/D
+                                9.20          75.36 r       -66.16  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][13]/D
+                                9.19          75.35 r       -66.16  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][18]/D
+                                9.20          75.35 r       -66.16  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][18]/D
+                                9.20          75.35 r       -66.16  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][26]/D
+                                9.19          75.35 r       -66.16  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][0]/D
+                                9.20          75.35 r       -66.15  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][3]/D
+                                9.19          75.35 r       -66.15  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][15]/D
+                                9.19          75.35 r       -66.15  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][18]/D
+                                9.20          75.34 r       -66.15  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][14]/D
+                                9.19          75.34 r       -66.15  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][13]/D
+                                9.19          75.34 r       -66.14  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][16]/D
+                                9.20          75.34 r       -66.14  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][1]/D
+                                9.19          75.33 r       -66.14  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][3]/D
+                                9.20          75.33 r       -66.14  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][1]/D
+                                9.20          75.33 r       -66.14  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][25]/D
+                                9.20          75.33 r       -66.14  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][18]/D
+                                9.20          75.33 r       -66.14  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][23]/D
+                                9.20          75.33 r       -66.14  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][9]/D
+                                9.19          75.33 r       -66.14  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][30]/D
+                                9.20          75.33 r       -66.13  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][23]/D
+                                9.19          75.33 r       -66.13  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][3]/D
+                                9.19          75.32 r       -66.13  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][25]/D
+                                9.19          75.32 r       -66.13  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][26]/D
+                                9.19          75.32 r       -66.13  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][29]/D
+                                9.20          75.33 r       -66.13  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][0]/D
+                                9.20          75.32 r       -66.13  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][0]/D
+                                9.20          75.32 r       -66.13  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][0]/D
+                                9.20          75.32 r       -66.13  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][12]/D
+                                9.19          75.31 r       -66.12  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][1]/D
+                                9.19          75.31 r       -66.12  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][1]/D
+                                9.19          75.31 r       -66.12  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][8]/D
+                                9.19          75.31 r       -66.11  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][14]/D
+                                9.20          75.31 r       -66.11  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][13]/D
+                                9.20          75.31 r       -66.11  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][9]/D
+                                9.19          75.30 r       -66.11  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][9]/D
+                                9.20          75.30 r       -66.10  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][21]/D
+                                9.19          75.30 r       -66.10  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][23]/D
+                                9.20          75.30 r       -66.10  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][5]/D
+                                9.20          75.30 r       -66.10  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][6]/D
+                                9.20          75.30 r       -66.10  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][13]/D
+                                9.19          75.29 r       -66.10  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][13]/D
+                                9.19          75.29 r       -66.10  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][28]/D
+                                9.20          75.29 r       -66.09  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][11]/D
+                                9.20          75.29 r       -66.09  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][5]/D
+                                9.20          75.29 r       -66.09  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][14]/D
+                                9.19          75.28 r       -66.09  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][21]/D
+                                9.20          75.29 r       -66.09  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][4]/D
+                                9.19          75.28 r       -66.09  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][7]/D
+                                9.19          75.28 r       -66.09  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][6]/D
+                                9.20          75.28 r       -66.08  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][6]/D
+                                9.20          75.28 r       -66.08  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][6]/D
+                                9.20          75.28 r       -66.08  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][0]/D
+                                9.19          75.27 r       -66.08  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][22]/D
+                                9.19          75.27 r       -66.08  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][22]/D
+                                9.19          75.27 r       -66.08  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][17]/D
+                                9.19          75.27 r       -66.08  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][15]/D
+                                9.27          75.34 f       -66.07  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][15]/D
+                                9.27          75.34 f       -66.07  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][14]/D
+                                9.20          75.27 r       -66.07  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][24]/D
+                                9.20          75.27 r       -66.07  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][21]/D
+                                9.19          75.26 r       -66.07  (VIOLATED)
+   u_core/tval_q_reg[12]/D      9.18          75.25 r       -66.06  (VIOLATED)
+   u_core/tval_q_reg[15]/D      9.18          75.25 r       -66.06  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][25]/D
+                                9.19          75.25 r       -66.06  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][4]/D
+                                9.19          75.25 r       -66.06  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][15]/D
+                                9.27          75.32 f       -66.06  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][9]/D
+                                9.20          75.25 r       -66.05  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][10]/D
+                                9.20          75.24 r       -66.05  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][9]/D
+                                9.20          75.23 r       -66.04  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][28]/D
+                                9.19          75.22 r       -66.03  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][28]/D
+                                9.19          75.22 r       -66.03  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][8]/D
+                                9.20          75.23 r       -66.03  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][15]/D
+                                9.20          75.23 r       -66.03  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][9]/D
+                                9.19          75.22 r       -66.03  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][14]/D
+                                9.20          75.22 r       -66.02  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][16]/D
+                                9.19          75.21 r       -66.02  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][16]/D
+                                9.19          75.21 r       -66.02  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][30]/D
+                                9.19          75.21 r       -66.02  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][15]/D
+                                9.19          75.21 r       -66.02  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][4]/D
+                                9.20          75.21 r       -66.01  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][4]/D
+                                9.20          75.21 r       -66.01  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][4]/D
+                                9.20          75.21 r       -66.01  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][4]/D
+                                9.20          75.21 r       -66.01  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][4]/D
+                                9.19          75.21 r       -66.01  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][16]/D
+                                9.19          75.20 r       -66.01  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][25]/D
+                                9.19          75.20 r       -66.01  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][1]/D
+                                9.19          75.20 r       -66.01  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][2]/D
+                                9.19          75.20 r       -66.01  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][3]/D
+                                9.19          75.20 r       -66.01  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][31]/D
+                                9.19          75.20 r       -66.00  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][31]/D
+                                9.19          75.20 r       -66.00  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][31]/D
+                                9.19          75.19 r       -66.00  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][23]/D
+                                9.27          75.27 f       -66.00  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][23]/D
+                                9.27          75.27 f       -66.00  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][23]/D
+                                9.27          75.27 f       -66.00  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][23]/D
+                                9.27          75.27 f       -66.00  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][23]/D
+                                9.27          75.27 f       -66.00  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][23]/D
+                                9.27          75.27 f       -66.00  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][23]/D
+                                9.27          75.27 f       -66.00  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][15]/D
+                                9.20          75.19 r       -65.99  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][25]/D
+                                9.20          75.19 r       -65.99  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][0]/D
+                                9.20          75.19 r       -65.99  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][24]/D
+                                9.20          75.19 r       -65.99  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][25]/D
+                                9.20          75.19 r       -65.99  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][7]/D
+                                9.20          75.18 r       -65.99  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][7]/D
+                                9.20          75.18 r       -65.99  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][26]/D
+                                9.27          75.26 f       -65.99  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][26]/D
+                                9.27          75.26 f       -65.99  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][26]/D
+                                9.27          75.26 f       -65.99  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][26]/D
+                                9.27          75.26 f       -65.99  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][20]/D
+                                9.19          75.18 r       -65.99  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][21]/D
+                                9.20          75.18 r       -65.98  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][29]/D
+                                9.20          75.18 r       -65.98  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][7]/D
+                                9.19          75.17 r       -65.97  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][2]/D
+                                9.20          75.17 r       -65.97  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][10]/D
+                                9.20          75.16 r       -65.96  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][10]/D
+                                9.20          75.16 r       -65.96  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][10]/D
+                                9.20          75.16 r       -65.96  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][10]/D
+                                9.20          75.16 r       -65.96  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][10]/D
+                                9.20          75.16 r       -65.96  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][14]/D
+                                9.19          75.15 r       -65.96  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][14]/D
+                                9.19          75.15 r       -65.96  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][7]/D
+                                9.20          75.14 r       -65.95  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][29]/D
+                                9.19          75.14 r       -65.94  (VIOLATED)
+   u_core/tval_q_reg[3]/D       9.18          75.11 r       -65.93  (VIOLATED)
+   u_core/tval_q_reg[4]/D       9.18          75.11 r       -65.93  (VIOLATED)
+   u_core/tval_q_reg[5]/D       9.18          75.11 r       -65.93  (VIOLATED)
+   u_core/tval_q_reg[8]/D       9.18          75.11 r       -65.93  (VIOLATED)
+   u_core/tval_q_reg[14]/D      9.18          75.11 r       -65.93  (VIOLATED)
+   u_core/tval_q_reg[16]/D      9.18          75.11 r       -65.93  (VIOLATED)
+   u_core/tval_q_reg[17]/D      9.18          75.11 r       -65.93  (VIOLATED)
+   u_core/tval_q_reg[25]/D      9.18          75.11 r       -65.93  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][25]/D
+                                9.19          75.12 r       -65.92  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][23]/D
+                                9.19          75.12 r       -65.92  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][12]/D
+                                9.19          75.11 r       -65.92  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][3]/D
+                                9.19          75.11 r       -65.91  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][13]/D
+                                9.19          75.11 r       -65.91  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][5]/D
+                                9.20          75.11 r       -65.91  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][6]/D
+                                9.20          75.11 r       -65.91  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][29]/D
+                                9.19          75.09 r       -65.90  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][9]/D
+                                9.20          75.09 r       -65.90  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][10]/D
+                                9.20          75.09 r       -65.90  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][3]/D
+                                9.27          75.16 f       -65.90  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][3]/D
+                                9.27          75.16 f       -65.90  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][11]/D
+                                9.19          75.09 r       -65.89  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][25]/D
+                                9.20          75.09 r       -65.89  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][25]/D
+                                9.20          75.09 r       -65.89  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][25]/D
+                                9.20          75.09 r       -65.89  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][11]/D
+                                9.20          75.08 r       -65.88  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][30]/D
+                                9.20          75.08 r       -65.88  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][30]/D
+                                9.20          75.08 r       -65.88  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][30]/D
+                                9.20          75.08 r       -65.88  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][30]/D
+                                9.27          75.15 f       -65.88  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][30]/D
+                                9.27          75.15 f       -65.88  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][30]/D
+                                9.27          75.15 f       -65.88  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][8]/D
+                                9.19          75.08 r       -65.88  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][9]/D
+                                9.19          75.08 r       -65.88  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][30]/D
+                                9.19          75.06 r       -65.87  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][0]/D
+                                9.27          75.13 f       -65.86  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][0]/D
+                                9.27          75.13 f       -65.86  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][26]/D
+                                9.19          75.05 r       -65.86  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][16]/D
+                                9.20          75.05 r       -65.85  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][5]/D
+                                9.19          75.01 r       -65.82  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][1]/D
+                                9.19          75.02 r       -65.82  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][12]/D
+                                9.20          75.02 r       -65.82  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][0]/D
+                                9.27          75.08 f       -65.81  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][18]/D
+                                9.27          75.08 f       -65.81  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][18]/D
+                                9.27          75.08 f       -65.81  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][18]/D
+                                9.27          75.08 f       -65.81  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][18]/D
+                                9.27          75.08 f       -65.81  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][18]/D
+                                9.27          75.08 f       -65.81  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][15]/D
+                                9.27          75.08 f       -65.81  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][13]/D
+                                9.19          75.00 r       -65.81  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][13]/D
+                                9.19          75.00 r       -65.81  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][13]/D
+                                9.19          75.00 r       -65.81  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][8]/D
+                                9.19          75.00 r       -65.81  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][6]/D
+                                9.27          75.07 f       -65.80  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][6]/D
+                                9.27          75.07 f       -65.80  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][6]/D
+                                9.27          75.07 f       -65.80  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][30]/D
+                                9.20          75.00 r       -65.80  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][27]/D
+                                9.20          75.00 r       -65.80  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][27]/D
+                                9.20          75.00 r       -65.80  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][21]/D
+                                9.19          74.99 r       -65.80  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][30]/D
+                                9.19          74.99 r       -65.80  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][31]/D
+                                9.27          75.06 f       -65.79  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][31]/D
+                                9.27          75.06 f       -65.79  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][4]/D
+                                9.19          74.98 r       -65.79  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][4]/D
+                                9.19          74.98 r       -65.79  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][10]/D
+                                9.19          74.98 r       -65.79  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][10]/D
+                                9.19          74.98 r       -65.79  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][12]/D
+                                9.19          74.98 r       -65.79  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][16]/D
+                                9.19          74.98 r       -65.78  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][4]/D
+                                9.19          74.97 r       -65.78  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][26]/D
+                                9.19          74.97 r       -65.78  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][27]/D
+                                9.19          74.97 r       -65.78  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][13]/D
+                                9.19          74.97 r       -65.78  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][15]/D
+                                9.19          74.97 r       -65.78  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][23]/D
+                                9.19          74.97 r       -65.78  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][2]/D
+                                9.19          74.97 r       -65.78  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][8]/D
+                                9.20          74.97 r       -65.77  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][6]/D
+                                9.27          75.04 f       -65.77  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][17]/D
+                                9.26          75.03 f       -65.77  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][21]/D
+                                9.20          74.96 r       -65.77  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][21]/D
+                                9.20          74.96 r       -65.77  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][21]/D
+                                9.20          74.96 r       -65.77  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][14]/D
+                                9.20          74.96 r       -65.77  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][8]/D
+                                9.19          74.96 r       -65.76  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][30]/D
+                                9.20          74.96 r       -65.76  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][11]/D
+                                9.20          74.96 r       -65.76  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][26]/D
+                                9.20          74.96 r       -65.76  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][21]/D
+                                9.20          74.96 r       -65.76  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][17]/D
+                                9.20          74.95 r       -65.75  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][4]/D
+                                9.20          74.95 r       -65.75  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][4]/D
+                                9.20          74.95 r       -65.75  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][4]/D
+                                9.20          74.95 r       -65.75  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][7]/D
+                                9.19          74.95 r       -65.75  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][13]/D
+                                9.19          74.95 r       -65.75  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][15]/D
+                                9.27          75.02 f       -65.75  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][17]/D
+                                9.20          74.95 r       -65.75  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][28]/D
+                                9.19          74.94 r       -65.75  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][19]/D
+                                9.19          74.94 r       -65.75  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][11]/D
+                                9.19          74.94 r       -65.75  (VIOLATED)
+   u_core/tval_q_reg[2]/D       9.27          75.01 f       -65.75  (VIOLATED)
+   u_core/tval_q_reg[30]/D      9.27          75.01 f       -65.75  (VIOLATED)
+   u_core/tval_q_reg[13]/D      9.27          75.01 f       -65.75  (VIOLATED)
+   u_core/tval_q_reg[18]/D      9.27          75.01 f       -65.75  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][31]/D
+                                9.19          74.94 r       -65.74  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][27]/D
+                                9.19          74.93 r       -65.74  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][27]/D
+                                9.19          74.93 r       -65.74  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][16]/D
+                                9.20          74.94 r       -65.74  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][16]/D
+                                9.20          74.94 r       -65.74  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][16]/D
+                                9.20          74.94 r       -65.74  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][16]/D
+                                9.20          74.94 r       -65.74  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][22]/D
+                                9.20          74.93 r       -65.74  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][2]/D
+                                9.20          74.93 r       -65.74  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][16]/D
+                                9.20          74.93 r       -65.74  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][27]/D
+                                9.20          74.93 r       -65.73  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][9]/D
+                                9.19          74.93 r       -65.73  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][5]/D
+                                9.19          74.92 r       -65.73  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][25]/D
+                                9.19          74.92 r       -65.73  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][26]/D
+                                9.20          74.92 r       -65.72  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][16]/D
+                                9.20          74.92 r       -65.72  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][7]/D
+                                9.20          74.92 r       -65.72  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][4]/D
+                                9.20          74.92 r       -65.72  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][5]/D
+                                9.19          74.89 r       -65.70  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][7]/D
+                                9.19          74.89 r       -65.70  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][7]/D
+                                9.19          74.89 r       -65.70  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][7]/D
+                                9.19          74.89 r       -65.70  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][25]/D
+                                9.20          74.90 r       -65.70  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][25]/D
+                                9.20          74.90 r       -65.70  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][25]/D
+                                9.20          74.90 r       -65.70  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][25]/D
+                                9.20          74.90 r       -65.70  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][25]/D
+                                9.20          74.90 r       -65.70  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][25]/D
+                                9.20          74.89 r       -65.70  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][15]/D
+                                9.27          74.96 f       -65.70  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][15]/D
+                                9.27          74.96 f       -65.70  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][5]/D
+                                9.20          74.89 r       -65.69  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][5]/D
+                                9.20          74.89 r       -65.69  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][5]/D
+                                9.20          74.89 r       -65.69  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][26]/D
+                                9.19          74.89 r       -65.69  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][21]/D
+                                9.19          74.87 r       -65.68  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][31]/D
+                                9.19          74.87 r       -65.67  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][31]/D
+                                9.19          74.87 r       -65.67  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][13]/D
+                                9.19          74.87 r       -65.67  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][2]/D
+                                9.19          74.87 r       -65.67  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][25]/D
+                                9.19          74.87 r       -65.67  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][22]/D
+                                9.19          74.87 r       -65.67  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][19]/D
+                                9.19          74.87 r       -65.67  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][11]/D
+                                9.19          74.87 r       -65.67  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][5]/D
+                                9.19          74.86 r       -65.67  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][31]/D
+                                9.19          74.86 r       -65.67  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][22]/D
+                                9.19          74.86 r       -65.66  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][8]/D
+                                9.19          74.86 r       -65.66  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][11]/D
+                                9.20          74.86 r       -65.66  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][11]/D
+                                9.20          74.86 r       -65.66  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][11]/D
+                                9.20          74.86 r       -65.66  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][11]/D
+                                9.20          74.86 r       -65.66  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][11]/D
+                                9.19          74.85 r       -65.66  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][12]/D
+                                9.20          74.85 r       -65.66  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][14]/D
+                                9.20          74.85 r       -65.65  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][14]/D
+                                9.20          74.85 r       -65.65  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][18]/D
+                                9.20          74.85 r       -65.65  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][26]/D
+                                9.20          74.85 r       -65.65  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][26]/D
+                                9.20          74.85 r       -65.65  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][21]/D
+                                9.20          74.85 r       -65.65  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][21]/D
+                                9.20          74.84 r       -65.65  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][26]/D
+                                9.20          74.84 r       -65.65  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][27]/D
+                                9.20          74.84 r       -65.65  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][13]/D
+                                9.20          74.84 r       -65.65  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][21]/D
+                                9.19          74.84 r       -65.64  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][5]/D
+                                9.19          74.84 r       -65.64  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][5]/D
+                                9.19          74.84 r       -65.64  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][21]/D
+                                9.19          74.84 r       -65.64  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][10]/D
+                                9.19          74.84 r       -65.64  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][1]/D
+                                9.20          74.84 r       -65.64  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][1]/D
+                                9.19          74.83 r       -65.64  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][21]/D
+                                9.20          74.84 r       -65.64  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][6]/D
+                                9.19          74.83 r       -65.64  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][3]/D
+                                9.20          74.84 r       -65.64  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][29]/D
+                                9.20          74.84 r       -65.64  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][25]/D
+                                9.19          74.83 r       -65.64  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][8]/D
+                                9.19          74.83 r       -65.64  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][26]/D
+                                9.19          74.83 r       -65.63  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][7]/D
+                                9.19          74.83 r       -65.63  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][12]/D
+                                9.20          74.82 r       -65.62  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][9]/D
+                                9.20          74.81 r       -65.61  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][24]/D
+                                9.26          74.87 f       -65.61  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][20]/D
+                                9.19          74.80 r       -65.61  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][20]/D
+                                9.19          74.80 r       -65.61  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][20]/D
+                                9.19          74.80 r       -65.61  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][23]/D
+                                9.19          74.80 r       -65.61  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][25]/D
+                                9.20          74.80 r       -65.61  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][12]/D
+                                9.20          74.80 r       -65.60  (VIOLATED)
+   u_core/tval_q_reg[24]/D      9.18          74.79 r       -65.60  (VIOLATED)
+   u_core/tval_q_reg[29]/D      9.18          74.79 r       -65.60  (VIOLATED)
+   u_core/tval_q_reg[6]/D       9.18          74.79 r       -65.60  (VIOLATED)
+   u_core/tval_q_reg[10]/D      9.18          74.79 r       -65.60  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][9]/D
+                                9.20          74.80 r       -65.60  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][8]/D
+                                9.20          74.80 r       -65.60  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][26]/D
+                                9.20          74.80 r       -65.60  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][21]/D
+                                9.20          74.80 r       -65.60  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][31]/D
+                                9.19          74.78 r       -65.58  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][1]/D
+                                9.20          74.77 r       -65.58  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][16]/D
+                                9.19          74.77 r       -65.57  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][23]/D
+                                9.20          74.77 r       -65.57  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][20]/D
+                                9.19          74.76 r       -65.57  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][16]/D
+                                9.19          74.75 r       -65.57  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][19]/D
+                                9.20          74.75 r       -65.56  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][28]/D
+                                9.20          74.75 r       -65.56  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][13]/D
+                                9.20          74.75 r       -65.56  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][13]/D
+                                9.20          74.75 r       -65.56  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][4]/D
+                                9.19          74.74 r       -65.55  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][10]/D
+                                9.19          74.74 r       -65.55  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][27]/D
+                                9.20          74.75 r       -65.55  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][12]/D
+                                9.19          74.74 r       -65.54  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][24]/D
+                                9.19          74.74 r       -65.54  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][2]/D
+                                9.19          74.74 r       -65.54  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][10]/D
+                                9.19          74.73 r       -65.53  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][12]/D
+                                9.19          74.73 r       -65.53  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][20]/D
+                                9.20          74.73 r       -65.53  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][6]/D
+                                9.19          74.73 r       -65.53  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][4]/D
+                                9.19          74.73 r       -65.53  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][17]/D
+                                9.19          74.72 r       -65.53  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][5]/D
+                                9.19          74.71 r       -65.52  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][5]/D
+                                9.20          74.71 r       -65.52  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][3]/D
+                                9.20          74.71 r       -65.52  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][13]/D
+                                9.19          74.70 r       -65.51  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][5]/D
+                                9.19          74.69 r       -65.51  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][17]/D
+                                9.27          74.76 f       -65.49  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][13]/D
+                                9.20          74.67 r       -65.48  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][16]/D
+                                9.20          74.66 r       -65.47  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][12]/D
+                                9.19          74.65 r       -65.46  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][5]/D
+                                9.20          74.65 r       -65.45  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][26]/D
+                                9.19          74.65 r       -65.45  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][3]/D
+                                9.19          74.65 r       -65.45  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][18]/D
+                                9.20          74.64 r       -65.45  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][21]/D
+                                9.19          74.62 r       -65.44  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][0]/D
+                                9.26          74.70 f       -65.43  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][3]/D
+                                9.19          74.62 r       -65.43  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][23]/D
+                                9.19          74.62 r       -65.43  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][2]/D
+                                9.19          74.62 r       -65.42  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][1]/D
+                                9.19          74.62 r       -65.42  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][24]/D
+                                9.20          74.62 r       -65.42  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][26]/D
+                                9.19          74.61 r       -65.42  (VIOLATED)
+   u_core/tval_q_reg[28]/D      9.18          74.60 r       -65.42  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][19]/D
+                                9.19          74.61 r       -65.42  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][1]/D
+                                9.19          74.61 r       -65.42  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][23]/D
+                                9.19          74.61 r       -65.42  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][23]/D
+                                9.19          74.60 r       -65.40  (VIOLATED)
+   u_core/tval_q_reg[1]/D       9.18          74.58 r       -65.39  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][7]/D
+                                9.19          74.58 r       -65.39  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][25]/D
+                                9.20          74.59 r       -65.39  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][31]/D
+                                9.19          74.58 r       -65.39  (VIOLATED)
+   u_core/tval_q_reg[21]/D      9.18          74.57 r       -65.39  (VIOLATED)
+   u_core/tval_q_reg[19]/D      9.18          74.57 r       -65.39  (VIOLATED)
+   u_core/tval_q_reg[20]/D      9.18          74.57 r       -65.39  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][17]/D
+                                9.20          74.58 r       -65.39  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][7]/D
+                                9.27          74.65 f       -65.38  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][19]/D
+                                9.19          74.58 r       -65.38  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][27]/D
+                                9.20          74.58 r       -65.38  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][22]/D
+                                9.19          74.57 r       -65.38  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][19]/D
+                                9.20          74.58 r       -65.38  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][24]/D
+                                9.20          74.57 r       -65.38  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][24]/D
+                                9.20          74.57 r       -65.38  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][31]/D
+                                9.19          74.56 r       -65.36  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][7]/D
+                                9.19          74.55 r       -65.36  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][27]/D
+                                9.19          74.55 r       -65.36  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][2]/D
+                                9.19          74.55 r       -65.35  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][2]/D
+                                9.27          74.62 f       -65.35  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][18]/D
+                                9.20          74.55 r       -65.35  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][4]/D
+                                9.19          74.53 r       -65.34  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][2]/D
+                                9.19          74.53 r       -65.34  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][1]/D
+                                9.20          74.53 r       -65.33  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][26]/D
+                                9.20          74.53 r       -65.33  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][28]/D
+                                9.20          74.53 r       -65.33  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][9]/D
+                                9.19          74.52 r       -65.33  (VIOLATED)
+   u_core/tval_q_reg[7]/D       9.18          74.51 r       -65.32  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][24]/D
+                                9.20          74.52 r       -65.32  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][24]/D
+                                9.20          74.52 r       -65.32  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][27]/D
+                                9.19          74.51 r       -65.32  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][22]/D
+                                9.19          74.51 r       -65.32  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][9]/D
+                                9.20          74.51 r       -65.31  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][9]/D
+                                9.20          74.51 r       -65.31  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][12]/D
+                                9.27          74.57 f       -65.31  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][3]/D
+                                9.20          74.50 r       -65.31  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][21]/D
+                                9.20          74.50 r       -65.31  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][12]/D
+                                9.27          74.57 f       -65.30  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][27]/D
+                                9.20          74.49 r       -65.29  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][7]/D
+                                9.19          74.48 r       -65.29  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][12]/D
+                                9.19          74.48 r       -65.29  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][29]/D
+                                9.19          74.48 r       -65.29  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][19]/D
+                                9.19          74.47 r       -65.28  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][28]/D
+                                9.19          74.47 r       -65.28  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][11]/D
+                                9.19          74.47 r       -65.28  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][19]/D
+                                9.19          74.47 r       -65.28  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][15]/D
+                                9.19          74.47 r       -65.28  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][13]/D
+                                9.19          74.47 r       -65.27  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][13]/D
+                                9.19          74.47 r       -65.27  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][3]/D
+                                9.19          74.46 r       -65.27  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][12]/D
+                                9.27          74.53 f       -65.27  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][2]/D
+                                9.20          74.46 r       -65.26  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][17]/D
+                                9.20          74.46 r       -65.26  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][19]/D
+                                9.20          74.46 r       -65.26  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][27]/D
+                                9.20          74.46 r       -65.26  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][12]/D
+                                9.27          74.53 f       -65.26  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][16]/D
+                                9.20          74.46 r       -65.26  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][1]/D
+                                9.19          74.45 r       -65.26  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][29]/D
+                                9.19          74.45 r       -65.26  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][20]/D
+                                9.20          74.45 r       -65.26  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][9]/D
+                                9.19          74.45 r       -65.25  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][9]/D
+                                9.19          74.45 r       -65.25  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][26]/D
+                                9.19          74.44 r       -65.24  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][10]/D
+                                9.20          74.44 r       -65.24  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][3]/D
+                                9.27          74.51 f       -65.24  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][31]/D
+                                9.19          74.43 r       -65.24  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][4]/D
+                                9.19          74.43 r       -65.24  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][4]/D
+                                9.19          74.43 r       -65.24  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][3]/D
+                                9.19          74.43 r       -65.24  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][3]/D
+                                9.19          74.43 r       -65.24  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][19]/D
+                                9.20          74.43 r       -65.23  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][12]/D
+                                9.19          74.42 r       -65.23  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][8]/D
+                                9.20          74.42 r       -65.22  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][10]/D
+                                9.20          74.42 r       -65.22  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][10]/D
+                                9.20          74.42 r       -65.22  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][29]/D
+                                9.19          74.41 r       -65.22  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][26]/D
+                                9.20          74.41 r       -65.21  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][15]/D
+                                9.19          74.40 r       -65.21  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][10]/D
+                                9.20          74.40 r       -65.20  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][19]/D
+                                9.19          74.38 r       -65.19  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][26]/D
+                                9.19          74.39 r       -65.19  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][22]/D
+                                9.19          74.38 r       -65.19  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][3]/D
+                                9.27          74.46 f       -65.19  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][2]/D
+                                9.19          74.38 r       -65.19  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][31]/D
+                                9.19          74.38 r       -65.19  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][31]/D
+                                9.19          74.38 r       -65.19  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][31]/D
+                                9.19          74.38 r       -65.19  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][2]/D
+                                9.20          74.37 r       -65.17  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][2]/D
+                                9.20          74.37 r       -65.17  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][19]/D
+                                9.19          74.36 r       -65.16  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][30]/D
+                                9.20          74.36 r       -65.16  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][3]/D
+                                9.19          74.35 r       -65.16  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][9]/D
+                                9.19          74.34 r       -65.15  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][29]/D
+                                9.19          74.34 r       -65.15  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][9]/D
+                                9.19          74.34 r       -65.15  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][9]/D
+                                9.20          74.31 r       -65.12  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][9]/D
+                                9.20          74.31 r       -65.11  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][27]/D
+                                9.19          74.30 r       -65.11  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][13]/D
+                                9.19          74.28 r       -65.09  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][12]/D
+                                9.19          74.29 r       -65.09  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][12]/D
+                                9.19          74.28 r       -65.08  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][12]/D
+                                9.20          74.27 r       -65.08  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][12]/D
+                                9.20          74.27 r       -65.08  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][27]/D
+                                9.27          74.34 f       -65.07  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][27]/D
+                                9.27          74.34 f       -65.07  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][8]/D
+                                9.19          74.26 r       -65.07  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][20]/D
+                                9.19          74.26 r       -65.07  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][13]/D
+                                9.19          74.26 r       -65.06  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][8]/D
+                                9.19          74.24 r       -65.05  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][21]/D
+                                9.19          74.24 r       -65.05  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][1]/D
+                                9.19          74.24 r       -65.05  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][21]/D
+                                9.19          74.24 r       -65.05  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][30]/D
+                                9.19          74.24 r       -65.05  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][1]/D
+                                9.19          74.23 r       -65.04  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][29]/D
+                                9.19          74.23 r       -65.04  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][8]/D
+                                9.20          74.24 r       -65.04  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][2]/D
+                                9.19          74.23 r       -65.03  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][22]/D
+                                9.19          74.23 r       -65.03  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][16]/D
+                                9.19          74.23 r       -65.03  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][20]/D
+                                9.19          74.22 r       -65.03  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][29]/D
+                                9.19          74.22 r       -65.03  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][22]/D
+                                9.19          74.22 r       -65.02  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][23]/D
+                                9.20          74.21 r       -65.01  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][18]/D
+                                9.19          74.21 r       -65.01  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][10]/D
+                                9.19          74.20 r       -65.01  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][25]/D
+                                9.20          74.20 r       -65.01  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][6]/D
+                                9.20          74.19 r       -64.99  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][7]/D
+                                9.20          74.17 r       -64.98  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][30]/D
+                                9.20          74.17 r       -64.97  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][6]/D
+                                9.19          74.15 r       -64.96  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][7]/D
+                                9.27          74.22 f       -64.95  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][7]/D
+                                9.27          74.22 f       -64.95  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][7]/D
+                                9.27          74.22 f       -64.95  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][0]/D
+                                9.19          74.14 r       -64.95  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][2]/D
+                                9.20          74.12 r       -64.92  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][6]/D
+                                9.19          74.11 r       -64.91  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][25]/D
+                                9.20          74.08 r       -64.88  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][30]/D
+                                9.19          74.06 r       -64.87  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[4][1]/D
+                                9.20          74.06 r       -64.87  (VIOLATED)
+   u_core/pc_q_reg[31]/D        9.25          74.11 f       -64.86  (VIOLATED)
+   u_core/pc_q_reg[23]/D        9.25          74.11 f       -64.86  (VIOLATED)
+   u_core/pc_q_reg[2]/D         9.25          74.11 f       -64.86  (VIOLATED)
+   u_core/pc_q_reg[6]/D         9.25          74.11 f       -64.86  (VIOLATED)
+   u_core/pc_q_reg[7]/D         9.25          74.11 f       -64.86  (VIOLATED)
+   u_core/pc_q_reg[10]/D        9.25          74.11 f       -64.86  (VIOLATED)
+   u_core/pc_q_reg[30]/D        9.25          74.11 f       -64.86  (VIOLATED)
+   u_core/pc_q_reg[11]/D        9.25          74.11 f       -64.86  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][9]/D
+                                9.19          74.05 r       -64.86  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][15]/D
+                                9.19          74.04 r       -64.85  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[2][30]/D
+                                9.20          74.03 r       -64.84  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][8]/D
+                                9.19          74.02 r       -64.83  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][28]/D
+                                9.19          74.03 r       -64.83  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][29]/D
+                                9.20          74.03 r       -64.83  (VIOLATED)
+   u_core/pc_q_reg[12]/D        9.25          74.08 f       -64.83  (VIOLATED)
+   u_core/pc_q_reg[4]/D         9.25          74.08 f       -64.83  (VIOLATED)
+   u_core/pc_q_reg[8]/D         9.25          74.08 f       -64.83  (VIOLATED)
+   u_core/pc_q_reg[3]/D         9.25          74.08 f       -64.83  (VIOLATED)
+   u_core/tval_q_reg[11]/D      9.18          74.01 r       -64.83  (VIOLATED)
+   u_core/tval_q_reg[27]/D      9.18          74.01 r       -64.83  (VIOLATED)
+   u_core/tval_q_reg[0]/D       9.19          74.02 r       -64.83  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][22]/D
+                                9.19          73.98 r       -64.80  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][29]/D
+                                9.19          73.98 r       -64.79  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][10]/D
+                                9.19          73.97 r       -64.78  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][20]/D
+                                9.19          73.97 r       -64.77  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][1]/D
+                                9.19          73.96 r       -64.77  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][0]/D
+                                9.19          73.96 r       -64.77  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][4]/D
+                                9.20          73.95 r       -64.75  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][9]/D
+                                9.19          73.94 r       -64.75  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][18]/D
+                                9.20          73.94 r       -64.75  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][15]/D
+                                9.19          73.93 r       -64.74  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][12]/D
+                                9.20          73.92 r       -64.73  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][1]/D
+                                9.19          73.92 r       -64.72  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][22]/D
+                                9.19          73.90 r       -64.71  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][6]/D
+                                9.19          73.83 r       -64.64  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][12]/D
+                                9.19          73.83 r       -64.64  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][10]/D
+                                9.19          73.83 r       -64.64  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][9]/D
+                                9.20          73.83 r       -64.64  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][11]/D
+                                9.19          73.83 r       -64.63  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][11]/D
+                                9.19          73.83 r       -64.63  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][10]/D
+                                9.20          73.82 r       -64.62  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[23][26]/D
+                                9.20          73.81 r       -64.61  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][11]/D
+                                9.19          73.80 r       -64.61  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][29]/D
+                                9.20          73.79 r       -64.60  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][6]/D
+                                9.20          73.75 r       -64.56  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[8][13]/D
+                                9.19          73.73 r       -64.54  (VIOLATED)
+   u_core/tval_q_reg[23]/D      9.18          73.72 r       -64.54  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][3]/D
+                                9.19          73.72 r       -64.53  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][6]/D
+                                9.19          73.71 r       -64.52  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][6]/D
+                                9.19          73.71 r       -64.52  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][14]/D
+                                9.20          73.70 r       -64.50  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][3]/D
+                                9.19          73.69 r       -64.50  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][11]/D
+                                9.19          73.69 r       -64.49  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][9]/D
+                                9.20          73.69 r       -64.49  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][5]/D
+                                9.19          73.68 r       -64.48  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][12]/D
+                                9.20          73.68 r       -64.48  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][18]/D
+                                9.19          73.66 r       -64.46  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][16]/D
+                                9.19          73.66 r       -64.46  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][8]/D
+                                9.25          73.71 f       -64.46  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][31]/D
+                                9.19          73.59 r       -64.40  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][4]/D
+                                9.27          73.64 f       -64.37  (VIOLATED)
+   u_core/pc_q_reg[14]/D        9.25          73.58 f       -64.34  (VIOLATED)
+   u_core/pc_q_reg[9]/D         9.25          73.58 f       -64.34  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][7]/D
+                                9.19          73.52 r       -64.32  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][10]/D
+                                9.19          73.51 r       -64.32  (VIOLATED)
+   u_core/tval_q_reg[26]/D      9.18          73.50 r       -64.31  (VIOLATED)
+   u_core/tval_q_reg[22]/D      9.18          73.48 r       -64.30  (VIOLATED)
+   u_core/tval_q_reg[9]/D       9.18          73.48 r       -64.30  (VIOLATED)
+   u_core/tval_q_reg[31]/D      9.18          73.48 r       -64.30  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[18][12]/D
+                                9.20          73.50 r       -64.30  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][10]/D
+                                9.19          73.46 r       -64.27  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][15]/D
+                                9.27          73.53 f       -64.26  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[21][11]/D
+                                9.19          73.45 r       -64.25  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][22]/D
+                                9.19          73.43 r       -64.24  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][18]/D
+                                9.19          73.42 r       -64.23  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][6]/D
+                                9.27          73.49 f       -64.22  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][1]/D
+                                9.19          73.37 r       -64.18  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][14]/D
+                                9.19          73.36 r       -64.17  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][19]/D
+                                9.19          73.36 r       -64.17  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][0]/D
+                                9.27          73.41 f       -64.14  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[15][0]/D
+                                9.27          73.41 f       -64.14  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][0]/D
+                                9.27          73.41 f       -64.14  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[9][9]/D
+                                9.20          73.32 r       -64.13  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[16][16]/D
+                                9.19          73.31 r       -64.12  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][2]/D
+                                9.27          73.37 f       -64.10  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][0]/D
+                                9.20          73.30 r       -64.10  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[12][30]/D
+                                9.20          73.26 r       -64.06  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][13]/D
+                                9.25          73.30 f       -64.05  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][29]/D
+                                9.20          73.22 r       -64.02  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][22]/D
+                                9.19          73.20 r       -64.00  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][13]/D
+                                9.19          73.14 r       -63.94  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[11][17]/D
+                                9.27          73.18 f       -63.92  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][30]/D
+                                9.20          73.10 r       -63.90  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][7]/D
+                                9.20          73.07 r       -63.88  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[7][22]/D
+                                9.19          73.05 r       -63.85  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[1][7]/D
+                                9.19          73.02 r       -63.83  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[31][7]/D
+                                9.19          73.02 r       -63.83  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[22][0]/D
+                                9.25          73.07 f       -63.82  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[14][10]/D
+                                9.19          73.01 r       -63.82  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[28][21]/D
+                                9.19          72.99 r       -63.79  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[25][10]/D
+                                9.20          72.98 r       -63.79  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[29][10]/D
+                                9.20          72.98 r       -63.79  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][22]/D
+                                9.19          72.97 r       -63.77  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][8]/D
+                                9.19          72.81 r       -63.62  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][11]/D
+                                9.19          72.78 r       -63.59  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[5][15]/D
+                                9.19          72.57 r       -63.38  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[10][3]/D
+                                9.19          72.54 r       -63.35  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[6][2]/D
+                                9.27          72.56 f       -63.30  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[30][3]/D
+                                9.27          72.56 f       -63.29  (VIOLATED)
+   u_core/pc_q_reg[27]/D        9.18          72.39 r       -63.21  (VIOLATED)
+   u_core/pc_q_reg[28]/D        9.18          72.34 r       -63.16  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][10]/D
+                                9.19          72.22 r       -63.04  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][4]/D
+                                9.19          72.15 r       -62.95  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[13][31]/D
+                                9.19          72.07 r       -62.88  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[20][10]/D
+                                9.19          72.05 r       -62.86  (VIOLATED)
+   u_core/pc_q_reg[29]/D        9.25          72.11 f       -62.86  (VIOLATED)
+   u_core/pc_q_reg[1]/D         9.25          72.09 f       -62.85  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[17][2]/D
+                                9.27          72.05 f       -62.78  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[19][2]/D
+                                9.27          72.05 f       -62.78  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[26][2]/D
+                                9.27          72.05 f       -62.78  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[27][31]/D
+                                9.27          72.00 f       -62.73  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[3][21]/D
+                                9.19          71.23 r       -62.03  (VIOLATED)
+   u_core/u_regfile/regs_q_reg[24][11]/D
+                                9.19          71.08 r       -61.88  (VIOLATED)
+   u_core/pc_q_reg[0]/D         9.25          71.10 f       -61.85  (VIOLATED)
+   u_core/fault_pc_q_reg[26]/D
+                                9.19          70.38 r       -61.19  (VIOLATED)
+   u_core/fault_pc_q_reg[20]/D
+                                9.19          70.38 r       -61.19  (VIOLATED)
+   u_core/fault_pc_q_reg[12]/D
+                                9.19          70.38 r       -61.19  (VIOLATED)
+   u_core/fault_pc_q_reg[17]/D
+                                9.20          69.79 r       -60.60  (VIOLATED)
+   u_core/fault_pc_q_reg[23]/D
+                                9.20          69.79 r       -60.60  (VIOLATED)
+   u_core/fault_pc_q_reg[24]/D
+                                9.20          69.79 r       -60.60  (VIOLATED)
+   u_core/fault_pc_q_reg[25]/D
+                                9.20          69.79 r       -60.60  (VIOLATED)
+   u_core/cause_q_reg[2]/D      9.20          69.06 r       -59.86  (VIOLATED)
+   u_core/cause_q_reg[0]/D      9.18          68.96 r       -59.78  (VIOLATED)
+   u_core/cause_q_reg[1]/D      9.18          68.66 r       -59.48  (VIOLATED)
+   u_core/fault_pc_q_reg[10]/D
+                                9.19          67.79 r       -58.59  (VIOLATED)
+   u_core/cause_q_reg[3]/D      9.19          67.79 r       -58.59  (VIOLATED)
+   u_core/fault_pc_q_reg[14]/D
+                                9.19          67.79 r       -58.59  (VIOLATED)
+   u_core/fault_pc_q_reg[21]/D
+                                9.19          67.79 r       -58.59  (VIOLATED)
+   u_core/fault_pc_q_reg[31]/D
+                                9.19          67.79 r       -58.59  (VIOLATED)
+   u_core/fault_pc_q_reg[19]/D
+                                9.19          67.79 r       -58.59  (VIOLATED)
+   u_core/fault_pc_q_reg[2]/D
+                                9.19          67.75 r       -58.56  (VIOLATED)
+   u_core/fault_pc_q_reg[5]/D
+                                9.19          67.75 r       -58.56  (VIOLATED)
+   u_core/fault_pc_q_reg[7]/D
+                                9.19          67.72 r       -58.53  (VIOLATED)
+   u_core/fault_pc_q_reg[8]/D
+                                9.19          67.72 r       -58.53  (VIOLATED)
+   u_core/fault_pc_q_reg[0]/D
+                                9.19          67.42 r       -58.23  (VIOLATED)
+   u_core/fault_pc_q_reg[9]/D
+                                9.19          67.39 r       -58.19  (VIOLATED)
+   u_core/fault_pc_q_reg[18]/D
+                                9.20          67.39 r       -58.19  (VIOLATED)
+   u_core/fault_pc_q_reg[29]/D
+                                9.19          67.29 r       -58.09  (VIOLATED)
+   u_core/fault_pc_q_reg[11]/D
+                                9.19          67.21 r       -58.01  (VIOLATED)
+   u_core/fault_pc_q_reg[27]/D
+                                9.19          67.21 r       -58.01  (VIOLATED)
+   u_core/fault_pc_q_reg[30]/D
+                                9.19          66.81 r       -57.62  (VIOLATED)
+   u_core/fault_pc_q_reg[1]/D
+                                9.19          66.77 r       -57.57  (VIOLATED)
+   u_core/fault_pc_q_reg[16]/D
+                                9.20          66.74 r       -57.54  (VIOLATED)
+   u_core/fault_pc_q_reg[3]/D
+                                9.19          66.20 r       -57.01  (VIOLATED)
+   u_core/fault_pc_q_reg[15]/D
+                                9.19          66.20 r       -57.01  (VIOLATED)
+   u_core/fault_pc_q_reg[13]/D
+                                9.20          66.18 r       -56.98  (VIOLATED)
+   u_core/fault_pc_q_reg[28]/D
+                                9.19          65.76 r       -56.56  (VIOLATED)
+   u_core/fault_pc_q_reg[6]/D
+                                9.19          65.73 r       -56.54  (VIOLATED)
+   u_core/fault_pc_q_reg[22]/D
+                                9.19          65.73 r       -56.54  (VIOLATED)
+   u_acc/b_q_reg[13]/D          9.19          65.72 r       -56.53  (VIOLATED)
+   u_acc/b_q_reg[8]/D           9.20          65.69 r       -56.49  (VIOLATED)
+   u_acc/b_q_reg[10]/D          9.20          65.69 r       -56.49  (VIOLATED)
+   u_acc/b_q_reg[11]/D          9.20          65.69 r       -56.49  (VIOLATED)
+   u_acc/b_q_reg[12]/D          9.20          65.69 r       -56.49  (VIOLATED)
+   u_acc/b_q_reg[15]/D          9.20          65.69 r       -56.49  (VIOLATED)
+   u_acc/b_q_reg[9]/D           9.20          65.69 r       -56.49  (VIOLATED)
+   u_acc/b_q_reg[14]/D          9.20          65.69 r       -56.49  (VIOLATED)
+   u_acc/a_q_reg[11]/D          9.19          65.63 r       -56.44  (VIOLATED)
+   u_acc/a_q_reg[8]/D           9.20          65.63 r       -56.43  (VIOLATED)
+   u_acc/a_q_reg[10]/D          9.20          65.63 r       -56.43  (VIOLATED)
+   u_acc/a_q_reg[12]/D          9.20          65.63 r       -56.43  (VIOLATED)
+   u_acc/a_q_reg[13]/D          9.20          65.63 r       -56.43  (VIOLATED)
+   u_acc/a_q_reg[15]/D          9.20          65.63 r       -56.43  (VIOLATED)
+   u_acc/a_q_reg[9]/D           9.20          65.63 r       -56.43  (VIOLATED)
+   u_acc/a_q_reg[14]/D          9.20          65.63 r       -56.43  (VIOLATED)
+   u_core/fault_pc_q_reg[4]/D
+                                9.19          64.17 r       -54.99  (VIOLATED)
+   dmem_we                      5.55          60.50 f       -54.95  (VIOLATED)
+   test_we                      5.55          60.48 f       -54.93  (VIOLATED)
+   ext_be[1]                    5.55          59.96 r       -54.41  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[28]/D
+                                9.19          63.39 r       -54.20  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[26]/D
+                                9.19          63.36 r       -54.17  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[25]/D
+                                9.19          63.33 r       -54.14  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[27]/D
+                                9.19          63.33 r       -54.14  (VIOLATED)
+   ext_be[2]                    5.55          59.67 r       -54.12  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[26]/D
+                                9.19          63.28 r       -54.09  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[28]/D
+                                9.19          63.28 r       -54.09  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[25]/D
+                                9.19          63.22 r       -54.03  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[27]/D
+                                9.19          63.22 r       -54.03  (VIOLATED)
+   ext_wdata[29]                5.55          59.43 r       -53.88  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[26]/D
+                                9.19          63.03 r       -53.84  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[28]/D
+                                9.19          63.03 r       -53.84  (VIOLATED)
+   u_core/halted_q_reg/D        9.19          62.99 r       -53.81  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[25]/D
+                                9.19          62.97 r       -53.78  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[27]/D
+                                9.19          62.97 r       -53.78  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[24]/D
+                                9.19          62.86 r       -53.67  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[31]/D
+                                9.19          62.77 r       -53.58  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[24]/D
+                                9.19          62.75 r       -53.56  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[31]/D
+                                9.19          62.66 r       -53.47  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[30]/D
+                                9.19          62.64 r       -53.45  (VIOLATED)
+   imem_addr[1]                -0.15          53.28 r       -53.43  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[30]/D
+                                9.19          62.52 r       -53.33  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[24]/D
+                                9.19          62.50 r       -53.31  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[31]/D
+                                9.19          62.41 r       -53.22  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[18]/D
+                                9.19          62.37 r       -53.18  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[19]/D
+                                9.19          62.37 r       -53.18  (VIOLATED)
+   u_acc/b_q_reg[19]/D          9.19          62.37 r       -53.18  (VIOLATED)
+   u_acc/b_q_reg[16]/D          9.19          62.36 r       -53.17  (VIOLATED)
+   u_acc/b_q_reg[23]/D          9.19          62.36 r       -53.17  (VIOLATED)
+   u_acc/b_q_reg[17]/D          9.19          62.36 r       -53.17  (VIOLATED)
+   u_acc/b_q_reg[18]/D          9.19          62.36 r       -53.17  (VIOLATED)
+   u_acc/b_q_reg[20]/D          9.19          62.36 r       -53.17  (VIOLATED)
+   u_acc/b_q_reg[21]/D          9.19          62.36 r       -53.17  (VIOLATED)
+   u_acc/b_q_reg[22]/D          9.19          62.36 r       -53.17  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[30]/D
+                                9.19          62.27 r       -53.08  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[18]/D
+                                9.19          62.26 r       -53.07  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[19]/D
+                                9.19          62.26 r       -53.07  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[29]/D
+                                9.19          62.24 r       -53.05  (VIOLATED)
+   ext_wdata[27]                5.55          58.55 r       -53.00  (VIOLATED)
+   u_acc/a_q_reg[16]/D          9.19          62.16 r       -52.96  (VIOLATED)
+   u_acc/a_q_reg[23]/D          9.19          62.16 r       -52.96  (VIOLATED)
+   u_acc/a_q_reg[17]/D          9.19          62.16 r       -52.96  (VIOLATED)
+   u_acc/a_q_reg[18]/D          9.19          62.16 r       -52.96  (VIOLATED)
+   u_acc/a_q_reg[20]/D          9.19          62.16 r       -52.96  (VIOLATED)
+   u_acc/a_q_reg[21]/D          9.19          62.16 r       -52.96  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[29]/D
+                                9.19          62.13 r       -52.94  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[18]/D
+                                9.19          62.01 r       -52.82  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[19]/D
+                                9.19          62.01 r       -52.82  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[17]/D
+                                9.19          61.90 r       -52.71  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[29]/D
+                                9.19          61.88 r       -52.69  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[17]/D
+                                9.19          61.79 r       -52.60  (VIOLATED)
+   u_acc/a_q_reg[19]/D          9.19          61.64 r       -52.44  (VIOLATED)
+   u_acc/a_q_reg[22]/D          9.19          61.64 r       -52.44  (VIOLATED)
+   ext_wdata[18]                5.55          57.96 r       -52.41  (VIOLATED)
+   ext_addr[0]                  5.55          57.90 f       -52.35  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[17]/D
+                                9.19          61.54 r       -52.35  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[16]/D
+                                9.19          61.52 r       -52.33  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[16]/D
+                                9.19          61.40 r       -52.21  (VIOLATED)
+   ext_wdata[14]                5.55          57.75 r       -52.20  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[22]/D
+                                9.19          61.35 r       -52.16  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[22]/D
+                                9.19          61.24 r       -52.05  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[16]/D
+                                9.19          61.15 r       -51.96  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[22]/D
+                                9.19          60.99 r       -51.80  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[21]/D
+                                9.19          60.96 r       -51.77  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[23]/D
+                                9.19          60.96 r       -51.77  (VIOLATED)
+   ext_wdata[2]                 5.55          57.32 r       -51.77  (VIOLATED)
+   ext_be[0]                    5.55          57.30 f       -51.75  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[21]/D
+                                9.19          60.85 r       -51.66  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[23]/D
+                                9.19          60.85 r       -51.66  (VIOLATED)
+   ext_wdata[21]                5.55          57.11 r       -51.56  (VIOLATED)
+   ext_be[3]                    5.55          57.01 r       -51.46  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[20]/D
+                                9.19          60.49 r       -51.30  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[20]/D
+                                9.19          60.38 r       -51.19  (VIOLATED)
+   u_acc/a_q_reg[29]/D          9.19          59.81 r       -50.61  (VIOLATED)
+   u_acc/b_q_reg[29]/D          9.19          59.81 r       -50.61  (VIOLATED)
+   ext_wdata[19]                5.55          55.99 f       -50.44  (VIOLATED)
+   ext_wdata[3]                 5.55          55.95 f       -50.40  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[21]/D
+                                9.19          59.51 r       -50.32  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[23]/D
+                                9.19          59.51 r       -50.32  (VIOLATED)
+   u_acc/b_q_reg[1]/D           9.19          59.13 r       -49.94  (VIOLATED)
+   u_acc/b_q_reg[7]/D           9.19          59.13 r       -49.94  (VIOLATED)
+   u_acc/b_q_reg[0]/D           9.19          59.13 r       -49.94  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[20]/D
+                                9.19          59.05 r       -49.86  (VIOLATED)
+   u_acc/a_q_reg[27]/D          9.19          58.92 r       -49.72  (VIOLATED)
+   u_acc/b_q_reg[27]/D          9.19          58.92 r       -49.72  (VIOLATED)
+   u_acc/b_q_reg[24]/D          9.19          58.77 r       -49.58  (VIOLATED)
+   u_acc/b_q_reg[25]/D          9.19          58.77 r       -49.58  (VIOLATED)
+   u_acc/b_q_reg[26]/D          9.19          58.77 r       -49.58  (VIOLATED)
+   u_acc/b_q_reg[30]/D          9.19          58.77 r       -49.58  (VIOLATED)
+   u_acc/a_q_reg[4]/D           9.19          58.72 r       -49.53  (VIOLATED)
+   u_acc/a_q_reg[2]/D           9.19          58.72 r       -49.53  (VIOLATED)
+   u_acc/a_q_reg[3]/D           9.19          58.72 r       -49.53  (VIOLATED)
+   u_acc/a_q_reg[24]/D          9.19          58.71 r       -49.51  (VIOLATED)
+   u_acc/a_q_reg[25]/D          9.19          58.71 r       -49.51  (VIOLATED)
+   u_acc/a_q_reg[26]/D          9.19          58.71 r       -49.51  (VIOLATED)
+   u_acc/a_q_reg[31]/D          9.19          58.71 r       -49.51  (VIOLATED)
+   u_acc/b_q_reg[5]/D           9.19          58.65 r       -49.46  (VIOLATED)
+   u_acc/b_q_reg[6]/D           9.19          58.65 r       -49.46  (VIOLATED)
+   u_acc/b_q_reg[4]/D           9.19          58.59 r       -49.40  (VIOLATED)
+   u_acc/b_q_reg[2]/D           9.19          58.59 r       -49.40  (VIOLATED)
+   u_acc/b_q_reg[3]/D           9.19          58.59 r       -49.40  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[15]/D
+                                9.19          58.45 r       -49.26  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[15]/D
+                                9.19          58.34 r       -49.15  (VIOLATED)
+   u_acc/a_q_reg[1]/D           9.19          58.26 r       -49.06  (VIOLATED)
+   u_acc/a_q_reg[7]/D           9.19          58.26 r       -49.06  (VIOLATED)
+   u_acc/a_q_reg[0]/D           9.19          58.26 r       -49.06  (VIOLATED)
+   u_acc/b_q_reg[28]/D          9.19          58.25 r       -49.06  (VIOLATED)
+   u_acc/b_q_reg[31]/D          9.19          58.25 r       -49.06  (VIOLATED)
+   u_acc/a_q_reg[5]/D           9.19          58.24 r       -49.05  (VIOLATED)
+   u_acc/a_q_reg[6]/D           9.19          58.24 r       -49.05  (VIOLATED)
+   u_acc/a_q_reg[28]/D          9.19          58.19 r       -48.99  (VIOLATED)
+   u_acc/a_q_reg[30]/D          9.19          58.19 r       -48.99  (VIOLATED)
+   ext_wdata[28]                5.55          54.25 r       -48.70  (VIOLATED)
+   u_acc/done_q_reg/D           9.20          57.72 r       -48.52  (VIOLATED)
+   u_acc/busy_q_reg/D           9.27          57.75 f       -48.48  (VIOLATED)
+   u_acc/k_q_reg[0]/D           9.25          57.46 f       -48.21  (VIOLATED)
+   ext_addr[5]                  5.55          53.67 f       -48.12  (VIOLATED)
+   ext_wdata[20]                5.55          53.61 r       -48.06  (VIOLATED)
+   ext_addr[1]                  5.55          53.54 f       -47.99  (VIOLATED)
+   ext_addr[4]                  5.55          53.53 r       -47.98  (VIOLATED)
+   ext_wdata[9]                 5.55          53.49 r       -47.94  (VIOLATED)
+   ext_wdata[31]                5.55          53.45 r       -47.90  (VIOLATED)
+   ext_wdata[15]                5.55          53.40 r       -47.85  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[15]/D
+                                9.19          57.00 r       -47.81  (VIOLATED)
+   ext_wdata[4]                 5.55          52.96 r       -47.41  (VIOLATED)
+   u_acc/err_q_reg/D            9.27          56.63 f       -47.36  (VIOLATED)
+   ext_wdata[22]                5.55          52.65 r       -47.10  (VIOLATED)
+   ext_wdata[0]                 5.55          52.19 r       -46.64  (VIOLATED)
+   ext_wdata[17]                5.55          51.96 r       -46.41  (VIOLATED)
+   ext_wdata[24]                5.55          51.78 r       -46.23  (VIOLATED)
+   ext_wdata[13]                5.55          51.68 r       -46.13  (VIOLATED)
+   ext_wdata[8]                 5.55          51.62 r       -46.07  (VIOLATED)
+   ext_wdata[16]                5.55          51.62 r       -46.07  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[26]/D
+                                9.19          55.11 r       -45.92  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[28]/D
+                                9.19          55.11 r       -45.92  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[25]/D
+                                9.19          55.05 r       -45.86  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[27]/D
+                                9.19          55.05 r       -45.86  (VIOLATED)
+   ext_wdata[1]                 5.55          51.22 r       -45.67  (VIOLATED)
+   ext_wdata[26]                5.55          51.16 r       -45.61  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[24]/D
+                                9.19          54.58 r       -45.39  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[31]/D
+                                9.19          54.49 r       -45.30  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[30]/D
+                                9.19          54.36 r       -45.17  (VIOLATED)
+   ext_wdata[25]                5.55          50.70 r       -45.15  (VIOLATED)
+   ext_addr[6]                  5.55          50.50 f       -44.95  (VIOLATED)
+   ext_wdata[23]                5.55          50.49 r       -44.94  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[18]/D
+                                9.19          54.04 r       -44.85  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[19]/D
+                                9.19          54.04 r       -44.85  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[29]/D
+                                9.19          53.96 r       -44.77  (VIOLATED)
+   ext_wdata[10]                5.55          50.27 r       -44.72  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[17]/D
+                                9.19          53.57 r       -44.38  (VIOLATED)
+   ext_wdata[30]                5.55          49.92 r       -44.37  (VIOLATED)
+   ext_addr[27]                 5.55          49.75 f       -44.20  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[16]/D
+                                9.19          53.23 r       -44.04  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[21]/D
+                                9.19          53.16 r       -43.97  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[23]/D
+                                9.19          53.16 r       -43.97  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[22]/D
+                                9.19          53.07 r       -43.88  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[20]/D
+                                9.19          52.70 r       -43.51  (VIOLATED)
+   ext_addr[20]                 5.55          49.03 r       -43.48  (VIOLATED)
+   ext_addr[26]                 5.55          48.98 f       -43.43  (VIOLATED)
+   ext_addr[22]                 5.55          48.98 f       -43.43  (VIOLATED)
+   ext_addr[30]                 5.55          48.94 f       -43.39  (VIOLATED)
+   ext_addr[21]                 5.55          48.91 f       -43.36  (VIOLATED)
+   ext_addr[31]                 5.55          48.89 r       -43.34  (VIOLATED)
+   ext_addr[11]                 5.55          48.83 f       -43.28  (VIOLATED)
+   ext_addr[15]                 5.55          48.75 f       -43.20  (VIOLATED)
+   ext_addr[24]                 5.55          48.74 f       -43.19  (VIOLATED)
+   ext_addr[9]                  5.55          48.74 f       -43.19  (VIOLATED)
+   ext_addr[17]                 5.55          48.65 f       -43.10  (VIOLATED)
+   ext_addr[3]                  5.55          48.64 f       -43.09  (VIOLATED)
+   ext_addr[16]                 5.55          48.58 f       -43.03  (VIOLATED)
+   ext_wdata[11]                5.55          48.54 f       -42.99  (VIOLATED)
+   ext_addr[2]                  5.55          48.42 f       -42.87  (VIOLATED)
+   ext_addr[8]                  5.55          48.26 r       -42.71  (VIOLATED)
+   ext_addr[13]                 5.55          48.04 f       -42.49  (VIOLATED)
+   ext_addr[23]                 5.55          47.70 f       -42.15  (VIOLATED)
+   ext_addr[7]                  5.55          47.67 f       -42.12  (VIOLATED)
+   ext_addr[28]                 5.55          47.60 f       -42.05  (VIOLATED)
+   ext_addr[25]                 5.55          47.51 f       -41.96  (VIOLATED)
+   ext_wdata[5]                 5.55          47.50 f       -41.95  (VIOLATED)
+   ext_addr[10]                 5.55          47.11 f       -41.56  (VIOLATED)
+   ext_wdata[7]                 5.55          47.11 r       -41.56  (VIOLATED)
+   ext_addr[14]                 5.55          46.85 f       -41.30  (VIOLATED)
+   ext_wdata[6]                 5.55          46.77 f       -41.22  (VIOLATED)
+   ext_addr[29]                 5.55          46.71 r       -41.16  (VIOLATED)
+   ext_wdata[12]                5.55          46.65 f       -41.10  (VIOLATED)
+   ext_addr[19]                 5.55          46.58 f       -41.03  (VIOLATED)
+   ext_addr[18]                 5.55          46.58 f       -41.03  (VIOLATED)
+   ext_addr[12]                 5.55          46.49 r       -40.94  (VIOLATED)
+   imem_addr[0]                -0.15          39.07 r       -39.22  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[15]/D
+                                9.19          47.39 r       -38.20  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[14]/D
+                                9.19          45.78 r       -36.59  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[14]/D
+                                9.19          45.66 r       -36.47  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[13]/D
+                                9.19          45.18 r       -35.99  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[13]/D
+                                9.19          45.08 r       -35.89  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[12]/D
+                                9.19          44.69 r       -35.50  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[12]/D
+                                9.19          44.59 r       -35.40  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[14]/D
+                                9.19          44.59 r       -35.40  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[11]/D
+                                9.19          44.14 r       -34.95  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[11]/D
+                                9.19          44.01 r       -34.82  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[13]/D
+                                9.19          44.00 r       -34.81  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[10]/D
+                                9.19          43.80 r       -34.61  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[10]/D
+                                9.19          43.67 r       -34.48  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[12]/D
+                                9.19          43.51 r       -34.32  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[9]/D
+                                9.19          43.30 r       -34.11  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[9]/D
+                                9.19          43.17 r       -33.98  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[11]/D
+                                9.19          42.95 r       -33.76  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[8]/D
+                                9.19          42.64 r       -33.45  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[10]/D
+                                9.19          42.61 r       -33.42  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[8]/D
+                                9.19          42.51 r       -33.32  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[9]/D
+                                9.19          42.11 r       -32.92  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[7]/D
+                                9.19          41.66 r       -32.47  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[7]/D
+                                9.19          41.53 r       -32.33  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[8]/D
+                                9.19          41.45 r       -32.26  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[6]/D
+                                9.19          40.65 r       -31.45  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[6]/D
+                                9.19          40.51 r       -31.32  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[7]/D
+                                9.19          40.47 r       -31.27  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[5]/D
+                                9.19          39.99 r       -30.80  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[5]/D
+                                9.19          39.86 r       -30.67  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[6]/D
+                                9.19          39.45 r       -30.26  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[4]/D
+                                9.19          39.14 r       -29.95  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[4]/D
+                                9.19          39.01 r       -29.82  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[5]/D
+                                9.19          38.80 r       -29.61  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[3]/D
+                                9.19          38.38 r       -29.18  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[3]/D
+                                9.19          38.24 r       -29.04  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[4]/D
+                                9.19          37.95 r       -28.75  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[2]/D
+                                9.19          37.89 r       -28.69  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[2]/D
+                                9.19          37.79 r       -28.59  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[3]/D
+                                9.19          37.18 r       -27.99  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[1]/D
+                                9.19          37.12 r       -27.93  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[1]/D
+                                9.19          37.12 r       -27.93  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[2]/D
+                                9.19          36.69 r       -27.50  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[0]/D
+                                9.19          35.94 r       -26.74  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[1].u_pe/acc_q_reg[0]/D
+                                9.19          35.94 r       -26.74  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[14]/D
+                                9.19          35.81 r       -26.62  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[11]/D
+                                9.19          35.66 r       -26.47  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[13]/D
+                                9.19          35.32 r       -26.13  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[10]/D
+                                9.19          35.31 r       -26.12  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[12]/D
+                                9.19          34.83 r       -25.64  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[9]/D
+                                9.19          34.82 r       -25.63  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[7]/D
+                                9.19          34.75 r       -25.56  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[6]/D
+                                9.19          34.40 r       -25.21  (VIOLATED)
+   imem_addr[9]                -0.15          24.98 r       -25.13  (VIOLATED)
+   imem_addr[2]                -0.15          24.85 r       -25.00  (VIOLATED)
+   imem_addr[4]                -0.15          24.85 r       -25.00  (VIOLATED)
+   imem_addr[5]                -0.15          24.85 r       -25.00  (VIOLATED)
+   imem_addr[6]                -0.15          24.85 r       -25.00  (VIOLATED)
+   imem_addr[7]                -0.15          24.85 r       -25.00  (VIOLATED)
+   imem_addr[8]                -0.15          24.85 r       -25.00  (VIOLATED)
+   imem_addr[10]               -0.15          24.85 r       -25.00  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[8]/D
+                                9.19          34.18 r       -24.99  (VIOLATED)
+   imem_addr[3]                -0.15          24.74 r       -24.89  (VIOLATED)
+   imem_addr[11]               -0.15          24.59 r       -24.74  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[5]/D
+                                9.19          33.91 r       -24.72  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[4]/D
+                                9.19          33.26 r       -24.07  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[3]/D
+                                9.19          32.52 r       -23.33  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[2]/D
+                                9.19          32.01 r       -22.81  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[1]/D
+                                9.19          31.76 r       -22.57  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[1]/D
+                                9.19          31.76 r       -22.57  (VIOLATED)
+   imem_addr[15]               -0.15          16.36 r       -16.51  (VIOLATED)
+   imem_addr[30]               -0.15          16.36 r       -16.51  (VIOLATED)
+   imem_addr[12]               -0.15          16.27 r       -16.42  (VIOLATED)
+   imem_addr[18]               -0.15          16.20 r       -16.35  (VIOLATED)
+   imem_addr[19]               -0.15          16.17 r       -16.32  (VIOLATED)
+   imem_addr[31]               -0.15          15.72 r       -15.87  (VIOLATED)
+   imem_addr[29]               -0.15          15.18 r       -15.33  (VIOLATED)
+   imem_addr[24]               -0.15          12.97 r       -13.12  (VIOLATED)
+   imem_addr[26]               -0.15          12.88 r       -13.03  (VIOLATED)
+   imem_addr[13]               -0.15          12.85 r       -13.00  (VIOLATED)
+   imem_addr[23]               -0.15          12.85 r       -13.00  (VIOLATED)
+   imem_addr[25]               -0.15          12.83 r       -12.98  (VIOLATED)
+   imem_addr[20]               -0.15          12.81 r       -12.96  (VIOLATED)
+   imem_addr[22]               -0.15          12.80 r       -12.95  (VIOLATED)
+   imem_addr[27]               -0.15          12.80 r       -12.95  (VIOLATED)
+   imem_addr[17]               -0.15          12.78 r       -12.93  (VIOLATED)
+   u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[0]/D
+                                9.19          22.05 r       -12.85  (VIOLATED)
+   imem_addr[14]               -0.15          12.70 r       -12.85  (VIOLATED)
+   imem_addr[16]               -0.15          12.68 r       -12.83  (VIOLATED)
+   imem_addr[21]               -0.15          12.68 r       -12.83  (VIOLATED)
+   u_acc/u_array/g_row[1].g_col[0].u_pe/acc_q_reg[0]/D
+                                9.19          21.17 r       -11.97  (VIOLATED)
+   imem_addr[28]               -0.15          10.50 r       -10.65  (VIOLATED)
+   halted                       7.50           8.82 r        -1.32  (VIOLATED)
+   fault_pc[2]                  7.50           8.75 r        -1.25  (VIOLATED)
+   fault_pc[4]                  7.50           8.75 r        -1.25  (VIOLATED)
+   fault_pc[5]                  7.50           8.75 r        -1.25  (VIOLATED)
+   fault_pc[3]                  7.50           8.65 r        -1.15  (VIOLATED)
+   fault_pc[15]                 7.50           8.65 r        -1.15  (VIOLATED)
+   fault_pc[9]                  7.50           8.63 r        -1.13  (VIOLATED)
+   fault_pc[13]                 7.50           8.63 r        -1.13  (VIOLATED)
+   fault_pc[16]                 7.50           8.63 r        -1.13  (VIOLATED)
+   fault_pc[17]                 7.50           8.63 r        -1.13  (VIOLATED)
+   fault_pc[18]                 7.50           8.63 r        -1.13  (VIOLATED)
+   fault_pc[23]                 7.50           8.63 r        -1.13  (VIOLATED)
+   fault_pc[24]                 7.50           8.63 r        -1.13  (VIOLATED)
+   fault_pc[25]                 7.50           8.63 r        -1.13  (VIOLATED)
+   fault_cause[3]               7.50           8.61 r        -1.11  (VIOLATED)
+   fault_pc[0]                  7.50           8.61 r        -1.11  (VIOLATED)
+   fault_pc[1]                  7.50           8.61 r        -1.11  (VIOLATED)
+   fault_pc[6]                  7.50           8.61 r        -1.11  (VIOLATED)
+   fault_pc[7]                  7.50           8.61 r        -1.11  (VIOLATED)
+   fault_pc[8]                  7.50           8.61 r        -1.11  (VIOLATED)
+   fault_pc[10]                 7.50           8.61 r        -1.11  (VIOLATED)
+   fault_pc[11]                 7.50           8.61 r        -1.11  (VIOLATED)
+   fault_pc[12]                 7.50           8.61 r        -1.11  (VIOLATED)
+   fault_pc[14]                 7.50           8.61 r        -1.11  (VIOLATED)
+   fault_pc[19]                 7.50           8.61 r        -1.11  (VIOLATED)
+   fault_pc[20]                 7.50           8.61 r        -1.11  (VIOLATED)
+   fault_pc[21]                 7.50           8.61 r        -1.11  (VIOLATED)
+   fault_pc[22]                 7.50           8.61 r        -1.11  (VIOLATED)
+   fault_pc[26]                 7.50           8.61 r        -1.11  (VIOLATED)
+   fault_pc[27]                 7.50           8.61 r        -1.11  (VIOLATED)
+   fault_pc[28]                 7.50           8.61 r        -1.11  (VIOLATED)
+   fault_pc[29]                 7.50           8.61 r        -1.11  (VIOLATED)
+   fault_pc[30]                 7.50           8.61 r        -1.11  (VIOLATED)
+   fault_pc[31]                 7.50           8.61 r        -1.11  (VIOLATED)
+   fault_tval[2]                7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[3]                7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[4]                7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[5]                7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[6]                7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[7]                7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[8]                7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[9]                7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[10]               7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[12]               7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[13]               7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[14]               7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[15]               7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[16]               7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[17]               7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[18]               7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[19]               7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[20]               7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[21]               7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[22]               7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[23]               7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[24]               7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[25]               7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[26]               7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[28]               7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[29]               7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[30]               7.50           8.58 r        -1.08  (VIOLATED)
+   fault_tval[31]               7.50           8.58 r        -1.08  (VIOLATED)
+   fault_cause[2]               7.50           8.47 f        -0.97  (VIOLATED)
+   fault_tval[1]                7.50           8.44 r        -0.94  (VIOLATED)
+   fault_tval[11]               7.50           8.39 f        -0.89  (VIOLATED)
+   fault_tval[27]               7.50           8.39 f        -0.89  (VIOLATED)
+
+
+   max_area
+
+                             Required        Actual
+   Design                      Area           Area           Slack
+   -----------------------------------------------------------------
+   soc_top                      0.00       175702.11      -175702.11
+                                                                    (VIOLATED)
+
+
+1

@@ -1,0 +1,1 @@
+stage=power tool=icc design=soc_top mode=saif workload=fw_acc dynamic=1.5072mW leakage=749.3384uW corner=max

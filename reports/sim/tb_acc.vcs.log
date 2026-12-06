@@ -1,0 +1,13 @@
+Command: /home/mi1497/vlsi/project/rv32i_soc/build/vcs-src/tb_acc/./simv +seed=1 +vectors=/home/mi1497/vlsi/project/rv32i_soc/tests/vectors/acc_vectors.hex -l /home/mi1497/vlsi/project/rv32i_soc/reports/sim/tb_acc.vcs.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP2_Full64; Runtime version V-2023.12-SP2_Full64;  Dec  6 17:19 2026
+[0] seed = 1
+loaded 2008 golden vectors from /home/mi1497/vlsi/project/rv32i_soc/tests/vectors/acc_vectors.hex
+TEST PASSED: tb_acc (36195 checks, seed 1)
+$finish called from file "tb/tb_util.svh", line 49.
+$finish at simulation time            241157000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 241157000 ps
+CPU Time:      0.250 seconds;       Data structure size:   0.2Mb
+Sun Dec  6 17:19:56 2026

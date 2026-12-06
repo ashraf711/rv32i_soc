@@ -1,0 +1,76 @@
+Information: Changed wire load model for 'acc_mac_pe_ACC_W32_0' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'acc_mac_pe_ACC_W32_1' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'acc_mac_pe_ACC_W32_2' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'acc_mac_pe_ACC_W32_3' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'acc_mac_array_N2_ACC_W32' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'acc_top' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'soc_addr_decoder' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'rv32i_lsu' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'rv32i_branch_cmp' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'rv32i_alu' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'rv32i_regfile_1' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'rv32i_imm_gen' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'rv32i_decoder' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'rv32i_core_1' from '(none)' to 'ForQA'. (OPT-170)
+  Allocating blocks in 'DW02_mult_A_width8_B_width8'
+Information: Changed wire load model for 'DW_rash_A_width32_SH_width5' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for '*ASHR_UNS_UNS_OP_32_5_32' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'DW_rash_A_width23_SH_width4' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for '*ASHR_UNS_UNS_OP_23_4_23' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'DW01_add_width32' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for '*ADD_TC_OP_32_16_32' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'DW02_mult_A_width8_B_width8' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for '*MULT_TC_OP_8_8_16' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'DW01_add_width32' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for '*ADD_TC_OP_32_16_32' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'DW02_mult_A_width8_B_width8' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for '*MULT_TC_OP_8_8_16' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'DW01_add_width32' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for '*ADD_TC_OP_32_16_32' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'DW02_mult_A_width8_B_width8' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for '*MULT_TC_OP_8_8_16' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'DW01_add_width32' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for '*ADD_TC_OP_32_16_32' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'DW02_mult_A_width8_B_width8' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for '*MULT_TC_OP_8_8_16' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'DW01_add_width32' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for '*ADD_UNS_OP_32_3_32' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'DW01_add_width32' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for '*ADD_UNS_OP_32_32_32' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'DW_rash_A_width32_SH_width5' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for '*ASHR_UNS_UNS_OP_32_5_32' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'DW01_ash_A_width4_SH_width2' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for '*ASH_UNS_UNS_OP_4_2_4' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'DW01_cmp2_width32' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for '*LT_UNS_OP_32_32_1' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'DW01_cmp2_width32' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for '*LT_TC_OP_32_32_1' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'DW01_cmp6_width32' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for '*EQ_UNS_OP_32_32_1' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'DW_rash_A_width32_SH_width5' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for '*ASHR_TC_UNS_OP_32_5_32' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'DW_rash_A_width32_SH_width5' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for '*ASHR_UNS_UNS_OP_32_5_32' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'DW01_ash_A_width32_SH_width5' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for '*ASH_UNS_UNS_OP_32_5_32' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'DW01_add_width33' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for '*ADD_UNS_OP_33_1_33' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for 'DW01_add_width33' from '(none)' to 'ForQA'. (OPT-170)
+Information: Changed wire load model for '*ADD_UNS_OP_32_32_33' from '(none)' to 'ForQA'. (OPT-170)
+Information: Updating design information... (UID-85)
+Warning: Design 'soc_top' contains 3 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+
+Information: Checking generated_clocks...
+
+Information: Checking loops...
+
+Information: Checking no_input_delay...
+
+Information: Checking unconstrained_endpoints...
+
+Information: Checking pulse_clock_cell_type...
+
+Information: Checking no_driving_cell...
+
+Information: Checking partial_input_delay...
+1

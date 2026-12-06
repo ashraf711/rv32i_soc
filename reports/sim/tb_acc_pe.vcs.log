@@ -1,0 +1,12 @@
+Command: /home/mi1497/vlsi/project/rv32i_soc/build/vcs-src/tb_acc_pe/./simv +seed=1 -l /home/mi1497/vlsi/project/rv32i_soc/reports/sim/tb_acc_pe.vcs.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP2_Full64; Runtime version V-2023.12-SP2_Full64;  Dec  6 17:16 2026
+[0] seed = 1
+TEST PASSED: tb_acc_pe (196609 checks, seed 1)
+$finish called from file "tb/tb_util.svh", line 49.
+$finish at simulation time           1966096000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 1966096000 ps
+CPU Time:      0.260 seconds;       Data structure size:   0.0Mb
+Sun Dec  6 17:16:45 2026

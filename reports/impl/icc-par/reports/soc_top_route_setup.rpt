@@ -1,0 +1,810 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 10
+Design : soc_top
+Version: V-2023.12-SP5
+Date   : Sun Dec  6 16:07:03 2026
+****************************************
+
+ * Some/all delay information is back-annotated.
+
+Operating Conditions: WORST   Library: saed90nm_max
+	Parasitic source    : LPE
+	Parasitic mode      : RealRC
+	Extraction mode     : MIN_MAX
+	Extraction derating : 125/125/125
+
+Information: Percent of Arnoldi-based delays = 20.41%
+
+  Startpoint: imem_rdata[22]
+              (input port clocked by clk)
+  Endpoint: test_we (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    1.85       1.85 r
+  imem_rdata[22] (in)                                     0.37       2.22 r
+  u_core/imem_rdata[22] (rv32i_core_1)                    0.00       2.22 r
+  u_core/u_regfile/rs2_addr[2] (rv32i_regfile_1)          0.00       2.22 r
+  u_core/u_regfile/U54/Q (AND2X2)                         0.55 &     2.77 r
+  u_core/u_regfile/U4052/QN (NAND2X2)                     0.23 &     3.00 f
+  u_core/u_regfile/U2037/ZN (INVX8)                       0.12 @     3.12 r
+  u_core/u_regfile/U2411/QN (NAND2X4)                     0.14 @     3.26 f
+  u_core/u_regfile/U1827/ZN (INVX8)                       0.08 @     3.34 r
+  u_core/u_regfile/U5258/Q (AO22X1)                       0.31 @     3.64 r
+  u_core/u_regfile/U660/QN (AOI221X1)                     0.33 &     3.98 f
+  u_core/u_regfile/U2090/QN (NAND4X0)                     0.14 &     4.12 r
+  u_core/u_regfile/U2192/ZN (INVX1)                       0.18 &     4.29 f
+  u_core/u_regfile/U4116/QN (NAND2X4)                     0.12 &     4.41 r
+  u_core/u_regfile/U2158/QN (NAND2X4)                     0.10 &     4.52 f
+  u_core/u_regfile/U2159/ZN (INVX4)                       0.07 &     4.58 r
+  u_core/u_regfile/rs2_data[8] (rv32i_regfile_1)          0.00       4.58 r
+  u_core/U614/Q (MUX21X1)                                 0.31 &     4.90 r
+  u_core/u_alu/b[8] (rv32i_alu)                           0.00       4.90 r
+  u_core/u_alu/U452/ZN (INVX4)                            0.11 &     5.00 f
+  u_core/u_alu/U122/ZN (INVX4)                            0.06 &     5.06 r
+  u_core/u_alu/U116/QN (NAND2X4)                          0.08 &     5.14 f
+  u_core/u_alu/U120/QN (NAND2X4)                          0.09 &     5.23 r
+  u_core/u_alu/add_1_root_add_37_2/B[8] (rv32i_alu_DW01_add_4)
+                                                          0.00       5.23 r
+  u_core/u_alu/add_1_root_add_37_2/U742/QN (NAND2X4)      0.10 &     5.33 f
+  u_core/u_alu/add_1_root_add_37_2/U745/ZN (INVX2)        0.06 &     5.39 r
+  u_core/u_alu/add_1_root_add_37_2/U744/QN (NAND3X0)      0.16 &     5.55 f
+  u_core/u_alu/add_1_root_add_37_2/U683/QN (NAND2X2)      0.09 &     5.64 r
+  u_core/u_alu/add_1_root_add_37_2/U686/ZN (INVX2)        0.10 &     5.74 f
+  u_core/u_alu/add_1_root_add_37_2/U684/QN (NAND2X4)      0.08 &     5.82 r
+  u_core/u_alu/add_1_root_add_37_2/U186/QN (NAND2X4)      0.10 &     5.92 f
+  u_core/u_alu/add_1_root_add_37_2/U189/ZN (INVX2)        0.10 &     6.02 r
+  u_core/u_alu/add_1_root_add_37_2/U188/QN (NOR2X4)       0.10 &     6.12 f
+  u_core/u_alu/add_1_root_add_37_2/U521/QN (NAND2X4)      0.08 &     6.19 r
+  u_core/u_alu/add_1_root_add_37_2/U823/ZN (INVX2)        0.07 &     6.26 f
+  u_core/u_alu/add_1_root_add_37_2/U766/QN (NAND2X2)      0.08 &     6.34 r
+  u_core/u_alu/add_1_root_add_37_2/U794/ZN (INVX2)        0.08 &     6.42 f
+  u_core/u_alu/add_1_root_add_37_2/U822/QN (NAND2X4)      0.06 &     6.48 r
+  u_core/u_alu/add_1_root_add_37_2/U25/QN (NAND2X2)       0.10 &     6.58 f
+  u_core/u_alu/add_1_root_add_37_2/U376/QN (NAND2X4)      0.10 &     6.68 r
+  u_core/u_alu/add_1_root_add_37_2/U756/ZN (INVX4)        0.07 &     6.75 f
+  u_core/u_alu/add_1_root_add_37_2/U90/QN (NAND2X4)       0.06 &     6.81 r
+  u_core/u_alu/add_1_root_add_37_2/U87/QN (NAND2X4)       0.09 &     6.91 f
+  u_core/u_alu/add_1_root_add_37_2/SUM[29] (rv32i_alu_DW01_add_4)
+                                                          0.00       6.91 f
+  u_core/u_alu/U530/QN (NAND2X4)                          0.07 &     6.98 r
+  u_core/u_alu/U417/QN (NAND2X4)                          0.11 &     7.09 f
+  u_core/u_alu/result[29] (rv32i_alu)                     0.00       7.09 f
+  u_core/dmem_addr[29] (rv32i_core_1)                     0.00       7.09 f
+  u_decode/d_addr[29] (soc_addr_decoder)                  0.00       7.09 f
+  u_decode/U3/QN (NOR2X4)                                 0.12 &     7.21 r
+  u_decode/U27/QN (NAND2X4)                               0.10 &     7.31 f
+  u_decode/U29/ZN (INVX4)                                 0.07 &     7.39 r
+  u_decode/U76/QN (NAND2X4)                               0.11 &     7.49 f
+  u_decode/U33/QN (NOR2X4)                                0.11 &     7.60 r
+  u_decode/U72/QN (NAND2X4)                               0.12 &     7.72 f
+  u_decode/U16/QN (NOR2X4)                                0.12 &     7.84 r
+  u_decode/sel_test (soc_addr_decoder)                    0.00       7.84 r
+  U126/QN (NAND2X4)                                       0.09 &     7.93 f
+  U151/ZN (INVX4)                                         0.09 &     8.02 r
+  test_we (out)                                           0.00 &     8.02 r
+  data arrival time                                                  8.02
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock uncertainty                                      -0.50       9.50
+  output external delay                                  -3.95       5.55
+  data required time                                                 5.55
+  --------------------------------------------------------------------------
+  data required time                                                 5.55
+  data arrival time                                                 -8.02
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.47
+
+
+  Startpoint: imem_rdata[22]
+              (input port clocked by clk)
+  Endpoint: dmem_we (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    1.85       1.85 r
+  imem_rdata[22] (in)                                     0.37       2.22 r
+  u_core/imem_rdata[22] (rv32i_core_1)                    0.00       2.22 r
+  u_core/u_regfile/rs2_addr[2] (rv32i_regfile_1)          0.00       2.22 r
+  u_core/u_regfile/U54/Q (AND2X2)                         0.55 &     2.77 r
+  u_core/u_regfile/U4052/QN (NAND2X2)                     0.23 &     3.00 f
+  u_core/u_regfile/U2037/ZN (INVX8)                       0.12 @     3.12 r
+  u_core/u_regfile/U2411/QN (NAND2X4)                     0.14 @     3.26 f
+  u_core/u_regfile/U1827/ZN (INVX8)                       0.08 @     3.34 r
+  u_core/u_regfile/U5258/Q (AO22X1)                       0.31 @     3.64 r
+  u_core/u_regfile/U660/QN (AOI221X1)                     0.33 &     3.98 f
+  u_core/u_regfile/U2090/QN (NAND4X0)                     0.14 &     4.12 r
+  u_core/u_regfile/U2192/ZN (INVX1)                       0.18 &     4.29 f
+  u_core/u_regfile/U4116/QN (NAND2X4)                     0.12 &     4.41 r
+  u_core/u_regfile/U2158/QN (NAND2X4)                     0.10 &     4.52 f
+  u_core/u_regfile/U2159/ZN (INVX4)                       0.07 &     4.58 r
+  u_core/u_regfile/rs2_data[8] (rv32i_regfile_1)          0.00       4.58 r
+  u_core/U614/Q (MUX21X1)                                 0.31 &     4.90 r
+  u_core/u_alu/b[8] (rv32i_alu)                           0.00       4.90 r
+  u_core/u_alu/U452/ZN (INVX4)                            0.11 &     5.00 f
+  u_core/u_alu/U122/ZN (INVX4)                            0.06 &     5.06 r
+  u_core/u_alu/U116/QN (NAND2X4)                          0.08 &     5.14 f
+  u_core/u_alu/U120/QN (NAND2X4)                          0.09 &     5.23 r
+  u_core/u_alu/add_1_root_add_37_2/B[8] (rv32i_alu_DW01_add_4)
+                                                          0.00       5.23 r
+  u_core/u_alu/add_1_root_add_37_2/U742/QN (NAND2X4)      0.10 &     5.33 f
+  u_core/u_alu/add_1_root_add_37_2/U745/ZN (INVX2)        0.06 &     5.39 r
+  u_core/u_alu/add_1_root_add_37_2/U744/QN (NAND3X0)      0.16 &     5.55 f
+  u_core/u_alu/add_1_root_add_37_2/U683/QN (NAND2X2)      0.09 &     5.64 r
+  u_core/u_alu/add_1_root_add_37_2/U686/ZN (INVX2)        0.10 &     5.74 f
+  u_core/u_alu/add_1_root_add_37_2/U684/QN (NAND2X4)      0.08 &     5.82 r
+  u_core/u_alu/add_1_root_add_37_2/U186/QN (NAND2X4)      0.10 &     5.92 f
+  u_core/u_alu/add_1_root_add_37_2/U189/ZN (INVX2)        0.10 &     6.02 r
+  u_core/u_alu/add_1_root_add_37_2/U188/QN (NOR2X4)       0.10 &     6.12 f
+  u_core/u_alu/add_1_root_add_37_2/U521/QN (NAND2X4)      0.08 &     6.19 r
+  u_core/u_alu/add_1_root_add_37_2/U823/ZN (INVX2)        0.07 &     6.26 f
+  u_core/u_alu/add_1_root_add_37_2/U766/QN (NAND2X2)      0.08 &     6.34 r
+  u_core/u_alu/add_1_root_add_37_2/U794/ZN (INVX2)        0.08 &     6.42 f
+  u_core/u_alu/add_1_root_add_37_2/U822/QN (NAND2X4)      0.06 &     6.48 r
+  u_core/u_alu/add_1_root_add_37_2/U25/QN (NAND2X2)       0.10 &     6.58 f
+  u_core/u_alu/add_1_root_add_37_2/U376/QN (NAND2X4)      0.10 &     6.68 r
+  u_core/u_alu/add_1_root_add_37_2/U756/ZN (INVX4)        0.07 &     6.75 f
+  u_core/u_alu/add_1_root_add_37_2/U90/QN (NAND2X4)       0.06 &     6.81 r
+  u_core/u_alu/add_1_root_add_37_2/U87/QN (NAND2X4)       0.09 &     6.91 f
+  u_core/u_alu/add_1_root_add_37_2/SUM[29] (rv32i_alu_DW01_add_4)
+                                                          0.00       6.91 f
+  u_core/u_alu/U530/QN (NAND2X4)                          0.07 &     6.98 r
+  u_core/u_alu/U417/QN (NAND2X4)                          0.11 &     7.09 f
+  u_core/u_alu/result[29] (rv32i_alu)                     0.00       7.09 f
+  u_core/dmem_addr[29] (rv32i_core_1)                     0.00       7.09 f
+  u_decode/d_addr[29] (soc_addr_decoder)                  0.00       7.09 f
+  u_decode/U3/QN (NOR2X4)                                 0.12 &     7.21 r
+  u_decode/U27/QN (NAND2X4)                               0.10 &     7.31 f
+  u_decode/U29/ZN (INVX4)                                 0.07 &     7.39 r
+  u_decode/U62/QN (NAND2X4)                               0.10 &     7.49 f
+  u_decode/U70/QN (NOR2X4)                                0.10 &     7.59 r
+  u_decode/U60/QN (NAND2X4)                               0.10 &     7.69 f
+  u_decode/U58/QN (NOR2X4)                                0.09 &     7.78 r
+  u_decode/sel_dmem (soc_addr_decoder)                    0.00       7.78 r
+  U202/ZN (INVX4)                                         0.07 &     7.85 f
+  U219/QN (NOR2X4)                                        0.17 &     8.02 r
+  dmem_we (out)                                           0.00 &     8.02 r
+  data arrival time                                                  8.02
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock uncertainty                                      -0.50       9.50
+  output external delay                                  -3.95       5.55
+  data required time                                                 5.55
+  --------------------------------------------------------------------------
+  data required time                                                 5.55
+  data arrival time                                                 -8.02
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.47
+
+
+  Startpoint: imem_rdata[22]
+              (input port clocked by clk)
+  Endpoint: ext_be[1] (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    1.85       1.85 r
+  imem_rdata[22] (in)                                     0.37       2.22 r
+  u_core/imem_rdata[22] (rv32i_core_1)                    0.00       2.22 r
+  u_core/u_regfile/rs2_addr[2] (rv32i_regfile_1)          0.00       2.22 r
+  u_core/u_regfile/U68/Q (AND2X1)                         0.46 &     2.68 r
+  u_core/u_regfile/U2141/Z (NBUFFX2)                      0.22 &     2.90 r
+  u_core/u_regfile/U1597/QN (NAND2X4)                     0.12 &     3.02 f
+  u_core/u_regfile/U313/ZN (INVX8)                        0.09 @     3.10 r
+  u_core/u_regfile/U311/QN (NAND2X4)                      0.11 @     3.22 f
+  u_core/u_regfile/U312/ZN (INVX8)                        0.09 @     3.30 r
+  u_core/u_regfile/U5261/Q (AO22X1)                       0.34 @     3.64 r
+  u_core/u_regfile/U1929/QN (AOI221X1)                    0.32 &     3.96 f
+  u_core/u_regfile/U354/QN (NAND4X0)                      0.19 &     4.15 r
+  u_core/u_regfile/U2571/ZN (INVX2)                       0.17 &     4.32 f
+  u_core/u_regfile/U2845/QN (NAND2X4)                     0.11 &     4.43 r
+  u_core/u_regfile/U1565/QN (NAND2X4)                     0.10 &     4.53 f
+  u_core/u_regfile/U898/ZN (INVX4)                        0.07 &     4.60 r
+  u_core/u_regfile/rs2_data[9] (rv32i_regfile_1)          0.00       4.60 r
+  u_core/U37/Q (MUX21X1)                                  0.29 &     4.89 r
+  u_core/u_alu/b[9] (rv32i_alu)                           0.00       4.89 r
+  u_core/u_alu/U581/Q (XOR2X1)                            0.33 &     5.22 f
+  u_core/u_alu/add_1_root_add_37_2/B[9] (rv32i_alu_DW01_add_4)
+                                                          0.00       5.22 f
+  u_core/u_alu/add_1_root_add_37_2/U706/ZN (INVX1)        0.10 &     5.32 r
+  u_core/u_alu/add_1_root_add_37_2/U215/QN (NAND2X2)      0.10 &     5.42 f
+  u_core/u_alu/add_1_root_add_37_2/U744/QN (NAND3X0)      0.13 &     5.54 r
+  u_core/u_alu/add_1_root_add_37_2/U683/QN (NAND2X2)      0.12 &     5.66 f
+  u_core/u_alu/add_1_root_add_37_2/U686/ZN (INVX2)        0.09 &     5.74 r
+  u_core/u_alu/add_1_root_add_37_2/U684/QN (NAND2X4)      0.10 &     5.85 f
+  u_core/u_alu/add_1_root_add_37_2/U186/QN (NAND2X4)      0.09 &     5.93 r
+  u_core/u_alu/add_1_root_add_37_2/U189/ZN (INVX2)        0.10 &     6.04 f
+  u_core/u_alu/add_1_root_add_37_2/U853/ZN (INVX2)        0.06 &     6.10 r
+  u_core/u_alu/add_1_root_add_37_2/U530/QN (NAND2X2)      0.10 &     6.20 f
+  u_core/u_alu/add_1_root_add_37_2/U553/QN (NAND2X2)      0.07 &     6.27 r
+  u_core/u_alu/add_1_root_add_37_2/U819/QN (NAND2X2)      0.09 &     6.36 f
+  u_core/u_alu/add_1_root_add_37_2/U820/ZN (INVX2)        0.06 &     6.42 r
+  u_core/u_alu/add_1_root_add_37_2/U816/QN (NAND2X2)      0.09 &     6.51 f
+  u_core/u_alu/add_1_root_add_37_2/U702/ZN (INVX2)        0.07 &     6.59 r
+  u_core/u_alu/add_1_root_add_37_2/U556/QN (NAND2X4)      0.11 &     6.69 f
+  u_core/u_alu/add_1_root_add_37_2/U814/ZN (INVX4)        0.06 &     6.75 r
+  u_core/u_alu/add_1_root_add_37_2/U812/QN (NAND2X4)      0.07 &     6.82 f
+  u_core/u_alu/add_1_root_add_37_2/U813/QN (NAND2X4)      0.10 &     6.92 r
+  u_core/u_alu/add_1_root_add_37_2/SUM[31] (rv32i_alu_DW01_add_4)
+                                                          0.00       6.92 r
+  u_core/u_alu/U93/ZN (INVX4)                             0.08 &     7.00 f
+  u_core/u_alu/U487/QN (NAND2X4)                          0.06 &     7.06 r
+  u_core/u_alu/U488/QN (NAND2X4)                          0.11 &     7.16 f
+  u_core/u_alu/U125/ZN (INVX8)                            0.09 @     7.26 r
+  u_core/u_alu/result[0] (rv32i_alu)                      0.00       7.26 r
+  u_core/u_lsu/addr_lo[0] (rv32i_lsu)                     0.00       7.26 r
+  u_core/u_lsu/U243/QN (NAND2X2)                          0.09 @     7.34 f
+  u_core/u_lsu/U242/ZN (INVX1)                            0.06 &     7.40 r
+  u_core/u_lsu/U235/Q (OA21X2)                            0.27 &     7.67 r
+  u_core/u_lsu/be[1] (rv32i_lsu)                          0.00       7.67 r
+  u_core/U222/QN (NAND2X4)                                0.13 &     7.80 f
+  u_core/U134/ZN (INVX8)                                  0.08 &     7.88 r
+  u_core/dmem_be[1] (rv32i_core_1)                        0.00       7.88 r
+  U194/ZN (INVX8)                                         0.06 &     7.95 f
+  U195/ZN (INVX8)                                         0.05 @     8.00 r
+  ext_be[1] (out)                                         0.00 @     8.00 r
+  data arrival time                                                  8.00
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock uncertainty                                      -0.50       9.50
+  output external delay                                  -3.95       5.55
+  data required time                                                 5.55
+  --------------------------------------------------------------------------
+  data required time                                                 5.55
+  data arrival time                                                 -8.00
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.45
+
+
+  Startpoint: imem_rdata[22]
+              (input port clocked by clk)
+  Endpoint: ext_be[2] (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    1.85       1.85 r
+  imem_rdata[22] (in)                                     0.37       2.22 r
+  u_core/imem_rdata[22] (rv32i_core_1)                    0.00       2.22 r
+  u_core/u_regfile/rs2_addr[2] (rv32i_regfile_1)          0.00       2.22 r
+  u_core/u_regfile/U68/Q (AND2X1)                         0.46 &     2.68 r
+  u_core/u_regfile/U2141/Z (NBUFFX2)                      0.22 &     2.90 r
+  u_core/u_regfile/U1597/QN (NAND2X4)                     0.12 &     3.02 f
+  u_core/u_regfile/U313/ZN (INVX8)                        0.09 @     3.10 r
+  u_core/u_regfile/U311/QN (NAND2X4)                      0.11 @     3.22 f
+  u_core/u_regfile/U312/ZN (INVX8)                        0.09 @     3.30 r
+  u_core/u_regfile/U5261/Q (AO22X1)                       0.34 @     3.64 r
+  u_core/u_regfile/U1929/QN (AOI221X1)                    0.32 &     3.96 f
+  u_core/u_regfile/U354/QN (NAND4X0)                      0.19 &     4.15 r
+  u_core/u_regfile/U2571/ZN (INVX2)                       0.17 &     4.32 f
+  u_core/u_regfile/U2845/QN (NAND2X4)                     0.11 &     4.43 r
+  u_core/u_regfile/U1565/QN (NAND2X4)                     0.10 &     4.53 f
+  u_core/u_regfile/U898/ZN (INVX4)                        0.07 &     4.60 r
+  u_core/u_regfile/rs2_data[9] (rv32i_regfile_1)          0.00       4.60 r
+  u_core/U37/Q (MUX21X1)                                  0.29 &     4.89 r
+  u_core/u_alu/b[9] (rv32i_alu)                           0.00       4.89 r
+  u_core/u_alu/U581/Q (XOR2X1)                            0.33 &     5.22 f
+  u_core/u_alu/add_1_root_add_37_2/B[9] (rv32i_alu_DW01_add_4)
+                                                          0.00       5.22 f
+  u_core/u_alu/add_1_root_add_37_2/U706/ZN (INVX1)        0.10 &     5.32 r
+  u_core/u_alu/add_1_root_add_37_2/U215/QN (NAND2X2)      0.10 &     5.42 f
+  u_core/u_alu/add_1_root_add_37_2/U744/QN (NAND3X0)      0.13 &     5.54 r
+  u_core/u_alu/add_1_root_add_37_2/U683/QN (NAND2X2)      0.12 &     5.66 f
+  u_core/u_alu/add_1_root_add_37_2/U686/ZN (INVX2)        0.09 &     5.74 r
+  u_core/u_alu/add_1_root_add_37_2/U684/QN (NAND2X4)      0.10 &     5.85 f
+  u_core/u_alu/add_1_root_add_37_2/U186/QN (NAND2X4)      0.09 &     5.93 r
+  u_core/u_alu/add_1_root_add_37_2/U189/ZN (INVX2)        0.10 &     6.04 f
+  u_core/u_alu/add_1_root_add_37_2/U853/ZN (INVX2)        0.06 &     6.10 r
+  u_core/u_alu/add_1_root_add_37_2/U530/QN (NAND2X2)      0.10 &     6.20 f
+  u_core/u_alu/add_1_root_add_37_2/U553/QN (NAND2X2)      0.07 &     6.27 r
+  u_core/u_alu/add_1_root_add_37_2/U819/QN (NAND2X2)      0.09 &     6.36 f
+  u_core/u_alu/add_1_root_add_37_2/U820/ZN (INVX2)        0.06 &     6.42 r
+  u_core/u_alu/add_1_root_add_37_2/U816/QN (NAND2X2)      0.09 &     6.51 f
+  u_core/u_alu/add_1_root_add_37_2/U702/ZN (INVX2)        0.07 &     6.59 r
+  u_core/u_alu/add_1_root_add_37_2/U556/QN (NAND2X4)      0.11 &     6.69 f
+  u_core/u_alu/add_1_root_add_37_2/U814/ZN (INVX4)        0.06 &     6.75 r
+  u_core/u_alu/add_1_root_add_37_2/U812/QN (NAND2X4)      0.07 &     6.82 f
+  u_core/u_alu/add_1_root_add_37_2/U813/QN (NAND2X4)      0.10 &     6.92 r
+  u_core/u_alu/add_1_root_add_37_2/SUM[31] (rv32i_alu_DW01_add_4)
+                                                          0.00       6.92 r
+  u_core/u_alu/U93/ZN (INVX4)                             0.08 &     7.00 f
+  u_core/u_alu/U487/QN (NAND2X4)                          0.06 &     7.06 r
+  u_core/u_alu/U488/QN (NAND2X4)                          0.11 &     7.16 f
+  u_core/u_alu/U125/ZN (INVX8)                            0.09 @     7.26 r
+  u_core/u_alu/result[0] (rv32i_alu)                      0.00       7.26 r
+  u_core/u_lsu/addr_lo[0] (rv32i_lsu)                     0.00       7.26 r
+  u_core/u_lsu/U52/QN (NOR2X4)                            0.12 @     7.37 f
+  u_core/u_lsu/U96/QN (NOR2X4)                            0.14 &     7.52 r
+  u_core/u_lsu/misaligned (rv32i_lsu)                     0.00       7.52 r
+  u_core/U371/ZN (INVX1)                                  0.12 &     7.63 f
+  u_core/U599/QN (NAND2X2)                                0.08 &     7.71 r
+  u_core/U601/ZN (INVX2)                                  0.09 &     7.80 f
+  u_core/U600/QN (NAND2X4)                                0.07 &     7.87 r
+  u_core/U121/ZN (INVX4)                                  0.11 @     7.98 f
+  u_core/dmem_be[2] (rv32i_core_1)                        0.00       7.98 f
+  ext_be[2] (out)                                         0.01 @     7.99 f
+  data arrival time                                                  7.99
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock uncertainty                                      -0.50       9.50
+  output external delay                                  -3.95       5.55
+  data required time                                                 5.55
+  --------------------------------------------------------------------------
+  data required time                                                 5.55
+  data arrival time                                                 -7.99
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.44
+
+
+  Startpoint: imem_rdata[22]
+              (input port clocked by clk)
+  Endpoint: ext_be[0] (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    1.85       1.85 r
+  imem_rdata[22] (in)                                     0.37       2.22 r
+  u_core/imem_rdata[22] (rv32i_core_1)                    0.00       2.22 r
+  u_core/u_regfile/rs2_addr[2] (rv32i_regfile_1)          0.00       2.22 r
+  u_core/u_regfile/U68/Q (AND2X1)                         0.46 &     2.68 r
+  u_core/u_regfile/U2141/Z (NBUFFX2)                      0.22 &     2.90 r
+  u_core/u_regfile/U1597/QN (NAND2X4)                     0.12 &     3.02 f
+  u_core/u_regfile/U313/ZN (INVX8)                        0.09 @     3.10 r
+  u_core/u_regfile/U311/QN (NAND2X4)                      0.11 @     3.22 f
+  u_core/u_regfile/U312/ZN (INVX8)                        0.09 @     3.30 r
+  u_core/u_regfile/U5261/Q (AO22X1)                       0.34 @     3.64 r
+  u_core/u_regfile/U1929/QN (AOI221X1)                    0.32 &     3.96 f
+  u_core/u_regfile/U354/QN (NAND4X0)                      0.19 &     4.15 r
+  u_core/u_regfile/U2571/ZN (INVX2)                       0.17 &     4.32 f
+  u_core/u_regfile/U2845/QN (NAND2X4)                     0.11 &     4.43 r
+  u_core/u_regfile/U1565/QN (NAND2X4)                     0.10 &     4.53 f
+  u_core/u_regfile/U898/ZN (INVX4)                        0.07 &     4.60 r
+  u_core/u_regfile/rs2_data[9] (rv32i_regfile_1)          0.00       4.60 r
+  u_core/U37/Q (MUX21X1)                                  0.29 &     4.89 r
+  u_core/u_alu/b[9] (rv32i_alu)                           0.00       4.89 r
+  u_core/u_alu/U581/Q (XOR2X1)                            0.33 &     5.22 f
+  u_core/u_alu/add_1_root_add_37_2/B[9] (rv32i_alu_DW01_add_4)
+                                                          0.00       5.22 f
+  u_core/u_alu/add_1_root_add_37_2/U706/ZN (INVX1)        0.10 &     5.32 r
+  u_core/u_alu/add_1_root_add_37_2/U215/QN (NAND2X2)      0.10 &     5.42 f
+  u_core/u_alu/add_1_root_add_37_2/U744/QN (NAND3X0)      0.13 &     5.54 r
+  u_core/u_alu/add_1_root_add_37_2/U683/QN (NAND2X2)      0.12 &     5.66 f
+  u_core/u_alu/add_1_root_add_37_2/U686/ZN (INVX2)        0.09 &     5.74 r
+  u_core/u_alu/add_1_root_add_37_2/U684/QN (NAND2X4)      0.10 &     5.85 f
+  u_core/u_alu/add_1_root_add_37_2/U186/QN (NAND2X4)      0.09 &     5.93 r
+  u_core/u_alu/add_1_root_add_37_2/U189/ZN (INVX2)        0.10 &     6.04 f
+  u_core/u_alu/add_1_root_add_37_2/U853/ZN (INVX2)        0.06 &     6.10 r
+  u_core/u_alu/add_1_root_add_37_2/U530/QN (NAND2X2)      0.10 &     6.20 f
+  u_core/u_alu/add_1_root_add_37_2/U553/QN (NAND2X2)      0.07 &     6.27 r
+  u_core/u_alu/add_1_root_add_37_2/U819/QN (NAND2X2)      0.09 &     6.36 f
+  u_core/u_alu/add_1_root_add_37_2/U820/ZN (INVX2)        0.06 &     6.42 r
+  u_core/u_alu/add_1_root_add_37_2/U816/QN (NAND2X2)      0.09 &     6.51 f
+  u_core/u_alu/add_1_root_add_37_2/U702/ZN (INVX2)        0.07 &     6.59 r
+  u_core/u_alu/add_1_root_add_37_2/U556/QN (NAND2X4)      0.11 &     6.69 f
+  u_core/u_alu/add_1_root_add_37_2/U551/QN (NAND2X2)      0.09 &     6.79 r
+  u_core/u_alu/add_1_root_add_37_2/U813/QN (NAND2X4)      0.14 &     6.92 f
+  u_core/u_alu/add_1_root_add_37_2/SUM[31] (rv32i_alu_DW01_add_4)
+                                                          0.00       6.92 f
+  u_core/u_alu/U93/ZN (INVX4)                             0.06 &     6.99 r
+  u_core/u_alu/U487/QN (NAND2X4)                          0.08 &     7.06 f
+  u_core/u_alu/U488/QN (NAND2X4)                          0.09 &     7.15 r
+  u_core/u_alu/U125/ZN (INVX8)                            0.10 @     7.25 f
+  u_core/u_alu/result[0] (rv32i_alu)                      0.00       7.25 f
+  u_core/u_lsu/addr_lo[0] (rv32i_lsu)                     0.00       7.25 f
+  u_core/u_lsu/U101/ZN (INVX4)                            0.07 @     7.33 r
+  u_core/u_lsu/U234/Q (OA221X1)                           0.39 &     7.72 r
+  u_core/u_lsu/be[0] (rv32i_lsu)                          0.00       7.72 r
+  u_core/U556/QN (NAND2X2)                                0.13 &     7.85 f
+  u_core/U92/ZN (INVX4)                                   0.12 @     7.97 r
+  u_core/dmem_be[0] (rv32i_core_1)                        0.00       7.97 r
+  ext_be[0] (out)                                         0.01 @     7.97 r
+  data arrival time                                                  7.97
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock uncertainty                                      -0.50       9.50
+  output external delay                                  -3.95       5.55
+  data required time                                                 5.55
+  --------------------------------------------------------------------------
+  data required time                                                 5.55
+  data arrival time                                                 -7.97
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.42
+
+
+  Startpoint: imem_rdata[22]
+              (input port clocked by clk)
+  Endpoint: ext_be[3] (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    1.85       1.85 r
+  imem_rdata[22] (in)                                     0.37       2.22 r
+  u_core/imem_rdata[22] (rv32i_core_1)                    0.00       2.22 r
+  u_core/u_regfile/rs2_addr[2] (rv32i_regfile_1)          0.00       2.22 r
+  u_core/u_regfile/U68/Q (AND2X1)                         0.46 &     2.68 r
+  u_core/u_regfile/U2141/Z (NBUFFX2)                      0.22 &     2.90 r
+  u_core/u_regfile/U1597/QN (NAND2X4)                     0.12 &     3.02 f
+  u_core/u_regfile/U313/ZN (INVX8)                        0.09 @     3.10 r
+  u_core/u_regfile/U311/QN (NAND2X4)                      0.11 @     3.22 f
+  u_core/u_regfile/U312/ZN (INVX8)                        0.09 @     3.30 r
+  u_core/u_regfile/U5261/Q (AO22X1)                       0.34 @     3.64 r
+  u_core/u_regfile/U1929/QN (AOI221X1)                    0.32 &     3.96 f
+  u_core/u_regfile/U354/QN (NAND4X0)                      0.19 &     4.15 r
+  u_core/u_regfile/U2571/ZN (INVX2)                       0.17 &     4.32 f
+  u_core/u_regfile/U2845/QN (NAND2X4)                     0.11 &     4.43 r
+  u_core/u_regfile/U1565/QN (NAND2X4)                     0.10 &     4.53 f
+  u_core/u_regfile/U898/ZN (INVX4)                        0.07 &     4.60 r
+  u_core/u_regfile/rs2_data[9] (rv32i_regfile_1)          0.00       4.60 r
+  u_core/U37/Q (MUX21X1)                                  0.29 &     4.89 r
+  u_core/u_alu/b[9] (rv32i_alu)                           0.00       4.89 r
+  u_core/u_alu/U581/Q (XOR2X1)                            0.33 &     5.22 f
+  u_core/u_alu/add_1_root_add_37_2/B[9] (rv32i_alu_DW01_add_4)
+                                                          0.00       5.22 f
+  u_core/u_alu/add_1_root_add_37_2/U706/ZN (INVX1)        0.10 &     5.32 r
+  u_core/u_alu/add_1_root_add_37_2/U215/QN (NAND2X2)      0.10 &     5.42 f
+  u_core/u_alu/add_1_root_add_37_2/U744/QN (NAND3X0)      0.13 &     5.54 r
+  u_core/u_alu/add_1_root_add_37_2/U683/QN (NAND2X2)      0.12 &     5.66 f
+  u_core/u_alu/add_1_root_add_37_2/U686/ZN (INVX2)        0.09 &     5.74 r
+  u_core/u_alu/add_1_root_add_37_2/U684/QN (NAND2X4)      0.10 &     5.85 f
+  u_core/u_alu/add_1_root_add_37_2/U186/QN (NAND2X4)      0.09 &     5.93 r
+  u_core/u_alu/add_1_root_add_37_2/U189/ZN (INVX2)        0.10 &     6.04 f
+  u_core/u_alu/add_1_root_add_37_2/U853/ZN (INVX2)        0.06 &     6.10 r
+  u_core/u_alu/add_1_root_add_37_2/U530/QN (NAND2X2)      0.10 &     6.20 f
+  u_core/u_alu/add_1_root_add_37_2/U553/QN (NAND2X2)      0.07 &     6.27 r
+  u_core/u_alu/add_1_root_add_37_2/U819/QN (NAND2X2)      0.09 &     6.36 f
+  u_core/u_alu/add_1_root_add_37_2/U820/ZN (INVX2)        0.06 &     6.42 r
+  u_core/u_alu/add_1_root_add_37_2/U816/QN (NAND2X2)      0.09 &     6.51 f
+  u_core/u_alu/add_1_root_add_37_2/U702/ZN (INVX2)        0.07 &     6.59 r
+  u_core/u_alu/add_1_root_add_37_2/U556/QN (NAND2X4)      0.11 &     6.69 f
+  u_core/u_alu/add_1_root_add_37_2/U814/ZN (INVX4)        0.06 &     6.75 r
+  u_core/u_alu/add_1_root_add_37_2/U812/QN (NAND2X4)      0.07 &     6.82 f
+  u_core/u_alu/add_1_root_add_37_2/U813/QN (NAND2X4)      0.10 &     6.92 r
+  u_core/u_alu/add_1_root_add_37_2/SUM[31] (rv32i_alu_DW01_add_4)
+                                                          0.00       6.92 r
+  u_core/u_alu/U93/ZN (INVX4)                             0.08 &     7.00 f
+  u_core/u_alu/U487/QN (NAND2X4)                          0.06 &     7.06 r
+  u_core/u_alu/U488/QN (NAND2X4)                          0.11 &     7.16 f
+  u_core/u_alu/U125/ZN (INVX8)                            0.09 @     7.26 r
+  u_core/u_alu/result[0] (rv32i_alu)                      0.00       7.26 r
+  u_core/u_lsu/addr_lo[0] (rv32i_lsu)                     0.00       7.26 r
+  u_core/u_lsu/U212/QN (NAND2X2)                          0.15 @     7.41 f
+  u_core/u_lsu/U14/ZN (INVX4)                             0.08 &     7.49 r
+  u_core/u_lsu/U56/QN (NOR2X2)                            0.09 &     7.57 f
+  u_core/u_lsu/U58/QN (NOR2X2)                            0.10 &     7.67 r
+  u_core/u_lsu/be[3] (rv32i_lsu)                          0.00       7.67 r
+  u_core/U604/QN (NAND2X2)                                0.13 &     7.80 f
+  u_core/U664/ZN (INVX4)                                  0.12 @     7.92 r
+  u_core/dmem_be[3] (rv32i_core_1)                        0.00       7.92 r
+  ext_be[3] (out)                                         0.01 @     7.93 r
+  data arrival time                                                  7.93
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock uncertainty                                      -0.50       9.50
+  output external delay                                  -3.95       5.55
+  data required time                                                 5.55
+  --------------------------------------------------------------------------
+  data required time                                                 5.55
+  data arrival time                                                 -7.93
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.38
+
+
+  Startpoint: imem_rdata[22]
+              (input port clocked by clk)
+  Endpoint: ext_addr[3]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    1.85       1.85 r
+  imem_rdata[22] (in)                                     0.37       2.22 r
+  u_core/imem_rdata[22] (rv32i_core_1)                    0.00       2.22 r
+  u_core/u_regfile/rs2_addr[2] (rv32i_regfile_1)          0.00       2.22 r
+  u_core/u_regfile/U54/Q (AND2X2)                         0.55 &     2.77 r
+  u_core/u_regfile/U4052/QN (NAND2X2)                     0.23 &     3.00 f
+  u_core/u_regfile/U2037/ZN (INVX8)                       0.12 @     3.12 r
+  u_core/u_regfile/U1581/QN (NAND2X4)                     0.16 @     3.28 f
+  u_core/u_regfile/U1582/ZN (INVX8)                       0.09 @     3.38 r
+  u_core/u_regfile/U1981/QN (NAND2X2)                     0.15 @     3.52 f
+  u_core/u_regfile/U422/ZN (INVX4)                        0.07 &     3.59 r
+  u_core/u_regfile/U420/QN (NOR2X4)                       0.08 &     3.68 f
+  u_core/u_regfile/U2921/Q (OA221X1)                      0.30 &     3.98 f
+  u_core/u_regfile/U415/QN (NAND2X2)                      0.10 &     4.08 r
+  u_core/u_regfile/U414/QN (NOR2X4)                       0.11 &     4.20 f
+  u_core/u_regfile/U4077/QN (NAND2X4)                     0.09 &     4.29 r
+  u_core/u_regfile/U65/QN (NAND2X4)                       0.12 &     4.41 f
+  u_core/u_regfile/U602/ZN (INVX8)                        0.07 &     4.48 r
+  u_core/u_regfile/rs2_data[1] (rv32i_regfile_1)          0.00       4.48 r
+  u_core/U386/QN (NAND2X4)                                0.09 &     4.57 f
+  u_core/U439/QN (NAND2X4)                                0.10 &     4.68 r
+  u_core/U317/ZN (INVX8)                                  0.09 &     4.77 f
+  u_core/U409/ZN (INVX16)                                 0.08 @     4.85 r
+  u_core/u_alu/b[1] (rv32i_alu)                           0.00       4.85 r
+  u_core/u_alu/srl_51/SH[1] (rv32i_alu_DW_rash_6)         0.00       4.85 r
+  u_core/u_alu/srl_51/U14/Q (OR2X2)                       0.26 @     5.11 r
+  u_core/u_alu/srl_51/U224/ZN (INVX4)                     0.08 &     5.19 f
+  u_core/u_alu/srl_51/U228/ZN (INVX8)                     0.09 @     5.28 r
+  u_core/u_alu/srl_51/U449/QN (NOR2X0)                    0.12 @     5.40 f
+  u_core/u_alu/srl_51/U62/Q (OR2X1)                       0.22 &     5.62 f
+  u_core/u_alu/srl_51/U198/QN (NOR2X2)                    0.08 &     5.70 r
+  u_core/u_alu/srl_51/U199/ZN (INVX1)                     0.08 &     5.78 f
+  u_core/u_alu/srl_51/U145/Q (OR2X2)                      0.23 &     6.01 f
+  u_core/u_alu/srl_51/U347/QN (NAND2X0)                   0.12 &     6.13 r
+  u_core/u_alu/srl_51/U221/QN (NAND3X0)                   0.15 &     6.28 f
+  u_core/u_alu/srl_51/U223/ZN (INVX1)                     0.10 &     6.38 r
+  u_core/u_alu/srl_51/U222/QN (NAND2X2)                   0.11 &     6.49 f
+  u_core/u_alu/srl_51/U42/Q (MUX21X1)                     0.32 &     6.81 f
+  u_core/u_alu/srl_51/B[3] (rv32i_alu_DW_rash_6)          0.00       6.81 f
+  u_core/u_alu/U198/QN (AOI222X2)                         0.55 &     7.35 r
+  u_core/u_alu/U196/QN (NAND2X4)                          0.15 &     7.51 f
+  u_core/u_alu/result[3] (rv32i_alu)                      0.00       7.51 f
+  u_core/dmem_addr[3] (rv32i_core_1)                      0.00       7.51 f
+  U180/ZN (INVX1)                                         0.14 &     7.65 r
+  U179/ZN (INVX4)                                         0.16 @     7.81 f
+  ext_addr[3] (out)                                       0.02 @     7.83 f
+  data arrival time                                                  7.83
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock uncertainty                                      -0.50       9.50
+  output external delay                                  -3.95       5.55
+  data required time                                                 5.55
+  --------------------------------------------------------------------------
+  data required time                                                 5.55
+  data arrival time                                                 -7.83
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.28
+
+
+  Startpoint: imem_rdata[22]
+              (input port clocked by clk)
+  Endpoint: ext_addr[2]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    1.85       1.85 r
+  imem_rdata[22] (in)                                     0.37       2.22 r
+  u_core/imem_rdata[22] (rv32i_core_1)                    0.00       2.22 r
+  u_core/u_regfile/rs2_addr[2] (rv32i_regfile_1)          0.00       2.22 r
+  u_core/u_regfile/U54/Q (AND2X2)                         0.55 &     2.77 r
+  u_core/u_regfile/U4052/QN (NAND2X2)                     0.23 &     3.00 f
+  u_core/u_regfile/U2037/ZN (INVX8)                       0.12 @     3.12 r
+  u_core/u_regfile/U1581/QN (NAND2X4)                     0.16 @     3.28 f
+  u_core/u_regfile/U1582/ZN (INVX8)                       0.09 @     3.38 r
+  u_core/u_regfile/U1981/QN (NAND2X2)                     0.15 @     3.52 f
+  u_core/u_regfile/U422/ZN (INVX4)                        0.07 &     3.59 r
+  u_core/u_regfile/U420/QN (NOR2X4)                       0.08 &     3.68 f
+  u_core/u_regfile/U2921/Q (OA221X1)                      0.30 &     3.98 f
+  u_core/u_regfile/U415/QN (NAND2X2)                      0.10 &     4.08 r
+  u_core/u_regfile/U414/QN (NOR2X4)                       0.11 &     4.20 f
+  u_core/u_regfile/U4077/QN (NAND2X4)                     0.09 &     4.29 r
+  u_core/u_regfile/U65/QN (NAND2X4)                       0.12 &     4.41 f
+  u_core/u_regfile/U602/ZN (INVX8)                        0.07 &     4.48 r
+  u_core/u_regfile/rs2_data[1] (rv32i_regfile_1)          0.00       4.48 r
+  u_core/U386/QN (NAND2X4)                                0.09 &     4.57 f
+  u_core/U439/QN (NAND2X4)                                0.10 &     4.68 r
+  u_core/U317/ZN (INVX8)                                  0.09 &     4.77 f
+  u_core/U409/ZN (INVX16)                                 0.08 @     4.85 r
+  u_core/u_alu/b[1] (rv32i_alu)                           0.00       4.85 r
+  u_core/u_alu/srl_51/SH[1] (rv32i_alu_DW_rash_6)         0.00       4.85 r
+  u_core/u_alu/srl_51/U14/Q (OR2X2)                       0.26 @     5.11 r
+  u_core/u_alu/srl_51/U224/ZN (INVX4)                     0.08 &     5.19 f
+  u_core/u_alu/srl_51/U228/ZN (INVX8)                     0.09 @     5.28 r
+  u_core/u_alu/srl_51/U229/ZN (INVX8)                     0.10 @     5.38 f
+  u_core/u_alu/srl_51/U621/QN (NAND2X0)                   0.16 @     5.54 r
+  u_core/u_alu/srl_51/U700/QN (NAND4X0)                   0.23 &     5.77 f
+  u_core/u_alu/srl_51/U699/QN (NAND2X1)                   0.16 &     5.93 r
+  u_core/u_alu/srl_51/U339/QN (NAND2X2)                   0.10 &     6.03 f
+  u_core/u_alu/srl_51/U341/ZN (INVX1)                     0.08 &     6.11 r
+  u_core/u_alu/srl_51/U340/QN (NAND2X2)                   0.09 &     6.20 f
+  u_core/u_alu/srl_51/U173/ZN (INVX2)                     0.07 &     6.27 r
+  u_core/u_alu/srl_51/U168/QN (NAND2X4)                   0.10 &     6.37 f
+  u_core/u_alu/srl_51/U88/Q (MUX21X1)                     0.35 &     6.72 f
+  u_core/u_alu/srl_51/B[2] (rv32i_alu_DW_rash_6)          0.00       6.72 f
+  u_core/u_alu/U591/QN (AOI222X2)                         0.56 &     7.29 r
+  u_core/u_alu/U283/QN (NAND2X4)                          0.19 &     7.48 f
+  u_core/u_alu/result[2] (rv32i_alu)                      0.00       7.48 f
+  u_core/dmem_addr[2] (rv32i_core_1)                      0.00       7.48 f
+  U154/ZN (INVX2)                                         0.17 &     7.65 r
+  U153/ZN (INVX8)                                         0.14 @     7.78 f
+  ext_addr[2] (out)                                       0.02 @     7.80 f
+  data arrival time                                                  7.80
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock uncertainty                                      -0.50       9.50
+  output external delay                                  -3.95       5.55
+  data required time                                                 5.55
+  --------------------------------------------------------------------------
+  data required time                                                 5.55
+  data arrival time                                                 -7.80
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.25
+
+
+  Startpoint: imem_rdata[22]
+              (input port clocked by clk)
+  Endpoint: ext_addr[7]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    1.85       1.85 r
+  imem_rdata[22] (in)                                     0.37       2.22 r
+  u_core/imem_rdata[22] (rv32i_core_1)                    0.00       2.22 r
+  u_core/u_regfile/rs2_addr[2] (rv32i_regfile_1)          0.00       2.22 r
+  u_core/u_regfile/U8/ZN (INVX2)                          0.19 &     2.41 f
+  u_core/u_regfile/U218/Q (AND2X2)                        0.41 &     2.82 f
+  u_core/u_regfile/U4039/QN (NAND2X4)                     0.22 &     3.04 r
+  u_core/u_regfile/U2560/ZN (INVX8)                       0.16 @     3.20 f
+  u_core/u_regfile/U1977/QN (NAND2X0)                     0.19 @     3.39 r
+  u_core/u_regfile/U451/QN (NAND2X2)                      0.18 &     3.57 f
+  u_core/u_regfile/U420/QN (NOR2X4)                       0.12 &     3.69 r
+  u_core/u_regfile/U2921/Q (OA221X1)                      0.28 &     3.97 r
+  u_core/u_regfile/U415/QN (NAND2X2)                      0.12 &     4.09 f
+  u_core/u_regfile/U414/QN (NOR2X4)                       0.11 &     4.20 r
+  u_core/u_regfile/U4077/QN (NAND2X4)                     0.12 &     4.32 f
+  u_core/u_regfile/U65/QN (NAND2X4)                       0.11 &     4.42 r
+  u_core/u_regfile/U602/ZN (INVX8)                        0.08 &     4.51 f
+  u_core/u_regfile/rs2_data[1] (rv32i_regfile_1)          0.00       4.51 f
+  u_core/U386/QN (NAND2X4)                                0.07 &     4.58 r
+  u_core/U439/QN (NAND2X4)                                0.11 &     4.70 f
+  u_core/U317/ZN (INVX8)                                  0.09 &     4.79 r
+  u_core/U409/ZN (INVX16)                                 0.09 @     4.87 f
+  u_core/u_alu/b[1] (rv32i_alu)                           0.00       4.87 f
+  u_core/u_alu/U111/QN (NAND2X1)                          0.14 @     5.02 r
+  u_core/u_alu/U243/QN (NAND2X4)                          0.16 &     5.18 f
+  u_core/u_alu/add_1_root_add_37_2/B[1] (rv32i_alu_DW01_add_4)
+                                                          0.00       5.18 f
+  u_core/u_alu/add_1_root_add_37_2/U546/ZN (INVX2)        0.10 &     5.28 r
+  u_core/u_alu/add_1_root_add_37_2/U829/QN (NAND2X4)      0.10 &     5.38 f
+  u_core/u_alu/add_1_root_add_37_2/U726/ZN (INVX2)        0.08 &     5.46 r
+  u_core/u_alu/add_1_root_add_37_2/U39/QN (NOR2X4)        0.08 &     5.54 f
+  u_core/u_alu/add_1_root_add_37_2/U111/QN (NAND2X4)      0.09 &     5.64 r
+  u_core/u_alu/add_1_root_add_37_2/U104/ZN (INVX4)        0.08 &     5.71 f
+  u_core/u_alu/add_1_root_add_37_2/U117/QN (NAND2X2)      0.05 &     5.77 r
+  u_core/u_alu/add_1_root_add_37_2/U517/Q (AND2X1)        0.24 &     6.01 r
+  u_core/u_alu/add_1_root_add_37_2/U279/QN (NAND2X2)      0.10 &     6.11 f
+  u_core/u_alu/add_1_root_add_37_2/U162/QN (NAND2X2)      0.08 &     6.18 r
+  u_core/u_alu/add_1_root_add_37_2/U540/QN (NAND2X2)      0.11 &     6.29 f
+  u_core/u_alu/add_1_root_add_37_2/U625/QN (NAND2X2)      0.08 &     6.37 r
+  u_core/u_alu/add_1_root_add_37_2/U384/QN (NAND2X2)      0.11 &     6.48 f
+  u_core/u_alu/add_1_root_add_37_2/U542/QN (NAND2X2)      0.08 &     6.56 r
+  u_core/u_alu/add_1_root_add_37_2/U40/QN (NAND2X2)       0.08 &     6.64 f
+  u_core/u_alu/add_1_root_add_37_2/U739/Q (XOR2X1)        0.28 &     6.92 f
+  u_core/u_alu/add_1_root_add_37_2/SUM[7] (rv32i_alu_DW01_add_4)
+                                                          0.00       6.92 f
+  u_core/u_alu/U602/Q (AO222X1)                           0.30 &     7.23 f
+  u_core/u_alu/U712/ZN (INVX2)                            0.12 &     7.35 r
+  u_core/u_alu/U20/QN (NAND2X4)                           0.15 &     7.50 f
+  u_core/u_alu/result[7] (rv32i_alu)                      0.00       7.50 f
+  u_core/dmem_addr[7] (rv32i_core_1)                      0.00       7.50 f
+  U189/ZN (INVX2)                                         0.15 &     7.66 r
+  U188/ZN (INVX8)                                         0.13 @     7.78 f
+  ext_addr[7] (out)                                       0.01 @     7.79 f
+  data arrival time                                                  7.79
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock uncertainty                                      -0.50       9.50
+  output external delay                                  -3.95       5.55
+  data required time                                                 5.55
+  --------------------------------------------------------------------------
+  data required time                                                 5.55
+  data arrival time                                                 -7.79
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.24
+
+
+  Startpoint: imem_rdata[15]
+              (input port clocked by clk)
+  Endpoint: ext_addr[23]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    1.85       1.85 r
+  imem_rdata[15] (in)                                     0.29       2.14 r
+  u_core/imem_rdata[15] (rv32i_core_1)                    0.00       2.14 r
+  u_core/u_regfile/rs1_addr[0] (rv32i_regfile_1)          0.00       2.14 r
+  u_core/u_regfile/U2290/Q (AND2X2)                       0.56 &     2.70 r
+  u_core/u_regfile/U4574/Q (AND2X2)                       0.38 &     3.08 r
+  u_core/u_regfile/U516/Q (AND2X2)                        0.37 &     3.44 r
+  u_core/u_regfile/U87/ZN (INVX0)                         0.13 &     3.58 f
+  u_core/u_regfile/U1999/QN (NOR2X0)                      0.18 &     3.75 r
+  u_core/u_regfile/U275/QN (NOR2X2)                       0.16 &     3.92 f
+  u_core/u_regfile/U2611/QN (NAND2X4)                     0.16 @     4.08 r
+  u_core/u_regfile/U858/QN (NOR4X1)                       0.39 @     4.46 f
+  u_core/u_regfile/U4090/QN (NAND2X4)                     0.11 &     4.58 r
+  u_core/u_regfile/U1330/QN (NAND2X4)                     0.10 &     4.68 f
+  u_core/u_regfile/U1339/ZN (INVX4)                       0.09 &     4.77 r
+  u_core/u_regfile/rs1_data[5] (rv32i_regfile_1)          0.00       4.77 r
+  u_core/U534/QN (NAND2X4)                                0.09 &     4.86 f
+  u_core/U552/QN (NAND2X4)                                0.18 @     5.04 r
+  u_core/u_alu/a[5] (rv32i_alu)                           0.00       5.04 r
+  u_core/u_alu/sll_50/A[5] (rv32i_alu_DW01_ash_0_DW01_ash_1)
+                                                          0.00       5.04 r
+  u_core/u_alu/sll_50/U151/Q (MUX21X1)                    0.42 @     5.45 r
+  u_core/u_alu/sll_50/M1_1_7/Q (MUX21X1)                  0.31 &     5.77 r
+  u_core/u_alu/sll_50/M1_2_7/Q (MUX21X1)                  0.30 &     6.07 r
+  u_core/u_alu/sll_50/U117/QN (NAND2X0)                   0.20 &     6.27 f
+  u_core/u_alu/sll_50/U99/ZN (INVX0)                      0.11 &     6.38 r
+  u_core/u_alu/sll_50/M1_4_23/Q (MUX21X1)                 0.30 &     6.68 r
+  u_core/u_alu/sll_50/B[23] (rv32i_alu_DW01_ash_0_DW01_ash_1)
+                                                          0.00       6.68 r
+  u_core/u_alu/U449/QN (NAND2X1)                          0.14 &     6.82 f
+  u_core/u_alu/U451/QN (NAND3X0)                          0.22 &     7.05 r
+  u_core/u_alu/U135/ZN (INVX2)                            0.13 &     7.18 f
+  u_core/u_alu/U480/QN (NAND2X4)                          0.13 &     7.31 r
+  u_core/u_alu/result[23] (rv32i_alu)                     0.00       7.31 r
+  u_core/dmem_addr[23] (rv32i_core_1)                     0.00       7.31 r
+  U120/ZN (INVX0)                                         0.15 &     7.46 f
+  U121/ZN (INVX2)                                         0.12 &     7.58 r
+  U156/ZN (INVX8)                                         0.12 @     7.70 f
+  U157/ZN (INVX8)                                         0.07 @     7.77 r
+  ext_addr[23] (out)                                      0.00 &     7.77 r
+  data arrival time                                                  7.77
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (ideal)                             0.00      10.00
+  clock uncertainty                                      -0.50       9.50
+  output external delay                                  -3.95       5.55
+  data required time                                                 5.55
+  --------------------------------------------------------------------------
+  data required time                                                 5.55
+  data arrival time                                                 -7.77
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.22
+
+
+1

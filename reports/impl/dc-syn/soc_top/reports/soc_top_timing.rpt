@@ -1,0 +1,1562 @@
+Information: Updating design information... (UID-85)
+Warning: Design 'soc_top' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Warning: There are infeasible paths detected in your design that were ignored during optimization. Please run 'report_timing -attributes' and/or 'create_qor_snapshot/query_qor_snapshot -infeasible_paths' to identify these paths.  (OPT-1721)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -nets
+        -max_paths 10
+        -transition_time
+Design : soc_top
+Version: V-2023.12-SP5
+Date   : Sun Dec  6 14:14:20 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: WORST   Library: saed90nm_max
+Wire Load Model Mode: enclosed
+
+  Startpoint: imem_rdata[15]
+              (input port clocked by clk)
+  Endpoint: u_core/u_regfile/regs_q_reg[27][23]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            280000                saed90nm_max
+  rv32i_regfile_1    140000                saed90nm_max
+  rv32i_core_1       140000                saed90nm_max
+  rv32i_branch_cmp_DW01_cmp6_1 8000        saed90nm_max
+  rv32i_branch_cmp   8000                  saed90nm_max
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                                 Fanout     Trans      Incr       Path      Attributes
+  -------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                       0.00       0.00
+  clock network delay (ideal)                                                 0.00       0.00
+  input external delay                                                        1.85       1.85 r
+  imem_rdata[15] (in)                                               0.07      0.02       1.87 r
+  imem_rdata[15] (net)                                    3                   0.00       1.87 r
+  u_core/imem_rdata[15] (rv32i_core_1)                                        0.00       1.87 r
+  u_core/imem_rdata[15] (net)                                                 0.00       1.87 r
+  u_core/u_regfile/rs1_addr[0] (rv32i_regfile_1)                              0.00       1.87 r
+  u_core/u_regfile/N14 (net)                                                  0.00       1.87 r
+  u_core/u_regfile/U5050/ZN (INVX0)                                 0.07      3.96       5.83 f
+  u_core/u_regfile/n5033 (net)                            2                   0.00       5.83 f
+  u_core/u_regfile/U1339/Z (DELLN1X2)                               0.15      1.99       7.81 f
+  u_core/u_regfile/n1622 (net)                            2                   0.00       7.81 f
+  u_core/u_regfile/U4160/ZN (INVX0)                                 0.13      1.59       9.40 r
+  u_core/u_regfile/n4193 (net)                            2                   0.00       9.40 r
+  u_core/u_regfile/U938/Q (AND2X1)                                  0.10      1.48      10.88 r
+  u_core/u_regfile/n4664 (net)                            2                   0.00      10.88 r
+  u_core/u_regfile/U1653/Z (DELLN1X2)                               0.19      2.00      12.88 r
+  u_core/u_regfile/n1786 (net)                            2                   0.00      12.88 r
+  u_core/u_regfile/U348/Q (AND2X2)                                  0.10      1.71      14.58 r
+  u_core/u_regfile/n4642 (net)                            2                   0.00      14.58 r
+  u_core/u_regfile/U4547/Q (AND2X4)                                 0.15      1.67      16.26 r
+  u_core/u_regfile/n4605 (net)                            2                   0.00      16.26 r
+  u_core/u_regfile/U4330/ZN (INVX0)                                 0.10      1.80      18.06 f
+  u_core/u_regfile/n4360 (net)                            2                   0.00      18.06 f
+  u_core/u_regfile/U4331/ZN (INVX0)                                 0.18      1.75      19.81 r
+  u_core/u_regfile/n4361 (net)                            4                   0.00      19.81 r
+  u_core/u_regfile/U1292/Z (DELLN1X2)                               0.20      8.51      28.32 r
+  u_core/u_regfile/n4359 (net)                            2                   0.00      28.32 r
+  u_core/u_regfile/U5139/Q (AO221X1)                                0.15      2.14      30.46 r
+  u_core/u_regfile/n4856 (net)                            1                   0.00      30.46 r
+  u_core/u_regfile/U212/QN (NOR4X1)                                 0.08      0.74      31.20 f
+  u_core/u_regfile/n4850 (net)                            1                   0.00      31.20 f
+  u_core/u_regfile/U4162/QN (NAND2X0)                               0.16      0.42      31.62 r
+  u_core/u_regfile/N108 (net)                             1                   0.00      31.62 r
+  u_core/u_regfile/U4161/Q (AND2X1)                                 0.11      0.54      32.16 r
+  u_core/u_regfile/rs1_data[13] (net)                     2                   0.00      32.16 r
+  u_core/u_regfile/rs1_data[13] (rv32i_regfile_1)                             0.00      32.16 r
+  u_core/rs1_data[13] (net)                                                   0.00      32.16 r
+  u_core/U169/Z (DELLN1X2)                                          0.21      2.39      34.55 r
+  u_core/n588 (net)                                       4                   0.00      34.55 r
+  u_core/u_branch_cmp/a[13] (rv32i_branch_cmp)                                0.00      34.55 r
+  u_core/u_branch_cmp/a[13] (net)                                             0.00      34.55 r
+  u_core/u_branch_cmp/r57/A[13] (rv32i_branch_cmp_DW01_cmp6_1)                0.00      34.55 r
+  u_core/u_branch_cmp/r57/A[13] (net)                                         0.00      34.55 r
+  u_core/u_branch_cmp/r57/U164/ZN (INVX0)                           0.11      7.81      42.36 f
+  u_core/u_branch_cmp/r57/n256 (net)                      1                   0.00      42.36 f
+  u_core/u_branch_cmp/r57/U11/QN (NAND2X1)                          0.15      0.16      42.52 r
+  u_core/u_branch_cmp/r57/n245 (net)                      3                   0.00      42.52 r
+  u_core/u_branch_cmp/r57/U82/QN (NAND2X0)                          0.19      0.56      43.08 f
+  u_core/u_branch_cmp/r57/n53 (net)                       2                   0.00      43.08 f
+  u_core/u_branch_cmp/r57/U129/QN (NOR2X0)                          0.24      0.34      43.42 r
+  u_core/u_branch_cmp/r57/n60 (net)                       3                   0.00      43.42 r
+  u_core/u_branch_cmp/r57/U86/QN (NAND2X0)                          0.16      0.52      43.94 f
+  u_core/u_branch_cmp/r57/n235 (net)                      1                   0.00      43.94 f
+  u_core/u_branch_cmp/r57/U125/QN (NOR2X0)                          0.20      0.19      44.13 r
+  u_core/u_branch_cmp/r57/n233 (net)                      1                   0.00      44.13 r
+  u_core/u_branch_cmp/r57/U275/QN (NOR3X0)                          0.18      0.24      44.37 f
+  u_core/u_branch_cmp/r57/n201 (net)                      1                   0.00      44.37 f
+  u_core/u_branch_cmp/r57/U269/QN (NAND4X0)                         0.21      0.20      44.56 r
+  u_core/u_branch_cmp/r57/n164 (net)                      1                   0.00      44.56 r
+  u_core/u_branch_cmp/r57/U263/QN (NAND3X0)                         0.17      0.19      44.76 f
+  u_core/u_branch_cmp/r57/n150 (net)                      2                   0.00      44.76 f
+  u_core/u_branch_cmp/r57/U65/QN (NAND2X0)                          0.17      0.27      45.02 r
+  u_core/u_branch_cmp/r57/n36 (net)                       1                   0.00      45.02 r
+  u_core/u_branch_cmp/r57/U27/QN (NAND2X0)                          0.16      0.19      45.21 f
+  u_core/u_branch_cmp/r57/LT (net)                        2                   0.00      45.21 f
+  u_core/u_branch_cmp/r57/LT (rv32i_branch_cmp_DW01_cmp6_1)                   0.00      45.21 f
+  u_core/u_branch_cmp/lt_u (net)                                              0.00      45.21 f
+  u_core/u_branch_cmp/U97/ZN (INVX0)                                0.11      0.23      45.44 r
+  u_core/u_branch_cmp/n155 (net)                          1                   0.00      45.44 r
+  u_core/u_branch_cmp/U162/QN (OAI221X1)                            0.09      0.47      45.91 f
+  u_core/u_branch_cmp/n158 (net)                          1                   0.00      45.91 f
+  u_core/u_branch_cmp/U163/QN (NAND3X0)                             0.16      0.15      46.06 r
+  u_core/u_branch_cmp/n161 (net)                          1                   0.00      46.06 r
+  u_core/u_branch_cmp/U164/Q (AO221X1)                              0.15      0.29      46.35 r
+  u_core/u_branch_cmp/taken (net)                         2                   0.00      46.35 r
+  u_core/u_branch_cmp/taken (rv32i_branch_cmp)                                0.00      46.35 r
+  u_core/br_taken (net)                                                       0.00      46.35 r
+  u_core/U829/Q (AO222X1)                                           0.16      1.70      48.05 r
+  u_core/n889 (net)                                       2                   0.00      48.05 r
+  u_core/U821/QN (NOR2X0)                                           0.13      1.70      49.75 f
+  u_core/n765 (net)                                       2                   0.00      49.75 f
+  u_core/U43/QN (NAND3X1)                                           0.09      1.55      51.30 r
+  u_core/n583 (net)                                       2                   0.00      51.30 r
+  u_core/U260/QN (NOR2X0)                                           0.14      1.68      52.97 f
+  u_core/n143 (net)                                       2                   0.00      52.97 f
+  u_core/U373/Q (AND2X1)                                            0.08      1.45      54.43 f
+  u_core/rf_we_commit (net)                               2                   0.00      54.43 f
+  u_core/u_regfile/we (rv32i_regfile_1)                                       0.00      54.43 f
+  u_core/u_regfile/we (net)                                                   0.00      54.43 f
+  u_core/u_regfile/U2920/Z (DELLN1X2)                               0.15      1.99      56.41 f
+  u_core/u_regfile/n2870 (net)                            2                   0.00      56.41 f
+  u_core/u_regfile/U5038/Q (AND3X1)                                 0.12      1.45      57.86 f
+  u_core/u_regfile/n4659 (net)                            2                   0.00      57.86 f
+  u_core/u_regfile/U3770/ZN (INVX0)                                 0.13      1.73      59.60 r
+  u_core/u_regfile/n3848 (net)                            2                   0.00      59.60 r
+  u_core/u_regfile/U3773/ZN (INVX0)                                 0.09      1.79      61.39 f
+  u_core/u_regfile/n3851 (net)                            2                   0.00      61.39 f
+  u_core/u_regfile/U5572/QN (NAND2X0)                               0.21      1.54      62.92 r
+  u_core/u_regfile/n6030 (net)                            2                   0.00      62.92 r
+  u_core/u_regfile/U5555/ZN (INVX0)                                 0.11      1.81      64.74 f
+  u_core/u_regfile/n5667 (net)                            2                   0.00      64.74 f
+  u_core/u_regfile/U5558/ZN (INVX0)                                 0.12      1.47      66.21 r
+  u_core/u_regfile/n5670 (net)                            2                   0.00      66.21 r
+  u_core/u_regfile/U1374/Z (DELLN1X2)                               0.19      2.25      68.46 r
+  u_core/u_regfile/n1643 (net)                            2                   0.00      68.46 r
+  u_core/u_regfile/U1371/Z (DELLN1X2)                               0.20      2.03      70.49 r
+  u_core/u_regfile/n1639 (net)                            2                   0.00      70.49 r
+  u_core/u_regfile/U5566/ZN (INVX0)                                 0.15      1.84      72.33 f
+  u_core/u_regfile/n5678 (net)                            2                   0.00      72.33 f
+  u_core/u_regfile/U109/Q (MUX21X2)                                 0.12      3.54      75.87 r
+  u_core/u_regfile/n234 (net)                             1                   0.00      75.87 r
+  u_core/u_regfile/regs_q_reg[27][23]/D (DFFARX1)                   0.12      0.29      76.16 r
+  data arrival time                                                                     76.16
+
+  clock clk (rise edge)                                                      10.00      10.00
+  clock network delay (ideal)                                                 0.00      10.00
+  clock uncertainty                                                          -0.50       9.50
+  u_core/u_regfile/regs_q_reg[27][23]/CLK (DFFARX1)                           0.00       9.50 r
+  library setup time                                                         -0.31       9.19
+  data required time                                                                     9.19
+  -------------------------------------------------------------------------------------------------------------------
+  data required time                                                                     9.19
+  data arrival time                                                                    -76.16
+  -------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                     -66.96
+
+
+  Startpoint: imem_rdata[15]
+              (input port clocked by clk)
+  Endpoint: u_core/u_regfile/regs_q_reg[27][25]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            280000                saed90nm_max
+  rv32i_regfile_1    140000                saed90nm_max
+  rv32i_core_1       140000                saed90nm_max
+  rv32i_branch_cmp_DW01_cmp6_1 8000        saed90nm_max
+  rv32i_branch_cmp   8000                  saed90nm_max
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                                 Fanout     Trans      Incr       Path      Attributes
+  -------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                       0.00       0.00
+  clock network delay (ideal)                                                 0.00       0.00
+  input external delay                                                        1.85       1.85 r
+  imem_rdata[15] (in)                                               0.07      0.02       1.87 r
+  imem_rdata[15] (net)                                    3                   0.00       1.87 r
+  u_core/imem_rdata[15] (rv32i_core_1)                                        0.00       1.87 r
+  u_core/imem_rdata[15] (net)                                                 0.00       1.87 r
+  u_core/u_regfile/rs1_addr[0] (rv32i_regfile_1)                              0.00       1.87 r
+  u_core/u_regfile/N14 (net)                                                  0.00       1.87 r
+  u_core/u_regfile/U5050/ZN (INVX0)                                 0.07      3.96       5.83 f
+  u_core/u_regfile/n5033 (net)                            2                   0.00       5.83 f
+  u_core/u_regfile/U1339/Z (DELLN1X2)                               0.15      1.99       7.81 f
+  u_core/u_regfile/n1622 (net)                            2                   0.00       7.81 f
+  u_core/u_regfile/U4160/ZN (INVX0)                                 0.13      1.59       9.40 r
+  u_core/u_regfile/n4193 (net)                            2                   0.00       9.40 r
+  u_core/u_regfile/U938/Q (AND2X1)                                  0.10      1.48      10.88 r
+  u_core/u_regfile/n4664 (net)                            2                   0.00      10.88 r
+  u_core/u_regfile/U1653/Z (DELLN1X2)                               0.19      2.00      12.88 r
+  u_core/u_regfile/n1786 (net)                            2                   0.00      12.88 r
+  u_core/u_regfile/U348/Q (AND2X2)                                  0.10      1.71      14.58 r
+  u_core/u_regfile/n4642 (net)                            2                   0.00      14.58 r
+  u_core/u_regfile/U4547/Q (AND2X4)                                 0.15      1.67      16.26 r
+  u_core/u_regfile/n4605 (net)                            2                   0.00      16.26 r
+  u_core/u_regfile/U4330/ZN (INVX0)                                 0.10      1.80      18.06 f
+  u_core/u_regfile/n4360 (net)                            2                   0.00      18.06 f
+  u_core/u_regfile/U4331/ZN (INVX0)                                 0.18      1.75      19.81 r
+  u_core/u_regfile/n4361 (net)                            4                   0.00      19.81 r
+  u_core/u_regfile/U1292/Z (DELLN1X2)                               0.20      8.51      28.32 r
+  u_core/u_regfile/n4359 (net)                            2                   0.00      28.32 r
+  u_core/u_regfile/U5139/Q (AO221X1)                                0.15      2.14      30.46 r
+  u_core/u_regfile/n4856 (net)                            1                   0.00      30.46 r
+  u_core/u_regfile/U212/QN (NOR4X1)                                 0.08      0.74      31.20 f
+  u_core/u_regfile/n4850 (net)                            1                   0.00      31.20 f
+  u_core/u_regfile/U4162/QN (NAND2X0)                               0.16      0.42      31.62 r
+  u_core/u_regfile/N108 (net)                             1                   0.00      31.62 r
+  u_core/u_regfile/U4161/Q (AND2X1)                                 0.11      0.54      32.16 r
+  u_core/u_regfile/rs1_data[13] (net)                     2                   0.00      32.16 r
+  u_core/u_regfile/rs1_data[13] (rv32i_regfile_1)                             0.00      32.16 r
+  u_core/rs1_data[13] (net)                                                   0.00      32.16 r
+  u_core/U169/Z (DELLN1X2)                                          0.21      2.39      34.55 r
+  u_core/n588 (net)                                       4                   0.00      34.55 r
+  u_core/u_branch_cmp/a[13] (rv32i_branch_cmp)                                0.00      34.55 r
+  u_core/u_branch_cmp/a[13] (net)                                             0.00      34.55 r
+  u_core/u_branch_cmp/r57/A[13] (rv32i_branch_cmp_DW01_cmp6_1)                0.00      34.55 r
+  u_core/u_branch_cmp/r57/A[13] (net)                                         0.00      34.55 r
+  u_core/u_branch_cmp/r57/U164/ZN (INVX0)                           0.11      7.81      42.36 f
+  u_core/u_branch_cmp/r57/n256 (net)                      1                   0.00      42.36 f
+  u_core/u_branch_cmp/r57/U11/QN (NAND2X1)                          0.15      0.16      42.52 r
+  u_core/u_branch_cmp/r57/n245 (net)                      3                   0.00      42.52 r
+  u_core/u_branch_cmp/r57/U82/QN (NAND2X0)                          0.19      0.56      43.08 f
+  u_core/u_branch_cmp/r57/n53 (net)                       2                   0.00      43.08 f
+  u_core/u_branch_cmp/r57/U129/QN (NOR2X0)                          0.24      0.34      43.42 r
+  u_core/u_branch_cmp/r57/n60 (net)                       3                   0.00      43.42 r
+  u_core/u_branch_cmp/r57/U86/QN (NAND2X0)                          0.16      0.52      43.94 f
+  u_core/u_branch_cmp/r57/n235 (net)                      1                   0.00      43.94 f
+  u_core/u_branch_cmp/r57/U125/QN (NOR2X0)                          0.20      0.19      44.13 r
+  u_core/u_branch_cmp/r57/n233 (net)                      1                   0.00      44.13 r
+  u_core/u_branch_cmp/r57/U275/QN (NOR3X0)                          0.18      0.24      44.37 f
+  u_core/u_branch_cmp/r57/n201 (net)                      1                   0.00      44.37 f
+  u_core/u_branch_cmp/r57/U269/QN (NAND4X0)                         0.21      0.20      44.56 r
+  u_core/u_branch_cmp/r57/n164 (net)                      1                   0.00      44.56 r
+  u_core/u_branch_cmp/r57/U263/QN (NAND3X0)                         0.17      0.19      44.76 f
+  u_core/u_branch_cmp/r57/n150 (net)                      2                   0.00      44.76 f
+  u_core/u_branch_cmp/r57/U65/QN (NAND2X0)                          0.17      0.27      45.02 r
+  u_core/u_branch_cmp/r57/n36 (net)                       1                   0.00      45.02 r
+  u_core/u_branch_cmp/r57/U27/QN (NAND2X0)                          0.16      0.19      45.21 f
+  u_core/u_branch_cmp/r57/LT (net)                        2                   0.00      45.21 f
+  u_core/u_branch_cmp/r57/LT (rv32i_branch_cmp_DW01_cmp6_1)                   0.00      45.21 f
+  u_core/u_branch_cmp/lt_u (net)                                              0.00      45.21 f
+  u_core/u_branch_cmp/U97/ZN (INVX0)                                0.11      0.23      45.44 r
+  u_core/u_branch_cmp/n155 (net)                          1                   0.00      45.44 r
+  u_core/u_branch_cmp/U162/QN (OAI221X1)                            0.09      0.47      45.91 f
+  u_core/u_branch_cmp/n158 (net)                          1                   0.00      45.91 f
+  u_core/u_branch_cmp/U163/QN (NAND3X0)                             0.16      0.15      46.06 r
+  u_core/u_branch_cmp/n161 (net)                          1                   0.00      46.06 r
+  u_core/u_branch_cmp/U164/Q (AO221X1)                              0.15      0.29      46.35 r
+  u_core/u_branch_cmp/taken (net)                         2                   0.00      46.35 r
+  u_core/u_branch_cmp/taken (rv32i_branch_cmp)                                0.00      46.35 r
+  u_core/br_taken (net)                                                       0.00      46.35 r
+  u_core/U829/Q (AO222X1)                                           0.16      1.70      48.05 r
+  u_core/n889 (net)                                       2                   0.00      48.05 r
+  u_core/U821/QN (NOR2X0)                                           0.13      1.70      49.75 f
+  u_core/n765 (net)                                       2                   0.00      49.75 f
+  u_core/U43/QN (NAND3X1)                                           0.09      1.55      51.30 r
+  u_core/n583 (net)                                       2                   0.00      51.30 r
+  u_core/U260/QN (NOR2X0)                                           0.14      1.68      52.97 f
+  u_core/n143 (net)                                       2                   0.00      52.97 f
+  u_core/U373/Q (AND2X1)                                            0.08      1.45      54.43 f
+  u_core/rf_we_commit (net)                               2                   0.00      54.43 f
+  u_core/u_regfile/we (rv32i_regfile_1)                                       0.00      54.43 f
+  u_core/u_regfile/we (net)                                                   0.00      54.43 f
+  u_core/u_regfile/U2920/Z (DELLN1X2)                               0.15      1.99      56.41 f
+  u_core/u_regfile/n2870 (net)                            2                   0.00      56.41 f
+  u_core/u_regfile/U5038/Q (AND3X1)                                 0.12      1.45      57.86 f
+  u_core/u_regfile/n4659 (net)                            2                   0.00      57.86 f
+  u_core/u_regfile/U3770/ZN (INVX0)                                 0.13      1.73      59.60 r
+  u_core/u_regfile/n3848 (net)                            2                   0.00      59.60 r
+  u_core/u_regfile/U3773/ZN (INVX0)                                 0.09      1.79      61.39 f
+  u_core/u_regfile/n3851 (net)                            2                   0.00      61.39 f
+  u_core/u_regfile/U5572/QN (NAND2X0)                               0.21      1.54      62.92 r
+  u_core/u_regfile/n6030 (net)                            2                   0.00      62.92 r
+  u_core/u_regfile/U5555/ZN (INVX0)                                 0.11      1.81      64.74 f
+  u_core/u_regfile/n5667 (net)                            2                   0.00      64.74 f
+  u_core/u_regfile/U5558/ZN (INVX0)                                 0.12      1.47      66.21 r
+  u_core/u_regfile/n5670 (net)                            2                   0.00      66.21 r
+  u_core/u_regfile/U1374/Z (DELLN1X2)                               0.19      2.25      68.46 r
+  u_core/u_regfile/n1643 (net)                            2                   0.00      68.46 r
+  u_core/u_regfile/U1371/Z (DELLN1X2)                               0.20      2.03      70.49 r
+  u_core/u_regfile/n1639 (net)                            2                   0.00      70.49 r
+  u_core/u_regfile/U5568/ZN (INVX0)                                 0.15      1.84      72.33 f
+  u_core/u_regfile/n5680 (net)                            2                   0.00      72.33 f
+  u_core/u_regfile/U1096/Q (MUX21X2)                                0.11      3.54      75.87 r
+  u_core/u_regfile/n236 (net)                             1                   0.00      75.87 r
+  u_core/u_regfile/regs_q_reg[27][25]/D (DFFARX1)                   0.11      0.29      76.16 r
+  data arrival time                                                                     76.16
+
+  clock clk (rise edge)                                                      10.00      10.00
+  clock network delay (ideal)                                                 0.00      10.00
+  clock uncertainty                                                          -0.50       9.50
+  u_core/u_regfile/regs_q_reg[27][25]/CLK (DFFARX1)                           0.00       9.50 r
+  library setup time                                                         -0.31       9.19
+  data required time                                                                     9.19
+  -------------------------------------------------------------------------------------------------------------------
+  data required time                                                                     9.19
+  data arrival time                                                                    -76.16
+  -------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                     -66.96
+
+
+  Startpoint: imem_rdata[15]
+              (input port clocked by clk)
+  Endpoint: u_core/u_regfile/regs_q_reg[27][27]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            280000                saed90nm_max
+  rv32i_regfile_1    140000                saed90nm_max
+  rv32i_core_1       140000                saed90nm_max
+  rv32i_branch_cmp_DW01_cmp6_1 8000        saed90nm_max
+  rv32i_branch_cmp   8000                  saed90nm_max
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                                 Fanout     Trans      Incr       Path      Attributes
+  -------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                       0.00       0.00
+  clock network delay (ideal)                                                 0.00       0.00
+  input external delay                                                        1.85       1.85 r
+  imem_rdata[15] (in)                                               0.07      0.02       1.87 r
+  imem_rdata[15] (net)                                    3                   0.00       1.87 r
+  u_core/imem_rdata[15] (rv32i_core_1)                                        0.00       1.87 r
+  u_core/imem_rdata[15] (net)                                                 0.00       1.87 r
+  u_core/u_regfile/rs1_addr[0] (rv32i_regfile_1)                              0.00       1.87 r
+  u_core/u_regfile/N14 (net)                                                  0.00       1.87 r
+  u_core/u_regfile/U5050/ZN (INVX0)                                 0.07      3.96       5.83 f
+  u_core/u_regfile/n5033 (net)                            2                   0.00       5.83 f
+  u_core/u_regfile/U1339/Z (DELLN1X2)                               0.15      1.99       7.81 f
+  u_core/u_regfile/n1622 (net)                            2                   0.00       7.81 f
+  u_core/u_regfile/U4160/ZN (INVX0)                                 0.13      1.59       9.40 r
+  u_core/u_regfile/n4193 (net)                            2                   0.00       9.40 r
+  u_core/u_regfile/U938/Q (AND2X1)                                  0.10      1.48      10.88 r
+  u_core/u_regfile/n4664 (net)                            2                   0.00      10.88 r
+  u_core/u_regfile/U1653/Z (DELLN1X2)                               0.19      2.00      12.88 r
+  u_core/u_regfile/n1786 (net)                            2                   0.00      12.88 r
+  u_core/u_regfile/U348/Q (AND2X2)                                  0.10      1.71      14.58 r
+  u_core/u_regfile/n4642 (net)                            2                   0.00      14.58 r
+  u_core/u_regfile/U4547/Q (AND2X4)                                 0.15      1.67      16.26 r
+  u_core/u_regfile/n4605 (net)                            2                   0.00      16.26 r
+  u_core/u_regfile/U4330/ZN (INVX0)                                 0.10      1.80      18.06 f
+  u_core/u_regfile/n4360 (net)                            2                   0.00      18.06 f
+  u_core/u_regfile/U4331/ZN (INVX0)                                 0.18      1.75      19.81 r
+  u_core/u_regfile/n4361 (net)                            4                   0.00      19.81 r
+  u_core/u_regfile/U1292/Z (DELLN1X2)                               0.20      8.51      28.32 r
+  u_core/u_regfile/n4359 (net)                            2                   0.00      28.32 r
+  u_core/u_regfile/U5139/Q (AO221X1)                                0.15      2.14      30.46 r
+  u_core/u_regfile/n4856 (net)                            1                   0.00      30.46 r
+  u_core/u_regfile/U212/QN (NOR4X1)                                 0.08      0.74      31.20 f
+  u_core/u_regfile/n4850 (net)                            1                   0.00      31.20 f
+  u_core/u_regfile/U4162/QN (NAND2X0)                               0.16      0.42      31.62 r
+  u_core/u_regfile/N108 (net)                             1                   0.00      31.62 r
+  u_core/u_regfile/U4161/Q (AND2X1)                                 0.11      0.54      32.16 r
+  u_core/u_regfile/rs1_data[13] (net)                     2                   0.00      32.16 r
+  u_core/u_regfile/rs1_data[13] (rv32i_regfile_1)                             0.00      32.16 r
+  u_core/rs1_data[13] (net)                                                   0.00      32.16 r
+  u_core/U169/Z (DELLN1X2)                                          0.21      2.39      34.55 r
+  u_core/n588 (net)                                       4                   0.00      34.55 r
+  u_core/u_branch_cmp/a[13] (rv32i_branch_cmp)                                0.00      34.55 r
+  u_core/u_branch_cmp/a[13] (net)                                             0.00      34.55 r
+  u_core/u_branch_cmp/r57/A[13] (rv32i_branch_cmp_DW01_cmp6_1)                0.00      34.55 r
+  u_core/u_branch_cmp/r57/A[13] (net)                                         0.00      34.55 r
+  u_core/u_branch_cmp/r57/U164/ZN (INVX0)                           0.11      7.81      42.36 f
+  u_core/u_branch_cmp/r57/n256 (net)                      1                   0.00      42.36 f
+  u_core/u_branch_cmp/r57/U11/QN (NAND2X1)                          0.15      0.16      42.52 r
+  u_core/u_branch_cmp/r57/n245 (net)                      3                   0.00      42.52 r
+  u_core/u_branch_cmp/r57/U82/QN (NAND2X0)                          0.19      0.56      43.08 f
+  u_core/u_branch_cmp/r57/n53 (net)                       2                   0.00      43.08 f
+  u_core/u_branch_cmp/r57/U129/QN (NOR2X0)                          0.24      0.34      43.42 r
+  u_core/u_branch_cmp/r57/n60 (net)                       3                   0.00      43.42 r
+  u_core/u_branch_cmp/r57/U86/QN (NAND2X0)                          0.16      0.52      43.94 f
+  u_core/u_branch_cmp/r57/n235 (net)                      1                   0.00      43.94 f
+  u_core/u_branch_cmp/r57/U125/QN (NOR2X0)                          0.20      0.19      44.13 r
+  u_core/u_branch_cmp/r57/n233 (net)                      1                   0.00      44.13 r
+  u_core/u_branch_cmp/r57/U275/QN (NOR3X0)                          0.18      0.24      44.37 f
+  u_core/u_branch_cmp/r57/n201 (net)                      1                   0.00      44.37 f
+  u_core/u_branch_cmp/r57/U269/QN (NAND4X0)                         0.21      0.20      44.56 r
+  u_core/u_branch_cmp/r57/n164 (net)                      1                   0.00      44.56 r
+  u_core/u_branch_cmp/r57/U263/QN (NAND3X0)                         0.17      0.19      44.76 f
+  u_core/u_branch_cmp/r57/n150 (net)                      2                   0.00      44.76 f
+  u_core/u_branch_cmp/r57/U65/QN (NAND2X0)                          0.17      0.27      45.02 r
+  u_core/u_branch_cmp/r57/n36 (net)                       1                   0.00      45.02 r
+  u_core/u_branch_cmp/r57/U27/QN (NAND2X0)                          0.16      0.19      45.21 f
+  u_core/u_branch_cmp/r57/LT (net)                        2                   0.00      45.21 f
+  u_core/u_branch_cmp/r57/LT (rv32i_branch_cmp_DW01_cmp6_1)                   0.00      45.21 f
+  u_core/u_branch_cmp/lt_u (net)                                              0.00      45.21 f
+  u_core/u_branch_cmp/U97/ZN (INVX0)                                0.11      0.23      45.44 r
+  u_core/u_branch_cmp/n155 (net)                          1                   0.00      45.44 r
+  u_core/u_branch_cmp/U162/QN (OAI221X1)                            0.09      0.47      45.91 f
+  u_core/u_branch_cmp/n158 (net)                          1                   0.00      45.91 f
+  u_core/u_branch_cmp/U163/QN (NAND3X0)                             0.16      0.15      46.06 r
+  u_core/u_branch_cmp/n161 (net)                          1                   0.00      46.06 r
+  u_core/u_branch_cmp/U164/Q (AO221X1)                              0.15      0.29      46.35 r
+  u_core/u_branch_cmp/taken (net)                         2                   0.00      46.35 r
+  u_core/u_branch_cmp/taken (rv32i_branch_cmp)                                0.00      46.35 r
+  u_core/br_taken (net)                                                       0.00      46.35 r
+  u_core/U829/Q (AO222X1)                                           0.16      1.70      48.05 r
+  u_core/n889 (net)                                       2                   0.00      48.05 r
+  u_core/U821/QN (NOR2X0)                                           0.13      1.70      49.75 f
+  u_core/n765 (net)                                       2                   0.00      49.75 f
+  u_core/U43/QN (NAND3X1)                                           0.09      1.55      51.30 r
+  u_core/n583 (net)                                       2                   0.00      51.30 r
+  u_core/U260/QN (NOR2X0)                                           0.14      1.68      52.97 f
+  u_core/n143 (net)                                       2                   0.00      52.97 f
+  u_core/U373/Q (AND2X1)                                            0.08      1.45      54.43 f
+  u_core/rf_we_commit (net)                               2                   0.00      54.43 f
+  u_core/u_regfile/we (rv32i_regfile_1)                                       0.00      54.43 f
+  u_core/u_regfile/we (net)                                                   0.00      54.43 f
+  u_core/u_regfile/U2920/Z (DELLN1X2)                               0.15      1.99      56.41 f
+  u_core/u_regfile/n2870 (net)                            2                   0.00      56.41 f
+  u_core/u_regfile/U5038/Q (AND3X1)                                 0.12      1.45      57.86 f
+  u_core/u_regfile/n4659 (net)                            2                   0.00      57.86 f
+  u_core/u_regfile/U3770/ZN (INVX0)                                 0.13      1.73      59.60 r
+  u_core/u_regfile/n3848 (net)                            2                   0.00      59.60 r
+  u_core/u_regfile/U3773/ZN (INVX0)                                 0.09      1.79      61.39 f
+  u_core/u_regfile/n3851 (net)                            2                   0.00      61.39 f
+  u_core/u_regfile/U5572/QN (NAND2X0)                               0.21      1.54      62.92 r
+  u_core/u_regfile/n6030 (net)                            2                   0.00      62.92 r
+  u_core/u_regfile/U5555/ZN (INVX0)                                 0.11      1.81      64.74 f
+  u_core/u_regfile/n5667 (net)                            2                   0.00      64.74 f
+  u_core/u_regfile/U5558/ZN (INVX0)                                 0.12      1.47      66.21 r
+  u_core/u_regfile/n5670 (net)                            2                   0.00      66.21 r
+  u_core/u_regfile/U1374/Z (DELLN1X2)                               0.19      2.25      68.46 r
+  u_core/u_regfile/n1643 (net)                            2                   0.00      68.46 r
+  u_core/u_regfile/U830/Z (DELLN1X2)                                0.20      2.03      70.49 r
+  u_core/u_regfile/n1313 (net)                            2                   0.00      70.49 r
+  u_core/u_regfile/U5561/ZN (INVX0)                                 0.15      1.84      72.33 f
+  u_core/u_regfile/n5673 (net)                            2                   0.00      72.33 f
+  u_core/u_regfile/U232/Q (MUX21X2)                                 0.11      3.54      75.87 r
+  u_core/u_regfile/n238 (net)                             1                   0.00      75.87 r
+  u_core/u_regfile/regs_q_reg[27][27]/D (DFFARX1)                   0.11      0.29      76.16 r
+  data arrival time                                                                     76.16
+
+  clock clk (rise edge)                                                      10.00      10.00
+  clock network delay (ideal)                                                 0.00      10.00
+  clock uncertainty                                                          -0.50       9.50
+  u_core/u_regfile/regs_q_reg[27][27]/CLK (DFFARX1)                           0.00       9.50 r
+  library setup time                                                         -0.31       9.19
+  data required time                                                                     9.19
+  -------------------------------------------------------------------------------------------------------------------
+  data required time                                                                     9.19
+  data arrival time                                                                    -76.16
+  -------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                     -66.96
+
+
+  Startpoint: imem_rdata[15]
+              (input port clocked by clk)
+  Endpoint: u_core/u_regfile/regs_q_reg[27][13]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            280000                saed90nm_max
+  rv32i_regfile_1    140000                saed90nm_max
+  rv32i_core_1       140000                saed90nm_max
+  rv32i_branch_cmp_DW01_cmp6_1 8000        saed90nm_max
+  rv32i_branch_cmp   8000                  saed90nm_max
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                                 Fanout     Trans      Incr       Path      Attributes
+  -------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                       0.00       0.00
+  clock network delay (ideal)                                                 0.00       0.00
+  input external delay                                                        1.85       1.85 r
+  imem_rdata[15] (in)                                               0.07      0.02       1.87 r
+  imem_rdata[15] (net)                                    3                   0.00       1.87 r
+  u_core/imem_rdata[15] (rv32i_core_1)                                        0.00       1.87 r
+  u_core/imem_rdata[15] (net)                                                 0.00       1.87 r
+  u_core/u_regfile/rs1_addr[0] (rv32i_regfile_1)                              0.00       1.87 r
+  u_core/u_regfile/N14 (net)                                                  0.00       1.87 r
+  u_core/u_regfile/U5050/ZN (INVX0)                                 0.07      3.96       5.83 f
+  u_core/u_regfile/n5033 (net)                            2                   0.00       5.83 f
+  u_core/u_regfile/U1339/Z (DELLN1X2)                               0.15      1.99       7.81 f
+  u_core/u_regfile/n1622 (net)                            2                   0.00       7.81 f
+  u_core/u_regfile/U4160/ZN (INVX0)                                 0.13      1.59       9.40 r
+  u_core/u_regfile/n4193 (net)                            2                   0.00       9.40 r
+  u_core/u_regfile/U938/Q (AND2X1)                                  0.10      1.48      10.88 r
+  u_core/u_regfile/n4664 (net)                            2                   0.00      10.88 r
+  u_core/u_regfile/U1653/Z (DELLN1X2)                               0.19      2.00      12.88 r
+  u_core/u_regfile/n1786 (net)                            2                   0.00      12.88 r
+  u_core/u_regfile/U348/Q (AND2X2)                                  0.10      1.71      14.58 r
+  u_core/u_regfile/n4642 (net)                            2                   0.00      14.58 r
+  u_core/u_regfile/U4547/Q (AND2X4)                                 0.15      1.67      16.26 r
+  u_core/u_regfile/n4605 (net)                            2                   0.00      16.26 r
+  u_core/u_regfile/U4330/ZN (INVX0)                                 0.10      1.80      18.06 f
+  u_core/u_regfile/n4360 (net)                            2                   0.00      18.06 f
+  u_core/u_regfile/U4331/ZN (INVX0)                                 0.18      1.75      19.81 r
+  u_core/u_regfile/n4361 (net)                            4                   0.00      19.81 r
+  u_core/u_regfile/U1292/Z (DELLN1X2)                               0.20      8.51      28.32 r
+  u_core/u_regfile/n4359 (net)                            2                   0.00      28.32 r
+  u_core/u_regfile/U5139/Q (AO221X1)                                0.15      2.14      30.46 r
+  u_core/u_regfile/n4856 (net)                            1                   0.00      30.46 r
+  u_core/u_regfile/U212/QN (NOR4X1)                                 0.08      0.74      31.20 f
+  u_core/u_regfile/n4850 (net)                            1                   0.00      31.20 f
+  u_core/u_regfile/U4162/QN (NAND2X0)                               0.16      0.42      31.62 r
+  u_core/u_regfile/N108 (net)                             1                   0.00      31.62 r
+  u_core/u_regfile/U4161/Q (AND2X1)                                 0.11      0.54      32.16 r
+  u_core/u_regfile/rs1_data[13] (net)                     2                   0.00      32.16 r
+  u_core/u_regfile/rs1_data[13] (rv32i_regfile_1)                             0.00      32.16 r
+  u_core/rs1_data[13] (net)                                                   0.00      32.16 r
+  u_core/U169/Z (DELLN1X2)                                          0.21      2.39      34.55 r
+  u_core/n588 (net)                                       4                   0.00      34.55 r
+  u_core/u_branch_cmp/a[13] (rv32i_branch_cmp)                                0.00      34.55 r
+  u_core/u_branch_cmp/a[13] (net)                                             0.00      34.55 r
+  u_core/u_branch_cmp/r57/A[13] (rv32i_branch_cmp_DW01_cmp6_1)                0.00      34.55 r
+  u_core/u_branch_cmp/r57/A[13] (net)                                         0.00      34.55 r
+  u_core/u_branch_cmp/r57/U164/ZN (INVX0)                           0.11      7.81      42.36 f
+  u_core/u_branch_cmp/r57/n256 (net)                      1                   0.00      42.36 f
+  u_core/u_branch_cmp/r57/U11/QN (NAND2X1)                          0.15      0.16      42.52 r
+  u_core/u_branch_cmp/r57/n245 (net)                      3                   0.00      42.52 r
+  u_core/u_branch_cmp/r57/U82/QN (NAND2X0)                          0.19      0.56      43.08 f
+  u_core/u_branch_cmp/r57/n53 (net)                       2                   0.00      43.08 f
+  u_core/u_branch_cmp/r57/U129/QN (NOR2X0)                          0.24      0.34      43.42 r
+  u_core/u_branch_cmp/r57/n60 (net)                       3                   0.00      43.42 r
+  u_core/u_branch_cmp/r57/U86/QN (NAND2X0)                          0.16      0.52      43.94 f
+  u_core/u_branch_cmp/r57/n235 (net)                      1                   0.00      43.94 f
+  u_core/u_branch_cmp/r57/U125/QN (NOR2X0)                          0.20      0.19      44.13 r
+  u_core/u_branch_cmp/r57/n233 (net)                      1                   0.00      44.13 r
+  u_core/u_branch_cmp/r57/U275/QN (NOR3X0)                          0.18      0.24      44.37 f
+  u_core/u_branch_cmp/r57/n201 (net)                      1                   0.00      44.37 f
+  u_core/u_branch_cmp/r57/U269/QN (NAND4X0)                         0.21      0.20      44.56 r
+  u_core/u_branch_cmp/r57/n164 (net)                      1                   0.00      44.56 r
+  u_core/u_branch_cmp/r57/U263/QN (NAND3X0)                         0.17      0.19      44.76 f
+  u_core/u_branch_cmp/r57/n150 (net)                      2                   0.00      44.76 f
+  u_core/u_branch_cmp/r57/U65/QN (NAND2X0)                          0.17      0.27      45.02 r
+  u_core/u_branch_cmp/r57/n36 (net)                       1                   0.00      45.02 r
+  u_core/u_branch_cmp/r57/U27/QN (NAND2X0)                          0.16      0.19      45.21 f
+  u_core/u_branch_cmp/r57/LT (net)                        2                   0.00      45.21 f
+  u_core/u_branch_cmp/r57/LT (rv32i_branch_cmp_DW01_cmp6_1)                   0.00      45.21 f
+  u_core/u_branch_cmp/lt_u (net)                                              0.00      45.21 f
+  u_core/u_branch_cmp/U97/ZN (INVX0)                                0.11      0.23      45.44 r
+  u_core/u_branch_cmp/n155 (net)                          1                   0.00      45.44 r
+  u_core/u_branch_cmp/U162/QN (OAI221X1)                            0.09      0.47      45.91 f
+  u_core/u_branch_cmp/n158 (net)                          1                   0.00      45.91 f
+  u_core/u_branch_cmp/U163/QN (NAND3X0)                             0.16      0.15      46.06 r
+  u_core/u_branch_cmp/n161 (net)                          1                   0.00      46.06 r
+  u_core/u_branch_cmp/U164/Q (AO221X1)                              0.15      0.29      46.35 r
+  u_core/u_branch_cmp/taken (net)                         2                   0.00      46.35 r
+  u_core/u_branch_cmp/taken (rv32i_branch_cmp)                                0.00      46.35 r
+  u_core/br_taken (net)                                                       0.00      46.35 r
+  u_core/U829/Q (AO222X1)                                           0.16      1.70      48.05 r
+  u_core/n889 (net)                                       2                   0.00      48.05 r
+  u_core/U821/QN (NOR2X0)                                           0.13      1.70      49.75 f
+  u_core/n765 (net)                                       2                   0.00      49.75 f
+  u_core/U43/QN (NAND3X1)                                           0.09      1.55      51.30 r
+  u_core/n583 (net)                                       2                   0.00      51.30 r
+  u_core/U260/QN (NOR2X0)                                           0.14      1.68      52.97 f
+  u_core/n143 (net)                                       2                   0.00      52.97 f
+  u_core/U373/Q (AND2X1)                                            0.08      1.45      54.43 f
+  u_core/rf_we_commit (net)                               2                   0.00      54.43 f
+  u_core/u_regfile/we (rv32i_regfile_1)                                       0.00      54.43 f
+  u_core/u_regfile/we (net)                                                   0.00      54.43 f
+  u_core/u_regfile/U2920/Z (DELLN1X2)                               0.15      1.99      56.41 f
+  u_core/u_regfile/n2870 (net)                            2                   0.00      56.41 f
+  u_core/u_regfile/U5038/Q (AND3X1)                                 0.12      1.45      57.86 f
+  u_core/u_regfile/n4659 (net)                            2                   0.00      57.86 f
+  u_core/u_regfile/U3770/ZN (INVX0)                                 0.13      1.73      59.60 r
+  u_core/u_regfile/n3848 (net)                            2                   0.00      59.60 r
+  u_core/u_regfile/U3773/ZN (INVX0)                                 0.09      1.79      61.39 f
+  u_core/u_regfile/n3851 (net)                            2                   0.00      61.39 f
+  u_core/u_regfile/U5572/QN (NAND2X0)                               0.21      1.54      62.92 r
+  u_core/u_regfile/n6030 (net)                            2                   0.00      62.92 r
+  u_core/u_regfile/U5555/ZN (INVX0)                                 0.11      1.81      64.74 f
+  u_core/u_regfile/n5667 (net)                            2                   0.00      64.74 f
+  u_core/u_regfile/U5558/ZN (INVX0)                                 0.12      1.47      66.21 r
+  u_core/u_regfile/n5670 (net)                            2                   0.00      66.21 r
+  u_core/u_regfile/U1374/Z (DELLN1X2)                               0.19      2.25      68.46 r
+  u_core/u_regfile/n1643 (net)                            2                   0.00      68.46 r
+  u_core/u_regfile/U1371/Z (DELLN1X2)                               0.20      2.03      70.49 r
+  u_core/u_regfile/n1639 (net)                            2                   0.00      70.49 r
+  u_core/u_regfile/U5566/ZN (INVX0)                                 0.15      1.84      72.33 f
+  u_core/u_regfile/n5678 (net)                            2                   0.00      72.33 f
+  u_core/u_regfile/U406/Q (MUX21X2)                                 0.11      3.54      75.87 r
+  u_core/u_regfile/n224 (net)                             1                   0.00      75.87 r
+  u_core/u_regfile/regs_q_reg[27][13]/D (DFFARX1)                   0.11      0.29      76.16 r
+  data arrival time                                                                     76.16
+
+  clock clk (rise edge)                                                      10.00      10.00
+  clock network delay (ideal)                                                 0.00      10.00
+  clock uncertainty                                                          -0.50       9.50
+  u_core/u_regfile/regs_q_reg[27][13]/CLK (DFFARX1)                           0.00       9.50 r
+  library setup time                                                         -0.31       9.19
+  data required time                                                                     9.19
+  -------------------------------------------------------------------------------------------------------------------
+  data required time                                                                     9.19
+  data arrival time                                                                    -76.16
+  -------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                     -66.96
+
+
+  Startpoint: imem_rdata[15]
+              (input port clocked by clk)
+  Endpoint: u_core/u_regfile/regs_q_reg[27][19]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            280000                saed90nm_max
+  rv32i_regfile_1    140000                saed90nm_max
+  rv32i_core_1       140000                saed90nm_max
+  rv32i_branch_cmp_DW01_cmp6_1 8000        saed90nm_max
+  rv32i_branch_cmp   8000                  saed90nm_max
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                                 Fanout     Trans      Incr       Path      Attributes
+  -------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                       0.00       0.00
+  clock network delay (ideal)                                                 0.00       0.00
+  input external delay                                                        1.85       1.85 r
+  imem_rdata[15] (in)                                               0.07      0.02       1.87 r
+  imem_rdata[15] (net)                                    3                   0.00       1.87 r
+  u_core/imem_rdata[15] (rv32i_core_1)                                        0.00       1.87 r
+  u_core/imem_rdata[15] (net)                                                 0.00       1.87 r
+  u_core/u_regfile/rs1_addr[0] (rv32i_regfile_1)                              0.00       1.87 r
+  u_core/u_regfile/N14 (net)                                                  0.00       1.87 r
+  u_core/u_regfile/U5050/ZN (INVX0)                                 0.07      3.96       5.83 f
+  u_core/u_regfile/n5033 (net)                            2                   0.00       5.83 f
+  u_core/u_regfile/U1339/Z (DELLN1X2)                               0.15      1.99       7.81 f
+  u_core/u_regfile/n1622 (net)                            2                   0.00       7.81 f
+  u_core/u_regfile/U4160/ZN (INVX0)                                 0.13      1.59       9.40 r
+  u_core/u_regfile/n4193 (net)                            2                   0.00       9.40 r
+  u_core/u_regfile/U938/Q (AND2X1)                                  0.10      1.48      10.88 r
+  u_core/u_regfile/n4664 (net)                            2                   0.00      10.88 r
+  u_core/u_regfile/U1653/Z (DELLN1X2)                               0.19      2.00      12.88 r
+  u_core/u_regfile/n1786 (net)                            2                   0.00      12.88 r
+  u_core/u_regfile/U348/Q (AND2X2)                                  0.10      1.71      14.58 r
+  u_core/u_regfile/n4642 (net)                            2                   0.00      14.58 r
+  u_core/u_regfile/U4547/Q (AND2X4)                                 0.15      1.67      16.26 r
+  u_core/u_regfile/n4605 (net)                            2                   0.00      16.26 r
+  u_core/u_regfile/U4330/ZN (INVX0)                                 0.10      1.80      18.06 f
+  u_core/u_regfile/n4360 (net)                            2                   0.00      18.06 f
+  u_core/u_regfile/U4331/ZN (INVX0)                                 0.18      1.75      19.81 r
+  u_core/u_regfile/n4361 (net)                            4                   0.00      19.81 r
+  u_core/u_regfile/U1292/Z (DELLN1X2)                               0.20      8.51      28.32 r
+  u_core/u_regfile/n4359 (net)                            2                   0.00      28.32 r
+  u_core/u_regfile/U5139/Q (AO221X1)                                0.15      2.14      30.46 r
+  u_core/u_regfile/n4856 (net)                            1                   0.00      30.46 r
+  u_core/u_regfile/U212/QN (NOR4X1)                                 0.08      0.74      31.20 f
+  u_core/u_regfile/n4850 (net)                            1                   0.00      31.20 f
+  u_core/u_regfile/U4162/QN (NAND2X0)                               0.16      0.42      31.62 r
+  u_core/u_regfile/N108 (net)                             1                   0.00      31.62 r
+  u_core/u_regfile/U4161/Q (AND2X1)                                 0.11      0.54      32.16 r
+  u_core/u_regfile/rs1_data[13] (net)                     2                   0.00      32.16 r
+  u_core/u_regfile/rs1_data[13] (rv32i_regfile_1)                             0.00      32.16 r
+  u_core/rs1_data[13] (net)                                                   0.00      32.16 r
+  u_core/U169/Z (DELLN1X2)                                          0.21      2.39      34.55 r
+  u_core/n588 (net)                                       4                   0.00      34.55 r
+  u_core/u_branch_cmp/a[13] (rv32i_branch_cmp)                                0.00      34.55 r
+  u_core/u_branch_cmp/a[13] (net)                                             0.00      34.55 r
+  u_core/u_branch_cmp/r57/A[13] (rv32i_branch_cmp_DW01_cmp6_1)                0.00      34.55 r
+  u_core/u_branch_cmp/r57/A[13] (net)                                         0.00      34.55 r
+  u_core/u_branch_cmp/r57/U164/ZN (INVX0)                           0.11      7.81      42.36 f
+  u_core/u_branch_cmp/r57/n256 (net)                      1                   0.00      42.36 f
+  u_core/u_branch_cmp/r57/U11/QN (NAND2X1)                          0.15      0.16      42.52 r
+  u_core/u_branch_cmp/r57/n245 (net)                      3                   0.00      42.52 r
+  u_core/u_branch_cmp/r57/U82/QN (NAND2X0)                          0.19      0.56      43.08 f
+  u_core/u_branch_cmp/r57/n53 (net)                       2                   0.00      43.08 f
+  u_core/u_branch_cmp/r57/U129/QN (NOR2X0)                          0.24      0.34      43.42 r
+  u_core/u_branch_cmp/r57/n60 (net)                       3                   0.00      43.42 r
+  u_core/u_branch_cmp/r57/U86/QN (NAND2X0)                          0.16      0.52      43.94 f
+  u_core/u_branch_cmp/r57/n235 (net)                      1                   0.00      43.94 f
+  u_core/u_branch_cmp/r57/U125/QN (NOR2X0)                          0.20      0.19      44.13 r
+  u_core/u_branch_cmp/r57/n233 (net)                      1                   0.00      44.13 r
+  u_core/u_branch_cmp/r57/U275/QN (NOR3X0)                          0.18      0.24      44.37 f
+  u_core/u_branch_cmp/r57/n201 (net)                      1                   0.00      44.37 f
+  u_core/u_branch_cmp/r57/U269/QN (NAND4X0)                         0.21      0.20      44.56 r
+  u_core/u_branch_cmp/r57/n164 (net)                      1                   0.00      44.56 r
+  u_core/u_branch_cmp/r57/U263/QN (NAND3X0)                         0.17      0.19      44.76 f
+  u_core/u_branch_cmp/r57/n150 (net)                      2                   0.00      44.76 f
+  u_core/u_branch_cmp/r57/U65/QN (NAND2X0)                          0.17      0.27      45.02 r
+  u_core/u_branch_cmp/r57/n36 (net)                       1                   0.00      45.02 r
+  u_core/u_branch_cmp/r57/U27/QN (NAND2X0)                          0.16      0.19      45.21 f
+  u_core/u_branch_cmp/r57/LT (net)                        2                   0.00      45.21 f
+  u_core/u_branch_cmp/r57/LT (rv32i_branch_cmp_DW01_cmp6_1)                   0.00      45.21 f
+  u_core/u_branch_cmp/lt_u (net)                                              0.00      45.21 f
+  u_core/u_branch_cmp/U97/ZN (INVX0)                                0.11      0.23      45.44 r
+  u_core/u_branch_cmp/n155 (net)                          1                   0.00      45.44 r
+  u_core/u_branch_cmp/U162/QN (OAI221X1)                            0.09      0.47      45.91 f
+  u_core/u_branch_cmp/n158 (net)                          1                   0.00      45.91 f
+  u_core/u_branch_cmp/U163/QN (NAND3X0)                             0.16      0.15      46.06 r
+  u_core/u_branch_cmp/n161 (net)                          1                   0.00      46.06 r
+  u_core/u_branch_cmp/U164/Q (AO221X1)                              0.15      0.29      46.35 r
+  u_core/u_branch_cmp/taken (net)                         2                   0.00      46.35 r
+  u_core/u_branch_cmp/taken (rv32i_branch_cmp)                                0.00      46.35 r
+  u_core/br_taken (net)                                                       0.00      46.35 r
+  u_core/U829/Q (AO222X1)                                           0.16      1.70      48.05 r
+  u_core/n889 (net)                                       2                   0.00      48.05 r
+  u_core/U821/QN (NOR2X0)                                           0.13      1.70      49.75 f
+  u_core/n765 (net)                                       2                   0.00      49.75 f
+  u_core/U43/QN (NAND3X1)                                           0.09      1.55      51.30 r
+  u_core/n583 (net)                                       2                   0.00      51.30 r
+  u_core/U260/QN (NOR2X0)                                           0.14      1.68      52.97 f
+  u_core/n143 (net)                                       2                   0.00      52.97 f
+  u_core/U373/Q (AND2X1)                                            0.08      1.45      54.43 f
+  u_core/rf_we_commit (net)                               2                   0.00      54.43 f
+  u_core/u_regfile/we (rv32i_regfile_1)                                       0.00      54.43 f
+  u_core/u_regfile/we (net)                                                   0.00      54.43 f
+  u_core/u_regfile/U2920/Z (DELLN1X2)                               0.15      1.99      56.41 f
+  u_core/u_regfile/n2870 (net)                            2                   0.00      56.41 f
+  u_core/u_regfile/U5038/Q (AND3X1)                                 0.12      1.45      57.86 f
+  u_core/u_regfile/n4659 (net)                            2                   0.00      57.86 f
+  u_core/u_regfile/U3770/ZN (INVX0)                                 0.13      1.73      59.60 r
+  u_core/u_regfile/n3848 (net)                            2                   0.00      59.60 r
+  u_core/u_regfile/U3773/ZN (INVX0)                                 0.09      1.79      61.39 f
+  u_core/u_regfile/n3851 (net)                            2                   0.00      61.39 f
+  u_core/u_regfile/U5572/QN (NAND2X0)                               0.21      1.54      62.92 r
+  u_core/u_regfile/n6030 (net)                            2                   0.00      62.92 r
+  u_core/u_regfile/U5555/ZN (INVX0)                                 0.11      1.81      64.74 f
+  u_core/u_regfile/n5667 (net)                            2                   0.00      64.74 f
+  u_core/u_regfile/U5558/ZN (INVX0)                                 0.12      1.47      66.21 r
+  u_core/u_regfile/n5670 (net)                            2                   0.00      66.21 r
+  u_core/u_regfile/U1374/Z (DELLN1X2)                               0.19      2.25      68.46 r
+  u_core/u_regfile/n1643 (net)                            2                   0.00      68.46 r
+  u_core/u_regfile/U830/Z (DELLN1X2)                                0.20      2.03      70.49 r
+  u_core/u_regfile/n1313 (net)                            2                   0.00      70.49 r
+  u_core/u_regfile/U5562/ZN (INVX0)                                 0.15      1.84      72.33 f
+  u_core/u_regfile/n5674 (net)                            2                   0.00      72.33 f
+  u_core/u_regfile/U202/Q (MUX21X2)                                 0.11      3.54      75.87 r
+  u_core/u_regfile/n230 (net)                             1                   0.00      75.87 r
+  u_core/u_regfile/regs_q_reg[27][19]/D (DFFARX1)                   0.11      0.29      76.16 r
+  data arrival time                                                                     76.16
+
+  clock clk (rise edge)                                                      10.00      10.00
+  clock network delay (ideal)                                                 0.00      10.00
+  clock uncertainty                                                          -0.50       9.50
+  u_core/u_regfile/regs_q_reg[27][19]/CLK (DFFARX1)                           0.00       9.50 r
+  library setup time                                                         -0.31       9.19
+  data required time                                                                     9.19
+  -------------------------------------------------------------------------------------------------------------------
+  data required time                                                                     9.19
+  data arrival time                                                                    -76.16
+  -------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                     -66.96
+
+
+  Startpoint: imem_rdata[15]
+              (input port clocked by clk)
+  Endpoint: u_core/u_regfile/regs_q_reg[27][18]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            280000                saed90nm_max
+  rv32i_regfile_1    140000                saed90nm_max
+  rv32i_core_1       140000                saed90nm_max
+  rv32i_branch_cmp_DW01_cmp6_1 8000        saed90nm_max
+  rv32i_branch_cmp   8000                  saed90nm_max
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                                 Fanout     Trans      Incr       Path      Attributes
+  -------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                       0.00       0.00
+  clock network delay (ideal)                                                 0.00       0.00
+  input external delay                                                        1.85       1.85 r
+  imem_rdata[15] (in)                                               0.07      0.02       1.87 r
+  imem_rdata[15] (net)                                    3                   0.00       1.87 r
+  u_core/imem_rdata[15] (rv32i_core_1)                                        0.00       1.87 r
+  u_core/imem_rdata[15] (net)                                                 0.00       1.87 r
+  u_core/u_regfile/rs1_addr[0] (rv32i_regfile_1)                              0.00       1.87 r
+  u_core/u_regfile/N14 (net)                                                  0.00       1.87 r
+  u_core/u_regfile/U5050/ZN (INVX0)                                 0.07      3.96       5.83 f
+  u_core/u_regfile/n5033 (net)                            2                   0.00       5.83 f
+  u_core/u_regfile/U1339/Z (DELLN1X2)                               0.15      1.99       7.81 f
+  u_core/u_regfile/n1622 (net)                            2                   0.00       7.81 f
+  u_core/u_regfile/U4160/ZN (INVX0)                                 0.13      1.59       9.40 r
+  u_core/u_regfile/n4193 (net)                            2                   0.00       9.40 r
+  u_core/u_regfile/U938/Q (AND2X1)                                  0.10      1.48      10.88 r
+  u_core/u_regfile/n4664 (net)                            2                   0.00      10.88 r
+  u_core/u_regfile/U1653/Z (DELLN1X2)                               0.19      2.00      12.88 r
+  u_core/u_regfile/n1786 (net)                            2                   0.00      12.88 r
+  u_core/u_regfile/U348/Q (AND2X2)                                  0.10      1.71      14.58 r
+  u_core/u_regfile/n4642 (net)                            2                   0.00      14.58 r
+  u_core/u_regfile/U4547/Q (AND2X4)                                 0.15      1.67      16.26 r
+  u_core/u_regfile/n4605 (net)                            2                   0.00      16.26 r
+  u_core/u_regfile/U4330/ZN (INVX0)                                 0.10      1.80      18.06 f
+  u_core/u_regfile/n4360 (net)                            2                   0.00      18.06 f
+  u_core/u_regfile/U4331/ZN (INVX0)                                 0.18      1.75      19.81 r
+  u_core/u_regfile/n4361 (net)                            4                   0.00      19.81 r
+  u_core/u_regfile/U1292/Z (DELLN1X2)                               0.20      8.51      28.32 r
+  u_core/u_regfile/n4359 (net)                            2                   0.00      28.32 r
+  u_core/u_regfile/U5139/Q (AO221X1)                                0.15      2.14      30.46 r
+  u_core/u_regfile/n4856 (net)                            1                   0.00      30.46 r
+  u_core/u_regfile/U212/QN (NOR4X1)                                 0.08      0.74      31.20 f
+  u_core/u_regfile/n4850 (net)                            1                   0.00      31.20 f
+  u_core/u_regfile/U4162/QN (NAND2X0)                               0.16      0.42      31.62 r
+  u_core/u_regfile/N108 (net)                             1                   0.00      31.62 r
+  u_core/u_regfile/U4161/Q (AND2X1)                                 0.11      0.54      32.16 r
+  u_core/u_regfile/rs1_data[13] (net)                     2                   0.00      32.16 r
+  u_core/u_regfile/rs1_data[13] (rv32i_regfile_1)                             0.00      32.16 r
+  u_core/rs1_data[13] (net)                                                   0.00      32.16 r
+  u_core/U169/Z (DELLN1X2)                                          0.21      2.39      34.55 r
+  u_core/n588 (net)                                       4                   0.00      34.55 r
+  u_core/u_branch_cmp/a[13] (rv32i_branch_cmp)                                0.00      34.55 r
+  u_core/u_branch_cmp/a[13] (net)                                             0.00      34.55 r
+  u_core/u_branch_cmp/r57/A[13] (rv32i_branch_cmp_DW01_cmp6_1)                0.00      34.55 r
+  u_core/u_branch_cmp/r57/A[13] (net)                                         0.00      34.55 r
+  u_core/u_branch_cmp/r57/U164/ZN (INVX0)                           0.11      7.81      42.36 f
+  u_core/u_branch_cmp/r57/n256 (net)                      1                   0.00      42.36 f
+  u_core/u_branch_cmp/r57/U11/QN (NAND2X1)                          0.15      0.16      42.52 r
+  u_core/u_branch_cmp/r57/n245 (net)                      3                   0.00      42.52 r
+  u_core/u_branch_cmp/r57/U82/QN (NAND2X0)                          0.19      0.56      43.08 f
+  u_core/u_branch_cmp/r57/n53 (net)                       2                   0.00      43.08 f
+  u_core/u_branch_cmp/r57/U129/QN (NOR2X0)                          0.24      0.34      43.42 r
+  u_core/u_branch_cmp/r57/n60 (net)                       3                   0.00      43.42 r
+  u_core/u_branch_cmp/r57/U86/QN (NAND2X0)                          0.16      0.52      43.94 f
+  u_core/u_branch_cmp/r57/n235 (net)                      1                   0.00      43.94 f
+  u_core/u_branch_cmp/r57/U125/QN (NOR2X0)                          0.20      0.19      44.13 r
+  u_core/u_branch_cmp/r57/n233 (net)                      1                   0.00      44.13 r
+  u_core/u_branch_cmp/r57/U275/QN (NOR3X0)                          0.18      0.24      44.37 f
+  u_core/u_branch_cmp/r57/n201 (net)                      1                   0.00      44.37 f
+  u_core/u_branch_cmp/r57/U269/QN (NAND4X0)                         0.21      0.20      44.56 r
+  u_core/u_branch_cmp/r57/n164 (net)                      1                   0.00      44.56 r
+  u_core/u_branch_cmp/r57/U263/QN (NAND3X0)                         0.17      0.19      44.76 f
+  u_core/u_branch_cmp/r57/n150 (net)                      2                   0.00      44.76 f
+  u_core/u_branch_cmp/r57/U65/QN (NAND2X0)                          0.17      0.27      45.02 r
+  u_core/u_branch_cmp/r57/n36 (net)                       1                   0.00      45.02 r
+  u_core/u_branch_cmp/r57/U27/QN (NAND2X0)                          0.16      0.19      45.21 f
+  u_core/u_branch_cmp/r57/LT (net)                        2                   0.00      45.21 f
+  u_core/u_branch_cmp/r57/LT (rv32i_branch_cmp_DW01_cmp6_1)                   0.00      45.21 f
+  u_core/u_branch_cmp/lt_u (net)                                              0.00      45.21 f
+  u_core/u_branch_cmp/U97/ZN (INVX0)                                0.11      0.23      45.44 r
+  u_core/u_branch_cmp/n155 (net)                          1                   0.00      45.44 r
+  u_core/u_branch_cmp/U162/QN (OAI221X1)                            0.09      0.47      45.91 f
+  u_core/u_branch_cmp/n158 (net)                          1                   0.00      45.91 f
+  u_core/u_branch_cmp/U163/QN (NAND3X0)                             0.16      0.15      46.06 r
+  u_core/u_branch_cmp/n161 (net)                          1                   0.00      46.06 r
+  u_core/u_branch_cmp/U164/Q (AO221X1)                              0.15      0.29      46.35 r
+  u_core/u_branch_cmp/taken (net)                         2                   0.00      46.35 r
+  u_core/u_branch_cmp/taken (rv32i_branch_cmp)                                0.00      46.35 r
+  u_core/br_taken (net)                                                       0.00      46.35 r
+  u_core/U829/Q (AO222X1)                                           0.16      1.70      48.05 r
+  u_core/n889 (net)                                       2                   0.00      48.05 r
+  u_core/U821/QN (NOR2X0)                                           0.13      1.70      49.75 f
+  u_core/n765 (net)                                       2                   0.00      49.75 f
+  u_core/U43/QN (NAND3X1)                                           0.09      1.55      51.30 r
+  u_core/n583 (net)                                       2                   0.00      51.30 r
+  u_core/U260/QN (NOR2X0)                                           0.14      1.68      52.97 f
+  u_core/n143 (net)                                       2                   0.00      52.97 f
+  u_core/U373/Q (AND2X1)                                            0.08      1.45      54.43 f
+  u_core/rf_we_commit (net)                               2                   0.00      54.43 f
+  u_core/u_regfile/we (rv32i_regfile_1)                                       0.00      54.43 f
+  u_core/u_regfile/we (net)                                                   0.00      54.43 f
+  u_core/u_regfile/U2920/Z (DELLN1X2)                               0.15      1.99      56.41 f
+  u_core/u_regfile/n2870 (net)                            2                   0.00      56.41 f
+  u_core/u_regfile/U5038/Q (AND3X1)                                 0.12      1.45      57.86 f
+  u_core/u_regfile/n4659 (net)                            2                   0.00      57.86 f
+  u_core/u_regfile/U3770/ZN (INVX0)                                 0.13      1.73      59.60 r
+  u_core/u_regfile/n3848 (net)                            2                   0.00      59.60 r
+  u_core/u_regfile/U3773/ZN (INVX0)                                 0.09      1.79      61.39 f
+  u_core/u_regfile/n3851 (net)                            2                   0.00      61.39 f
+  u_core/u_regfile/U5572/QN (NAND2X0)                               0.21      1.54      62.92 r
+  u_core/u_regfile/n6030 (net)                            2                   0.00      62.92 r
+  u_core/u_regfile/U5555/ZN (INVX0)                                 0.11      1.81      64.74 f
+  u_core/u_regfile/n5667 (net)                            2                   0.00      64.74 f
+  u_core/u_regfile/U5558/ZN (INVX0)                                 0.12      1.47      66.21 r
+  u_core/u_regfile/n5670 (net)                            2                   0.00      66.21 r
+  u_core/u_regfile/U1374/Z (DELLN1X2)                               0.19      2.25      68.46 r
+  u_core/u_regfile/n1643 (net)                            2                   0.00      68.46 r
+  u_core/u_regfile/U830/Z (DELLN1X2)                                0.20      2.03      70.49 r
+  u_core/u_regfile/n1313 (net)                            2                   0.00      70.49 r
+  u_core/u_regfile/U5561/ZN (INVX0)                                 0.15      1.84      72.33 f
+  u_core/u_regfile/n5673 (net)                            2                   0.00      72.33 f
+  u_core/u_regfile/U404/Q (MUX21X2)                                 0.11      3.54      75.87 r
+  u_core/u_regfile/n229 (net)                             1                   0.00      75.87 r
+  u_core/u_regfile/regs_q_reg[27][18]/D (DFFARX1)                   0.11      0.29      76.16 r
+  data arrival time                                                                     76.16
+
+  clock clk (rise edge)                                                      10.00      10.00
+  clock network delay (ideal)                                                 0.00      10.00
+  clock uncertainty                                                          -0.50       9.50
+  u_core/u_regfile/regs_q_reg[27][18]/CLK (DFFARX1)                           0.00       9.50 r
+  library setup time                                                         -0.31       9.19
+  data required time                                                                     9.19
+  -------------------------------------------------------------------------------------------------------------------
+  data required time                                                                     9.19
+  data arrival time                                                                    -76.16
+  -------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                     -66.96
+
+
+  Startpoint: imem_rdata[15]
+              (input port clocked by clk)
+  Endpoint: u_core/u_regfile/regs_q_reg[27][3]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            280000                saed90nm_max
+  rv32i_regfile_1    140000                saed90nm_max
+  rv32i_core_1       140000                saed90nm_max
+  rv32i_branch_cmp_DW01_cmp6_1 8000        saed90nm_max
+  rv32i_branch_cmp   8000                  saed90nm_max
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                                 Fanout     Trans      Incr       Path      Attributes
+  -------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                       0.00       0.00
+  clock network delay (ideal)                                                 0.00       0.00
+  input external delay                                                        1.85       1.85 r
+  imem_rdata[15] (in)                                               0.07      0.02       1.87 r
+  imem_rdata[15] (net)                                    3                   0.00       1.87 r
+  u_core/imem_rdata[15] (rv32i_core_1)                                        0.00       1.87 r
+  u_core/imem_rdata[15] (net)                                                 0.00       1.87 r
+  u_core/u_regfile/rs1_addr[0] (rv32i_regfile_1)                              0.00       1.87 r
+  u_core/u_regfile/N14 (net)                                                  0.00       1.87 r
+  u_core/u_regfile/U5050/ZN (INVX0)                                 0.07      3.96       5.83 f
+  u_core/u_regfile/n5033 (net)                            2                   0.00       5.83 f
+  u_core/u_regfile/U1339/Z (DELLN1X2)                               0.15      1.99       7.81 f
+  u_core/u_regfile/n1622 (net)                            2                   0.00       7.81 f
+  u_core/u_regfile/U4160/ZN (INVX0)                                 0.13      1.59       9.40 r
+  u_core/u_regfile/n4193 (net)                            2                   0.00       9.40 r
+  u_core/u_regfile/U938/Q (AND2X1)                                  0.10      1.48      10.88 r
+  u_core/u_regfile/n4664 (net)                            2                   0.00      10.88 r
+  u_core/u_regfile/U1653/Z (DELLN1X2)                               0.19      2.00      12.88 r
+  u_core/u_regfile/n1786 (net)                            2                   0.00      12.88 r
+  u_core/u_regfile/U348/Q (AND2X2)                                  0.10      1.71      14.58 r
+  u_core/u_regfile/n4642 (net)                            2                   0.00      14.58 r
+  u_core/u_regfile/U4547/Q (AND2X4)                                 0.15      1.67      16.26 r
+  u_core/u_regfile/n4605 (net)                            2                   0.00      16.26 r
+  u_core/u_regfile/U4330/ZN (INVX0)                                 0.10      1.80      18.06 f
+  u_core/u_regfile/n4360 (net)                            2                   0.00      18.06 f
+  u_core/u_regfile/U4331/ZN (INVX0)                                 0.18      1.75      19.81 r
+  u_core/u_regfile/n4361 (net)                            4                   0.00      19.81 r
+  u_core/u_regfile/U1292/Z (DELLN1X2)                               0.20      8.51      28.32 r
+  u_core/u_regfile/n4359 (net)                            2                   0.00      28.32 r
+  u_core/u_regfile/U5139/Q (AO221X1)                                0.15      2.14      30.46 r
+  u_core/u_regfile/n4856 (net)                            1                   0.00      30.46 r
+  u_core/u_regfile/U212/QN (NOR4X1)                                 0.08      0.74      31.20 f
+  u_core/u_regfile/n4850 (net)                            1                   0.00      31.20 f
+  u_core/u_regfile/U4162/QN (NAND2X0)                               0.16      0.42      31.62 r
+  u_core/u_regfile/N108 (net)                             1                   0.00      31.62 r
+  u_core/u_regfile/U4161/Q (AND2X1)                                 0.11      0.54      32.16 r
+  u_core/u_regfile/rs1_data[13] (net)                     2                   0.00      32.16 r
+  u_core/u_regfile/rs1_data[13] (rv32i_regfile_1)                             0.00      32.16 r
+  u_core/rs1_data[13] (net)                                                   0.00      32.16 r
+  u_core/U169/Z (DELLN1X2)                                          0.21      2.39      34.55 r
+  u_core/n588 (net)                                       4                   0.00      34.55 r
+  u_core/u_branch_cmp/a[13] (rv32i_branch_cmp)                                0.00      34.55 r
+  u_core/u_branch_cmp/a[13] (net)                                             0.00      34.55 r
+  u_core/u_branch_cmp/r57/A[13] (rv32i_branch_cmp_DW01_cmp6_1)                0.00      34.55 r
+  u_core/u_branch_cmp/r57/A[13] (net)                                         0.00      34.55 r
+  u_core/u_branch_cmp/r57/U164/ZN (INVX0)                           0.11      7.81      42.36 f
+  u_core/u_branch_cmp/r57/n256 (net)                      1                   0.00      42.36 f
+  u_core/u_branch_cmp/r57/U11/QN (NAND2X1)                          0.15      0.16      42.52 r
+  u_core/u_branch_cmp/r57/n245 (net)                      3                   0.00      42.52 r
+  u_core/u_branch_cmp/r57/U82/QN (NAND2X0)                          0.19      0.56      43.08 f
+  u_core/u_branch_cmp/r57/n53 (net)                       2                   0.00      43.08 f
+  u_core/u_branch_cmp/r57/U129/QN (NOR2X0)                          0.24      0.34      43.42 r
+  u_core/u_branch_cmp/r57/n60 (net)                       3                   0.00      43.42 r
+  u_core/u_branch_cmp/r57/U86/QN (NAND2X0)                          0.16      0.52      43.94 f
+  u_core/u_branch_cmp/r57/n235 (net)                      1                   0.00      43.94 f
+  u_core/u_branch_cmp/r57/U125/QN (NOR2X0)                          0.20      0.19      44.13 r
+  u_core/u_branch_cmp/r57/n233 (net)                      1                   0.00      44.13 r
+  u_core/u_branch_cmp/r57/U275/QN (NOR3X0)                          0.18      0.24      44.37 f
+  u_core/u_branch_cmp/r57/n201 (net)                      1                   0.00      44.37 f
+  u_core/u_branch_cmp/r57/U269/QN (NAND4X0)                         0.21      0.20      44.56 r
+  u_core/u_branch_cmp/r57/n164 (net)                      1                   0.00      44.56 r
+  u_core/u_branch_cmp/r57/U263/QN (NAND3X0)                         0.17      0.19      44.76 f
+  u_core/u_branch_cmp/r57/n150 (net)                      2                   0.00      44.76 f
+  u_core/u_branch_cmp/r57/U65/QN (NAND2X0)                          0.17      0.27      45.02 r
+  u_core/u_branch_cmp/r57/n36 (net)                       1                   0.00      45.02 r
+  u_core/u_branch_cmp/r57/U27/QN (NAND2X0)                          0.16      0.19      45.21 f
+  u_core/u_branch_cmp/r57/LT (net)                        2                   0.00      45.21 f
+  u_core/u_branch_cmp/r57/LT (rv32i_branch_cmp_DW01_cmp6_1)                   0.00      45.21 f
+  u_core/u_branch_cmp/lt_u (net)                                              0.00      45.21 f
+  u_core/u_branch_cmp/U97/ZN (INVX0)                                0.11      0.23      45.44 r
+  u_core/u_branch_cmp/n155 (net)                          1                   0.00      45.44 r
+  u_core/u_branch_cmp/U162/QN (OAI221X1)                            0.09      0.47      45.91 f
+  u_core/u_branch_cmp/n158 (net)                          1                   0.00      45.91 f
+  u_core/u_branch_cmp/U163/QN (NAND3X0)                             0.16      0.15      46.06 r
+  u_core/u_branch_cmp/n161 (net)                          1                   0.00      46.06 r
+  u_core/u_branch_cmp/U164/Q (AO221X1)                              0.15      0.29      46.35 r
+  u_core/u_branch_cmp/taken (net)                         2                   0.00      46.35 r
+  u_core/u_branch_cmp/taken (rv32i_branch_cmp)                                0.00      46.35 r
+  u_core/br_taken (net)                                                       0.00      46.35 r
+  u_core/U829/Q (AO222X1)                                           0.16      1.70      48.05 r
+  u_core/n889 (net)                                       2                   0.00      48.05 r
+  u_core/U821/QN (NOR2X0)                                           0.13      1.70      49.75 f
+  u_core/n765 (net)                                       2                   0.00      49.75 f
+  u_core/U43/QN (NAND3X1)                                           0.09      1.55      51.30 r
+  u_core/n583 (net)                                       2                   0.00      51.30 r
+  u_core/U260/QN (NOR2X0)                                           0.14      1.68      52.97 f
+  u_core/n143 (net)                                       2                   0.00      52.97 f
+  u_core/U373/Q (AND2X1)                                            0.08      1.45      54.43 f
+  u_core/rf_we_commit (net)                               2                   0.00      54.43 f
+  u_core/u_regfile/we (rv32i_regfile_1)                                       0.00      54.43 f
+  u_core/u_regfile/we (net)                                                   0.00      54.43 f
+  u_core/u_regfile/U2920/Z (DELLN1X2)                               0.15      1.99      56.41 f
+  u_core/u_regfile/n2870 (net)                            2                   0.00      56.41 f
+  u_core/u_regfile/U5038/Q (AND3X1)                                 0.12      1.45      57.86 f
+  u_core/u_regfile/n4659 (net)                            2                   0.00      57.86 f
+  u_core/u_regfile/U3770/ZN (INVX0)                                 0.13      1.73      59.60 r
+  u_core/u_regfile/n3848 (net)                            2                   0.00      59.60 r
+  u_core/u_regfile/U3773/ZN (INVX0)                                 0.09      1.79      61.39 f
+  u_core/u_regfile/n3851 (net)                            2                   0.00      61.39 f
+  u_core/u_regfile/U5572/QN (NAND2X0)                               0.21      1.54      62.92 r
+  u_core/u_regfile/n6030 (net)                            2                   0.00      62.92 r
+  u_core/u_regfile/U5555/ZN (INVX0)                                 0.11      1.81      64.74 f
+  u_core/u_regfile/n5667 (net)                            2                   0.00      64.74 f
+  u_core/u_regfile/U5558/ZN (INVX0)                                 0.12      1.47      66.21 r
+  u_core/u_regfile/n5670 (net)                            2                   0.00      66.21 r
+  u_core/u_regfile/U1374/Z (DELLN1X2)                               0.19      2.25      68.46 r
+  u_core/u_regfile/n1643 (net)                            2                   0.00      68.46 r
+  u_core/u_regfile/U1371/Z (DELLN1X2)                               0.20      2.03      70.49 r
+  u_core/u_regfile/n1639 (net)                            2                   0.00      70.49 r
+  u_core/u_regfile/U5568/ZN (INVX0)                                 0.15      1.84      72.33 f
+  u_core/u_regfile/n5680 (net)                            2                   0.00      72.33 f
+  u_core/u_regfile/U1717/Q (MUX21X2)                                0.11      3.54      75.87 r
+  u_core/u_regfile/n214 (net)                             1                   0.00      75.87 r
+  u_core/u_regfile/regs_q_reg[27][3]/D (DFFARX1)                    0.11      0.29      76.16 r
+  data arrival time                                                                     76.16
+
+  clock clk (rise edge)                                                      10.00      10.00
+  clock network delay (ideal)                                                 0.00      10.00
+  clock uncertainty                                                          -0.50       9.50
+  u_core/u_regfile/regs_q_reg[27][3]/CLK (DFFARX1)                            0.00       9.50 r
+  library setup time                                                         -0.31       9.19
+  data required time                                                                     9.19
+  -------------------------------------------------------------------------------------------------------------------
+  data required time                                                                     9.19
+  data arrival time                                                                    -76.16
+  -------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                     -66.96
+
+
+  Startpoint: imem_rdata[15]
+              (input port clocked by clk)
+  Endpoint: u_core/u_regfile/regs_q_reg[27][28]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            280000                saed90nm_max
+  rv32i_regfile_1    140000                saed90nm_max
+  rv32i_core_1       140000                saed90nm_max
+  rv32i_branch_cmp_DW01_cmp6_1 8000        saed90nm_max
+  rv32i_branch_cmp   8000                  saed90nm_max
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                                 Fanout     Trans      Incr       Path      Attributes
+  -------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                       0.00       0.00
+  clock network delay (ideal)                                                 0.00       0.00
+  input external delay                                                        1.85       1.85 r
+  imem_rdata[15] (in)                                               0.07      0.02       1.87 r
+  imem_rdata[15] (net)                                    3                   0.00       1.87 r
+  u_core/imem_rdata[15] (rv32i_core_1)                                        0.00       1.87 r
+  u_core/imem_rdata[15] (net)                                                 0.00       1.87 r
+  u_core/u_regfile/rs1_addr[0] (rv32i_regfile_1)                              0.00       1.87 r
+  u_core/u_regfile/N14 (net)                                                  0.00       1.87 r
+  u_core/u_regfile/U5050/ZN (INVX0)                                 0.07      3.96       5.83 f
+  u_core/u_regfile/n5033 (net)                            2                   0.00       5.83 f
+  u_core/u_regfile/U1339/Z (DELLN1X2)                               0.15      1.99       7.81 f
+  u_core/u_regfile/n1622 (net)                            2                   0.00       7.81 f
+  u_core/u_regfile/U4160/ZN (INVX0)                                 0.13      1.59       9.40 r
+  u_core/u_regfile/n4193 (net)                            2                   0.00       9.40 r
+  u_core/u_regfile/U938/Q (AND2X1)                                  0.10      1.48      10.88 r
+  u_core/u_regfile/n4664 (net)                            2                   0.00      10.88 r
+  u_core/u_regfile/U1653/Z (DELLN1X2)                               0.19      2.00      12.88 r
+  u_core/u_regfile/n1786 (net)                            2                   0.00      12.88 r
+  u_core/u_regfile/U348/Q (AND2X2)                                  0.10      1.71      14.58 r
+  u_core/u_regfile/n4642 (net)                            2                   0.00      14.58 r
+  u_core/u_regfile/U4547/Q (AND2X4)                                 0.15      1.67      16.26 r
+  u_core/u_regfile/n4605 (net)                            2                   0.00      16.26 r
+  u_core/u_regfile/U4330/ZN (INVX0)                                 0.10      1.80      18.06 f
+  u_core/u_regfile/n4360 (net)                            2                   0.00      18.06 f
+  u_core/u_regfile/U4331/ZN (INVX0)                                 0.18      1.75      19.81 r
+  u_core/u_regfile/n4361 (net)                            4                   0.00      19.81 r
+  u_core/u_regfile/U1292/Z (DELLN1X2)                               0.20      8.51      28.32 r
+  u_core/u_regfile/n4359 (net)                            2                   0.00      28.32 r
+  u_core/u_regfile/U5139/Q (AO221X1)                                0.15      2.14      30.46 r
+  u_core/u_regfile/n4856 (net)                            1                   0.00      30.46 r
+  u_core/u_regfile/U212/QN (NOR4X1)                                 0.08      0.74      31.20 f
+  u_core/u_regfile/n4850 (net)                            1                   0.00      31.20 f
+  u_core/u_regfile/U4162/QN (NAND2X0)                               0.16      0.42      31.62 r
+  u_core/u_regfile/N108 (net)                             1                   0.00      31.62 r
+  u_core/u_regfile/U4161/Q (AND2X1)                                 0.11      0.54      32.16 r
+  u_core/u_regfile/rs1_data[13] (net)                     2                   0.00      32.16 r
+  u_core/u_regfile/rs1_data[13] (rv32i_regfile_1)                             0.00      32.16 r
+  u_core/rs1_data[13] (net)                                                   0.00      32.16 r
+  u_core/U169/Z (DELLN1X2)                                          0.21      2.39      34.55 r
+  u_core/n588 (net)                                       4                   0.00      34.55 r
+  u_core/u_branch_cmp/a[13] (rv32i_branch_cmp)                                0.00      34.55 r
+  u_core/u_branch_cmp/a[13] (net)                                             0.00      34.55 r
+  u_core/u_branch_cmp/r57/A[13] (rv32i_branch_cmp_DW01_cmp6_1)                0.00      34.55 r
+  u_core/u_branch_cmp/r57/A[13] (net)                                         0.00      34.55 r
+  u_core/u_branch_cmp/r57/U164/ZN (INVX0)                           0.11      7.81      42.36 f
+  u_core/u_branch_cmp/r57/n256 (net)                      1                   0.00      42.36 f
+  u_core/u_branch_cmp/r57/U11/QN (NAND2X1)                          0.15      0.16      42.52 r
+  u_core/u_branch_cmp/r57/n245 (net)                      3                   0.00      42.52 r
+  u_core/u_branch_cmp/r57/U82/QN (NAND2X0)                          0.19      0.56      43.08 f
+  u_core/u_branch_cmp/r57/n53 (net)                       2                   0.00      43.08 f
+  u_core/u_branch_cmp/r57/U129/QN (NOR2X0)                          0.24      0.34      43.42 r
+  u_core/u_branch_cmp/r57/n60 (net)                       3                   0.00      43.42 r
+  u_core/u_branch_cmp/r57/U86/QN (NAND2X0)                          0.16      0.52      43.94 f
+  u_core/u_branch_cmp/r57/n235 (net)                      1                   0.00      43.94 f
+  u_core/u_branch_cmp/r57/U125/QN (NOR2X0)                          0.20      0.19      44.13 r
+  u_core/u_branch_cmp/r57/n233 (net)                      1                   0.00      44.13 r
+  u_core/u_branch_cmp/r57/U275/QN (NOR3X0)                          0.18      0.24      44.37 f
+  u_core/u_branch_cmp/r57/n201 (net)                      1                   0.00      44.37 f
+  u_core/u_branch_cmp/r57/U269/QN (NAND4X0)                         0.21      0.20      44.56 r
+  u_core/u_branch_cmp/r57/n164 (net)                      1                   0.00      44.56 r
+  u_core/u_branch_cmp/r57/U263/QN (NAND3X0)                         0.17      0.19      44.76 f
+  u_core/u_branch_cmp/r57/n150 (net)                      2                   0.00      44.76 f
+  u_core/u_branch_cmp/r57/U65/QN (NAND2X0)                          0.17      0.27      45.02 r
+  u_core/u_branch_cmp/r57/n36 (net)                       1                   0.00      45.02 r
+  u_core/u_branch_cmp/r57/U27/QN (NAND2X0)                          0.16      0.19      45.21 f
+  u_core/u_branch_cmp/r57/LT (net)                        2                   0.00      45.21 f
+  u_core/u_branch_cmp/r57/LT (rv32i_branch_cmp_DW01_cmp6_1)                   0.00      45.21 f
+  u_core/u_branch_cmp/lt_u (net)                                              0.00      45.21 f
+  u_core/u_branch_cmp/U97/ZN (INVX0)                                0.11      0.23      45.44 r
+  u_core/u_branch_cmp/n155 (net)                          1                   0.00      45.44 r
+  u_core/u_branch_cmp/U162/QN (OAI221X1)                            0.09      0.47      45.91 f
+  u_core/u_branch_cmp/n158 (net)                          1                   0.00      45.91 f
+  u_core/u_branch_cmp/U163/QN (NAND3X0)                             0.16      0.15      46.06 r
+  u_core/u_branch_cmp/n161 (net)                          1                   0.00      46.06 r
+  u_core/u_branch_cmp/U164/Q (AO221X1)                              0.15      0.29      46.35 r
+  u_core/u_branch_cmp/taken (net)                         2                   0.00      46.35 r
+  u_core/u_branch_cmp/taken (rv32i_branch_cmp)                                0.00      46.35 r
+  u_core/br_taken (net)                                                       0.00      46.35 r
+  u_core/U829/Q (AO222X1)                                           0.16      1.70      48.05 r
+  u_core/n889 (net)                                       2                   0.00      48.05 r
+  u_core/U821/QN (NOR2X0)                                           0.13      1.70      49.75 f
+  u_core/n765 (net)                                       2                   0.00      49.75 f
+  u_core/U43/QN (NAND3X1)                                           0.09      1.55      51.30 r
+  u_core/n583 (net)                                       2                   0.00      51.30 r
+  u_core/U260/QN (NOR2X0)                                           0.14      1.68      52.97 f
+  u_core/n143 (net)                                       2                   0.00      52.97 f
+  u_core/U373/Q (AND2X1)                                            0.08      1.45      54.43 f
+  u_core/rf_we_commit (net)                               2                   0.00      54.43 f
+  u_core/u_regfile/we (rv32i_regfile_1)                                       0.00      54.43 f
+  u_core/u_regfile/we (net)                                                   0.00      54.43 f
+  u_core/u_regfile/U2920/Z (DELLN1X2)                               0.15      1.99      56.41 f
+  u_core/u_regfile/n2870 (net)                            2                   0.00      56.41 f
+  u_core/u_regfile/U5038/Q (AND3X1)                                 0.12      1.45      57.86 f
+  u_core/u_regfile/n4659 (net)                            2                   0.00      57.86 f
+  u_core/u_regfile/U3770/ZN (INVX0)                                 0.13      1.73      59.60 r
+  u_core/u_regfile/n3848 (net)                            2                   0.00      59.60 r
+  u_core/u_regfile/U3773/ZN (INVX0)                                 0.09      1.79      61.39 f
+  u_core/u_regfile/n3851 (net)                            2                   0.00      61.39 f
+  u_core/u_regfile/U5572/QN (NAND2X0)                               0.21      1.54      62.92 r
+  u_core/u_regfile/n6030 (net)                            2                   0.00      62.92 r
+  u_core/u_regfile/U5555/ZN (INVX0)                                 0.11      1.81      64.74 f
+  u_core/u_regfile/n5667 (net)                            2                   0.00      64.74 f
+  u_core/u_regfile/U5558/ZN (INVX0)                                 0.12      1.47      66.21 r
+  u_core/u_regfile/n5670 (net)                            2                   0.00      66.21 r
+  u_core/u_regfile/U1374/Z (DELLN1X2)                               0.19      2.25      68.46 r
+  u_core/u_regfile/n1643 (net)                            2                   0.00      68.46 r
+  u_core/u_regfile/U830/Z (DELLN1X2)                                0.20      2.03      70.49 r
+  u_core/u_regfile/n1313 (net)                            2                   0.00      70.49 r
+  u_core/u_regfile/U5562/ZN (INVX0)                                 0.15      1.84      72.33 f
+  u_core/u_regfile/n5674 (net)                            2                   0.00      72.33 f
+  u_core/u_regfile/U1522/Q (MUX21X2)                                0.11      3.54      75.87 r
+  u_core/u_regfile/n239 (net)                             1                   0.00      75.87 r
+  u_core/u_regfile/regs_q_reg[27][28]/D (DFFARX1)                   0.11      0.29      76.16 r
+  data arrival time                                                                     76.16
+
+  clock clk (rise edge)                                                      10.00      10.00
+  clock network delay (ideal)                                                 0.00      10.00
+  clock uncertainty                                                          -0.50       9.50
+  u_core/u_regfile/regs_q_reg[27][28]/CLK (DFFARX1)                           0.00       9.50 r
+  library setup time                                                         -0.31       9.19
+  data required time                                                                     9.19
+  -------------------------------------------------------------------------------------------------------------------
+  data required time                                                                     9.19
+  data arrival time                                                                    -76.16
+  -------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                     -66.96
+
+
+  Startpoint: imem_rdata[15]
+              (input port clocked by clk)
+  Endpoint: u_core/u_regfile/regs_q_reg[14][29]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            280000                saed90nm_max
+  rv32i_regfile_1    140000                saed90nm_max
+  rv32i_core_1       140000                saed90nm_max
+  rv32i_branch_cmp_DW01_cmp6_1 8000        saed90nm_max
+  rv32i_branch_cmp   8000                  saed90nm_max
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                                 Fanout     Trans      Incr       Path      Attributes
+  -------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                       0.00       0.00
+  clock network delay (ideal)                                                 0.00       0.00
+  input external delay                                                        1.85       1.85 r
+  imem_rdata[15] (in)                                               0.07      0.02       1.87 r
+  imem_rdata[15] (net)                                    3                   0.00       1.87 r
+  u_core/imem_rdata[15] (rv32i_core_1)                                        0.00       1.87 r
+  u_core/imem_rdata[15] (net)                                                 0.00       1.87 r
+  u_core/u_regfile/rs1_addr[0] (rv32i_regfile_1)                              0.00       1.87 r
+  u_core/u_regfile/N14 (net)                                                  0.00       1.87 r
+  u_core/u_regfile/U5050/ZN (INVX0)                                 0.07      3.96       5.83 f
+  u_core/u_regfile/n5033 (net)                            2                   0.00       5.83 f
+  u_core/u_regfile/U1339/Z (DELLN1X2)                               0.15      1.99       7.81 f
+  u_core/u_regfile/n1622 (net)                            2                   0.00       7.81 f
+  u_core/u_regfile/U4160/ZN (INVX0)                                 0.13      1.59       9.40 r
+  u_core/u_regfile/n4193 (net)                            2                   0.00       9.40 r
+  u_core/u_regfile/U938/Q (AND2X1)                                  0.10      1.48      10.88 r
+  u_core/u_regfile/n4664 (net)                            2                   0.00      10.88 r
+  u_core/u_regfile/U1653/Z (DELLN1X2)                               0.19      2.00      12.88 r
+  u_core/u_regfile/n1786 (net)                            2                   0.00      12.88 r
+  u_core/u_regfile/U348/Q (AND2X2)                                  0.10      1.71      14.58 r
+  u_core/u_regfile/n4642 (net)                            2                   0.00      14.58 r
+  u_core/u_regfile/U4547/Q (AND2X4)                                 0.15      1.67      16.26 r
+  u_core/u_regfile/n4605 (net)                            2                   0.00      16.26 r
+  u_core/u_regfile/U4330/ZN (INVX0)                                 0.10      1.80      18.06 f
+  u_core/u_regfile/n4360 (net)                            2                   0.00      18.06 f
+  u_core/u_regfile/U4331/ZN (INVX0)                                 0.18      1.75      19.81 r
+  u_core/u_regfile/n4361 (net)                            4                   0.00      19.81 r
+  u_core/u_regfile/U1292/Z (DELLN1X2)                               0.20      8.51      28.32 r
+  u_core/u_regfile/n4359 (net)                            2                   0.00      28.32 r
+  u_core/u_regfile/U5139/Q (AO221X1)                                0.15      2.14      30.46 r
+  u_core/u_regfile/n4856 (net)                            1                   0.00      30.46 r
+  u_core/u_regfile/U212/QN (NOR4X1)                                 0.08      0.74      31.20 f
+  u_core/u_regfile/n4850 (net)                            1                   0.00      31.20 f
+  u_core/u_regfile/U4162/QN (NAND2X0)                               0.16      0.42      31.62 r
+  u_core/u_regfile/N108 (net)                             1                   0.00      31.62 r
+  u_core/u_regfile/U4161/Q (AND2X1)                                 0.11      0.54      32.16 r
+  u_core/u_regfile/rs1_data[13] (net)                     2                   0.00      32.16 r
+  u_core/u_regfile/rs1_data[13] (rv32i_regfile_1)                             0.00      32.16 r
+  u_core/rs1_data[13] (net)                                                   0.00      32.16 r
+  u_core/U169/Z (DELLN1X2)                                          0.21      2.39      34.55 r
+  u_core/n588 (net)                                       4                   0.00      34.55 r
+  u_core/u_branch_cmp/a[13] (rv32i_branch_cmp)                                0.00      34.55 r
+  u_core/u_branch_cmp/a[13] (net)                                             0.00      34.55 r
+  u_core/u_branch_cmp/r57/A[13] (rv32i_branch_cmp_DW01_cmp6_1)                0.00      34.55 r
+  u_core/u_branch_cmp/r57/A[13] (net)                                         0.00      34.55 r
+  u_core/u_branch_cmp/r57/U164/ZN (INVX0)                           0.11      7.81      42.36 f
+  u_core/u_branch_cmp/r57/n256 (net)                      1                   0.00      42.36 f
+  u_core/u_branch_cmp/r57/U11/QN (NAND2X1)                          0.15      0.16      42.52 r
+  u_core/u_branch_cmp/r57/n245 (net)                      3                   0.00      42.52 r
+  u_core/u_branch_cmp/r57/U82/QN (NAND2X0)                          0.19      0.56      43.08 f
+  u_core/u_branch_cmp/r57/n53 (net)                       2                   0.00      43.08 f
+  u_core/u_branch_cmp/r57/U129/QN (NOR2X0)                          0.24      0.34      43.42 r
+  u_core/u_branch_cmp/r57/n60 (net)                       3                   0.00      43.42 r
+  u_core/u_branch_cmp/r57/U86/QN (NAND2X0)                          0.16      0.52      43.94 f
+  u_core/u_branch_cmp/r57/n235 (net)                      1                   0.00      43.94 f
+  u_core/u_branch_cmp/r57/U125/QN (NOR2X0)                          0.20      0.19      44.13 r
+  u_core/u_branch_cmp/r57/n233 (net)                      1                   0.00      44.13 r
+  u_core/u_branch_cmp/r57/U275/QN (NOR3X0)                          0.18      0.24      44.37 f
+  u_core/u_branch_cmp/r57/n201 (net)                      1                   0.00      44.37 f
+  u_core/u_branch_cmp/r57/U269/QN (NAND4X0)                         0.21      0.20      44.56 r
+  u_core/u_branch_cmp/r57/n164 (net)                      1                   0.00      44.56 r
+  u_core/u_branch_cmp/r57/U263/QN (NAND3X0)                         0.17      0.19      44.76 f
+  u_core/u_branch_cmp/r57/n150 (net)                      2                   0.00      44.76 f
+  u_core/u_branch_cmp/r57/U65/QN (NAND2X0)                          0.17      0.27      45.02 r
+  u_core/u_branch_cmp/r57/n36 (net)                       1                   0.00      45.02 r
+  u_core/u_branch_cmp/r57/U27/QN (NAND2X0)                          0.16      0.19      45.21 f
+  u_core/u_branch_cmp/r57/LT (net)                        2                   0.00      45.21 f
+  u_core/u_branch_cmp/r57/LT (rv32i_branch_cmp_DW01_cmp6_1)                   0.00      45.21 f
+  u_core/u_branch_cmp/lt_u (net)                                              0.00      45.21 f
+  u_core/u_branch_cmp/U97/ZN (INVX0)                                0.11      0.23      45.44 r
+  u_core/u_branch_cmp/n155 (net)                          1                   0.00      45.44 r
+  u_core/u_branch_cmp/U162/QN (OAI221X1)                            0.09      0.47      45.91 f
+  u_core/u_branch_cmp/n158 (net)                          1                   0.00      45.91 f
+  u_core/u_branch_cmp/U163/QN (NAND3X0)                             0.16      0.15      46.06 r
+  u_core/u_branch_cmp/n161 (net)                          1                   0.00      46.06 r
+  u_core/u_branch_cmp/U164/Q (AO221X1)                              0.15      0.29      46.35 r
+  u_core/u_branch_cmp/taken (net)                         2                   0.00      46.35 r
+  u_core/u_branch_cmp/taken (rv32i_branch_cmp)                                0.00      46.35 r
+  u_core/br_taken (net)                                                       0.00      46.35 r
+  u_core/U829/Q (AO222X1)                                           0.16      1.70      48.05 r
+  u_core/n889 (net)                                       2                   0.00      48.05 r
+  u_core/U821/QN (NOR2X0)                                           0.13      1.70      49.75 f
+  u_core/n765 (net)                                       2                   0.00      49.75 f
+  u_core/U43/QN (NAND3X1)                                           0.09      1.55      51.30 r
+  u_core/n583 (net)                                       2                   0.00      51.30 r
+  u_core/U260/QN (NOR2X0)                                           0.14      1.68      52.97 f
+  u_core/n143 (net)                                       2                   0.00      52.97 f
+  u_core/U373/Q (AND2X1)                                            0.08      1.45      54.43 f
+  u_core/rf_we_commit (net)                               2                   0.00      54.43 f
+  u_core/u_regfile/we (rv32i_regfile_1)                                       0.00      54.43 f
+  u_core/u_regfile/we (net)                                                   0.00      54.43 f
+  u_core/u_regfile/U3287/Z (DELLN1X2)                               0.15      1.99      56.42 f
+  u_core/u_regfile/n3302 (net)                            2                   0.00      56.42 f
+  u_core/u_regfile/U197/Q (AND3X4)                                  0.17      1.81      58.23 f
+  u_core/u_regfile/n4657 (net)                            2                   0.00      58.23 f
+  u_core/u_regfile/U3762/ZN (INVX0)                                 0.15      1.75      59.97 r
+  u_core/u_regfile/n3840 (net)                            2                   0.00      59.97 r
+  u_core/u_regfile/U1373/ZN (INVX0)                                 0.09      1.80      61.77 f
+  u_core/u_regfile/n1641 (net)                            2                   0.00      61.77 f
+  u_core/u_regfile/U5688/QN (NAND2X0)                               0.19      1.63      63.40 r
+  u_core/u_regfile/n6045 (net)                            2                   0.00      63.40 r
+  u_core/u_regfile/U2771/Z (DELLN1X2)                               0.19      2.28      65.67 r
+  u_core/u_regfile/n3694 (net)                            2                   0.00      65.67 r
+  u_core/u_regfile/U1920/Z (DELLN1X2)                               0.20      2.28      67.95 r
+  u_core/u_regfile/n1925 (net)                            2                   0.00      67.95 r
+  u_core/u_regfile/U5681/ZN (INVX0)                                 0.13      1.83      69.78 f
+  u_core/u_regfile/n5786 (net)                            2                   0.00      69.78 f
+  u_core/u_regfile/U3803/ZN (INVX0)                                 0.16      2.56      72.34 r
+  u_core/u_regfile/n3881 (net)                            2                   0.00      72.34 r
+  u_core/u_regfile/U3804/ZN (INVX0)                                 0.10      2.59      74.92 f
+  u_core/u_regfile/n3882 (net)                            1                   0.00      74.92 f
+  u_core/u_regfile/U5938/Q (MUX21X1)                                0.11      0.94      75.87 r
+  u_core/u_regfile/n656 (net)                             1                   0.00      75.87 r
+  u_core/u_regfile/regs_q_reg[14][29]/D (DFFARX1)                   0.11      0.29      76.15 r
+  data arrival time                                                                     76.15
+
+  clock clk (rise edge)                                                      10.00      10.00
+  clock network delay (ideal)                                                 0.00      10.00
+  clock uncertainty                                                          -0.50       9.50
+  u_core/u_regfile/regs_q_reg[14][29]/CLK (DFFARX1)                           0.00       9.50 r
+  library setup time                                                         -0.30       9.20
+  data required time                                                                     9.20
+  -------------------------------------------------------------------------------------------------------------------
+  data required time                                                                     9.20
+  data arrival time                                                                    -76.15
+  -------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                     -66.96
+
+
+  Startpoint: imem_rdata[15]
+              (input port clocked by clk)
+  Endpoint: u_core/u_regfile/regs_q_reg[16][29]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            280000                saed90nm_max
+  rv32i_regfile_1    140000                saed90nm_max
+  rv32i_core_1       140000                saed90nm_max
+  rv32i_branch_cmp_DW01_cmp6_1 8000        saed90nm_max
+  rv32i_branch_cmp   8000                  saed90nm_max
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                                 Fanout     Trans      Incr       Path      Attributes
+  -------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                       0.00       0.00
+  clock network delay (ideal)                                                 0.00       0.00
+  input external delay                                                        1.85       1.85 r
+  imem_rdata[15] (in)                                               0.07      0.02       1.87 r
+  imem_rdata[15] (net)                                    3                   0.00       1.87 r
+  u_core/imem_rdata[15] (rv32i_core_1)                                        0.00       1.87 r
+  u_core/imem_rdata[15] (net)                                                 0.00       1.87 r
+  u_core/u_regfile/rs1_addr[0] (rv32i_regfile_1)                              0.00       1.87 r
+  u_core/u_regfile/N14 (net)                                                  0.00       1.87 r
+  u_core/u_regfile/U5050/ZN (INVX0)                                 0.07      3.96       5.83 f
+  u_core/u_regfile/n5033 (net)                            2                   0.00       5.83 f
+  u_core/u_regfile/U1339/Z (DELLN1X2)                               0.15      1.99       7.81 f
+  u_core/u_regfile/n1622 (net)                            2                   0.00       7.81 f
+  u_core/u_regfile/U4160/ZN (INVX0)                                 0.13      1.59       9.40 r
+  u_core/u_regfile/n4193 (net)                            2                   0.00       9.40 r
+  u_core/u_regfile/U938/Q (AND2X1)                                  0.10      1.48      10.88 r
+  u_core/u_regfile/n4664 (net)                            2                   0.00      10.88 r
+  u_core/u_regfile/U1653/Z (DELLN1X2)                               0.19      2.00      12.88 r
+  u_core/u_regfile/n1786 (net)                            2                   0.00      12.88 r
+  u_core/u_regfile/U348/Q (AND2X2)                                  0.10      1.71      14.58 r
+  u_core/u_regfile/n4642 (net)                            2                   0.00      14.58 r
+  u_core/u_regfile/U4547/Q (AND2X4)                                 0.15      1.67      16.26 r
+  u_core/u_regfile/n4605 (net)                            2                   0.00      16.26 r
+  u_core/u_regfile/U4330/ZN (INVX0)                                 0.10      1.80      18.06 f
+  u_core/u_regfile/n4360 (net)                            2                   0.00      18.06 f
+  u_core/u_regfile/U4331/ZN (INVX0)                                 0.18      1.75      19.81 r
+  u_core/u_regfile/n4361 (net)                            4                   0.00      19.81 r
+  u_core/u_regfile/U1292/Z (DELLN1X2)                               0.20      8.51      28.32 r
+  u_core/u_regfile/n4359 (net)                            2                   0.00      28.32 r
+  u_core/u_regfile/U5139/Q (AO221X1)                                0.15      2.14      30.46 r
+  u_core/u_regfile/n4856 (net)                            1                   0.00      30.46 r
+  u_core/u_regfile/U212/QN (NOR4X1)                                 0.08      0.74      31.20 f
+  u_core/u_regfile/n4850 (net)                            1                   0.00      31.20 f
+  u_core/u_regfile/U4162/QN (NAND2X0)                               0.16      0.42      31.62 r
+  u_core/u_regfile/N108 (net)                             1                   0.00      31.62 r
+  u_core/u_regfile/U4161/Q (AND2X1)                                 0.11      0.54      32.16 r
+  u_core/u_regfile/rs1_data[13] (net)                     2                   0.00      32.16 r
+  u_core/u_regfile/rs1_data[13] (rv32i_regfile_1)                             0.00      32.16 r
+  u_core/rs1_data[13] (net)                                                   0.00      32.16 r
+  u_core/U169/Z (DELLN1X2)                                          0.21      2.39      34.55 r
+  u_core/n588 (net)                                       4                   0.00      34.55 r
+  u_core/u_branch_cmp/a[13] (rv32i_branch_cmp)                                0.00      34.55 r
+  u_core/u_branch_cmp/a[13] (net)                                             0.00      34.55 r
+  u_core/u_branch_cmp/r57/A[13] (rv32i_branch_cmp_DW01_cmp6_1)                0.00      34.55 r
+  u_core/u_branch_cmp/r57/A[13] (net)                                         0.00      34.55 r
+  u_core/u_branch_cmp/r57/U164/ZN (INVX0)                           0.11      7.81      42.36 f
+  u_core/u_branch_cmp/r57/n256 (net)                      1                   0.00      42.36 f
+  u_core/u_branch_cmp/r57/U11/QN (NAND2X1)                          0.15      0.16      42.52 r
+  u_core/u_branch_cmp/r57/n245 (net)                      3                   0.00      42.52 r
+  u_core/u_branch_cmp/r57/U82/QN (NAND2X0)                          0.19      0.56      43.08 f
+  u_core/u_branch_cmp/r57/n53 (net)                       2                   0.00      43.08 f
+  u_core/u_branch_cmp/r57/U129/QN (NOR2X0)                          0.24      0.34      43.42 r
+  u_core/u_branch_cmp/r57/n60 (net)                       3                   0.00      43.42 r
+  u_core/u_branch_cmp/r57/U86/QN (NAND2X0)                          0.16      0.52      43.94 f
+  u_core/u_branch_cmp/r57/n235 (net)                      1                   0.00      43.94 f
+  u_core/u_branch_cmp/r57/U125/QN (NOR2X0)                          0.20      0.19      44.13 r
+  u_core/u_branch_cmp/r57/n233 (net)                      1                   0.00      44.13 r
+  u_core/u_branch_cmp/r57/U275/QN (NOR3X0)                          0.18      0.24      44.37 f
+  u_core/u_branch_cmp/r57/n201 (net)                      1                   0.00      44.37 f
+  u_core/u_branch_cmp/r57/U269/QN (NAND4X0)                         0.21      0.20      44.56 r
+  u_core/u_branch_cmp/r57/n164 (net)                      1                   0.00      44.56 r
+  u_core/u_branch_cmp/r57/U263/QN (NAND3X0)                         0.17      0.19      44.76 f
+  u_core/u_branch_cmp/r57/n150 (net)                      2                   0.00      44.76 f
+  u_core/u_branch_cmp/r57/U65/QN (NAND2X0)                          0.17      0.27      45.02 r
+  u_core/u_branch_cmp/r57/n36 (net)                       1                   0.00      45.02 r
+  u_core/u_branch_cmp/r57/U27/QN (NAND2X0)                          0.16      0.19      45.21 f
+  u_core/u_branch_cmp/r57/LT (net)                        2                   0.00      45.21 f
+  u_core/u_branch_cmp/r57/LT (rv32i_branch_cmp_DW01_cmp6_1)                   0.00      45.21 f
+  u_core/u_branch_cmp/lt_u (net)                                              0.00      45.21 f
+  u_core/u_branch_cmp/U97/ZN (INVX0)                                0.11      0.23      45.44 r
+  u_core/u_branch_cmp/n155 (net)                          1                   0.00      45.44 r
+  u_core/u_branch_cmp/U162/QN (OAI221X1)                            0.09      0.47      45.91 f
+  u_core/u_branch_cmp/n158 (net)                          1                   0.00      45.91 f
+  u_core/u_branch_cmp/U163/QN (NAND3X0)                             0.16      0.15      46.06 r
+  u_core/u_branch_cmp/n161 (net)                          1                   0.00      46.06 r
+  u_core/u_branch_cmp/U164/Q (AO221X1)                              0.15      0.29      46.35 r
+  u_core/u_branch_cmp/taken (net)                         2                   0.00      46.35 r
+  u_core/u_branch_cmp/taken (rv32i_branch_cmp)                                0.00      46.35 r
+  u_core/br_taken (net)                                                       0.00      46.35 r
+  u_core/U829/Q (AO222X1)                                           0.16      1.70      48.05 r
+  u_core/n889 (net)                                       2                   0.00      48.05 r
+  u_core/U821/QN (NOR2X0)                                           0.13      1.70      49.75 f
+  u_core/n765 (net)                                       2                   0.00      49.75 f
+  u_core/U43/QN (NAND3X1)                                           0.09      1.55      51.30 r
+  u_core/n583 (net)                                       2                   0.00      51.30 r
+  u_core/U260/QN (NOR2X0)                                           0.14      1.68      52.97 f
+  u_core/n143 (net)                                       2                   0.00      52.97 f
+  u_core/U373/Q (AND2X1)                                            0.08      1.45      54.43 f
+  u_core/rf_we_commit (net)                               2                   0.00      54.43 f
+  u_core/u_regfile/we (rv32i_regfile_1)                                       0.00      54.43 f
+  u_core/u_regfile/we (net)                                                   0.00      54.43 f
+  u_core/u_regfile/U2920/Z (DELLN1X2)                               0.15      1.99      56.41 f
+  u_core/u_regfile/n2870 (net)                            2                   0.00      56.41 f
+  u_core/u_regfile/U198/Q (AND3X1)                                  0.12      1.45      57.86 f
+  u_core/u_regfile/n4658 (net)                            2                   0.00      57.86 f
+  u_core/u_regfile/U3171/ZN (INVX0)                                 0.13      1.73      59.60 r
+  u_core/u_regfile/n3173 (net)                            2                   0.00      59.60 r
+  u_core/u_regfile/U3768/ZN (INVX0)                                 0.09      1.79      61.39 f
+  u_core/u_regfile/n3846 (net)                            2                   0.00      61.39 f
+  u_core/u_regfile/U5413/QN (NAND2X0)                               0.19      1.54      62.93 r
+  u_core/u_regfile/n6043 (net)                            2                   0.00      62.93 r
+  u_core/u_regfile/U5400/ZN (INVX0)                                 0.11      1.56      64.49 f
+  u_core/u_regfile/n5522 (net)                            2                   0.00      64.49 f
+  u_core/u_regfile/U5402/ZN (INVX0)                                 0.13      1.73      66.22 r
+  u_core/u_regfile/n5524 (net)                            2                   0.00      66.22 r
+  u_core/u_regfile/U5408/ZN (INVX0)                                 0.11      1.81      68.02 f
+  u_core/u_regfile/n5530 (net)                            2                   0.00      68.02 f
+  u_core/u_regfile/U3848/ZN (INVX0)                                 0.16      2.56      70.58 r
+  u_core/u_regfile/n3926 (net)                            3                   0.00      70.58 r
+  u_core/u_regfile/U6/ZN (INVX0)                                    0.10      4.34      74.92 f
+  u_core/u_regfile/n4 (net)                               1                   0.00      74.92 f
+  u_core/u_regfile/U5918/Q (MUX21X1)                                0.11      0.94      75.86 r
+  u_core/u_regfile/n592 (net)                             1                   0.00      75.86 r
+  u_core/u_regfile/regs_q_reg[16][29]/D (DFFARX1)                   0.11      0.29      76.15 r
+  data arrival time                                                                     76.15
+
+  clock clk (rise edge)                                                      10.00      10.00
+  clock network delay (ideal)                                                 0.00      10.00
+  clock uncertainty                                                          -0.50       9.50
+  u_core/u_regfile/regs_q_reg[16][29]/CLK (DFFARX1)                           0.00       9.50 r
+  library setup time                                                         -0.30       9.20
+  data required time                                                                     9.20
+  -------------------------------------------------------------------------------------------------------------------
+  data required time                                                                     9.20
+  data arrival time                                                                    -76.15
+  -------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                     -66.95
+
+
+1

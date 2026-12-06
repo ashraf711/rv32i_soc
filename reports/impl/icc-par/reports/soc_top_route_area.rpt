@@ -1,0 +1,30 @@
+ 
+****************************************
+Report : area
+Design : soc_top
+Version: V-2023.12-SP5
+Date   : Sun Dec  6 16:07:03 2026
+****************************************
+
+Library(s) Used:
+
+    saed90nm_max (File: /apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_max.db)
+
+Number of ports:                          271
+Number of nets:                           531
+Number of cells:                          225
+Number of combinational cells:            220
+Number of sequential cells:                 2
+Number of macros/black boxes:               0
+Number of buf/inv:                        164
+Number of references:                      26
+
+Combinational area:             122498.150191
+Buf/Inv area:                    29893.017536
+Noncombinational area:           41671.987881
+Macro/Black Box area:                0.000000
+Net Interconnect area:           20806.827345
+
+Total cell area:                164170.138072
+Total area:                     184976.965416
+1

@@ -1,0 +1,479 @@
+ 
+****************************************
+check_design summary:
+Version:     V-2023.12-SP5
+Date:        Sun Dec  6 14:14:19 2026
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Inputs/Outputs                                                    202
+    Unloaded inputs (LINT-8)                                       62
+    Unconnected ports (LINT-28)                                   114
+    Feedthrough (LINT-29)                                          26
+
+Cells                                                              96
+    Connected to power or ground (LINT-32)                         79
+    Nets connected to multiple pins on same cell (LINT-33)         17
+
+Nets                                                               62
+    Unloaded nets (LINT-2)                                         62
+--------------------------------------------------------------------------------
+
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[29]' driven by pin 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[29]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[28]' driven by pin 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[28]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[27]' driven by pin 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[27]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[26]' driven by pin 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[26]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[25]' driven by pin 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[25]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[24]' driven by pin 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[24]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[23]' driven by pin 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[23]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[22]' driven by pin 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[22]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[21]' driven by pin 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[21]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[20]' driven by pin 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[20]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[19]' driven by pin 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[19]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[18]' driven by pin 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[18]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[17]' driven by pin 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[17]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[16]' driven by pin 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[16]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[15]' driven by pin 'u_acc/u_array/g_row[0].g_col[0].u_pe/add_37_S2/B[15]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[30]' driven by pin 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[30]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[29]' driven by pin 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[29]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[28]' driven by pin 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[28]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[27]' driven by pin 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[27]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[26]' driven by pin 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[26]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[25]' driven by pin 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[25]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[24]' driven by pin 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[24]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[23]' driven by pin 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[23]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[22]' driven by pin 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[22]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[21]' driven by pin 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[21]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[20]' driven by pin 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[20]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[19]' driven by pin 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[19]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[18]' driven by pin 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[18]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[17]' driven by pin 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[17]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[16]' driven by pin 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[16]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[15]' driven by pin 'u_acc/u_array/g_row[1].g_col[1].u_pe/add_37_S2/B[15]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[15]' driven by pin 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[15]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[16]' driven by pin 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[16]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[17]' driven by pin 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[17]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[18]' driven by pin 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[18]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[19]' driven by pin 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[19]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[20]' driven by pin 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[20]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[21]' driven by pin 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[21]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[22]' driven by pin 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[22]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[23]' driven by pin 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[23]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[24]' driven by pin 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[24]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[25]' driven by pin 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[25]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[26]' driven by pin 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[26]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[27]' driven by pin 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[27]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[28]' driven by pin 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[28]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[29]' driven by pin 'u_acc/u_array/g_row[1].g_col[0].u_pe/add_37_S2/B[29]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[30]' driven by pin 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[30]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[29]' driven by pin 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[29]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[28]' driven by pin 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[28]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[27]' driven by pin 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[27]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[26]' driven by pin 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[26]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[25]' driven by pin 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[25]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[24]' driven by pin 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[24]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[23]' driven by pin 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[23]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[22]' driven by pin 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[22]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[21]' driven by pin 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[21]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[20]' driven by pin 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[20]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[19]' driven by pin 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[19]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[18]' driven by pin 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[18]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[17]' driven by pin 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[17]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[16]' driven by pin 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[16]' has no loads. (LINT-2)
+Warning: In design 'soc_top', net 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[15]' driven by pin 'u_acc/u_array/g_row[0].g_col[1].u_pe/add_37_S2/B[15]' has no loads. (LINT-2)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_3', input port 'B[29]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_3', input port 'B[28]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_3', input port 'B[27]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_3', input port 'B[26]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_3', input port 'B[25]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_3', input port 'B[24]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_3', input port 'B[23]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_3', input port 'B[22]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_3', input port 'B[21]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_3', input port 'B[20]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_3', input port 'B[19]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_3', input port 'B[18]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_3', input port 'B[17]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_3', input port 'B[16]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_3', input port 'B[15]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_3', input port 'B[30]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_3', input port 'B[29]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_3', input port 'B[28]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_3', input port 'B[27]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_3', input port 'B[26]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_3', input port 'B[25]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_3', input port 'B[24]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_3', input port 'B[23]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_3', input port 'B[22]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_3', input port 'B[21]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_3', input port 'B[20]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_3', input port 'B[19]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_3', input port 'B[18]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_3', input port 'B[17]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_3', input port 'B[16]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_3', input port 'B[15]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_3', input port 'B[29]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_3', input port 'B[28]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_3', input port 'B[27]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_3', input port 'B[26]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_3', input port 'B[25]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_3', input port 'B[24]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_3', input port 'B[23]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_3', input port 'B[22]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_3', input port 'B[21]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_3', input port 'B[20]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_3', input port 'B[19]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_3', input port 'B[18]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_3', input port 'B[17]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_3', input port 'B[16]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_3', input port 'B[15]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_3', input port 'B[30]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_3', input port 'B[29]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_3', input port 'B[28]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_3', input port 'B[27]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_3', input port 'B[26]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_3', input port 'B[25]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_3', input port 'B[24]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_3', input port 'B[23]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_3', input port 'B[22]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_3', input port 'B[21]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_3', input port 'B[20]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_3', input port 'B[19]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_3', input port 'B[18]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_3', input port 'B[17]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_3', input port 'B[16]' is unloaded. (LINT-8)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_3', input port 'B[15]' is unloaded. (LINT-8)
+Warning: In design 'soc_addr_decoder', port 'i_addr[11]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'i_addr[10]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'i_addr[9]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'i_addr[8]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'i_addr[7]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'i_addr[6]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'i_addr[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'i_addr[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'i_addr[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'i_addr[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'i_addr[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'i_addr[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'd_addr[7]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'd_addr[6]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'd_addr[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'd_addr[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'd_addr[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'd_addr[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'd_addr[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'd_addr[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_alu_DW01_ash_0_DW01_ash_1', port 'DATA_TC' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_alu_DW01_ash_0_DW01_ash_1', port 'SH_TC' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW02_mult_0', port 'TC' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW02_mult_0_DW02_mult_1', port 'TC' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW02_mult_0_DW02_mult_2', port 'TC' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW02_mult_0_DW02_mult_3', port 'TC' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_2', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_2', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_2', port 'B[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_2', port 'B[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_2', port 'B[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_2', port 'B[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_2', port 'B[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_2', port 'B[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_2', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_2', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_2', port 'B[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_2', port 'B[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_2', port 'B[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_2', port 'B[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_2', port 'B[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_2', port 'B[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_2', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_2', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_2', port 'B[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_2', port 'B[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_2', port 'B[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_2', port 'B[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_2', port 'B[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_2', port 'B[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_2', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_2', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_3', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_3', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_3', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_3', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_3', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_3', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_2', port 'B[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_2', port 'B[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_2', port 'B[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_2', port 'B[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_2', port 'B[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_2', port 'B[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_2', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_2', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_3', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_3', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[31]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[30]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[29]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[28]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[27]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[26]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[25]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[24]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[23]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[22]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[21]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[20]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[19]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[18]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[17]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[16]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[15]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[14]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[13]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[12]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[11]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[10]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[9]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[8]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[7]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[6]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'B[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_core_1_DW01_add_3', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_branch_cmp_DW01_cmp6_1', port 'TC' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_branch_cmp_DW01_cmp6_1', port 'GT' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_branch_cmp_DW01_cmp6_1', port 'LE' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_branch_cmp_DW01_cmp6_1', port 'GE' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_branch_cmp_DW01_cmp6_1', port 'NE' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_alu_DW_rash_2', port 'DATA_TC' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_alu_DW_rash_2', port 'SH_TC' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_alu_DW_rash_6', port 'DATA_TC' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_alu_DW_rash_6', port 'SH_TC' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_alu_DW01_add_4', port 'A[32]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_alu_DW01_add_4', port 'B[32]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_alu_DW01_add_4', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_2', input port 'A[5]' is connected directly to output port 'SUM[5]'. (LINT-29)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_2', input port 'A[4]' is connected directly to output port 'SUM[4]'. (LINT-29)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_2', input port 'A[3]' is connected directly to output port 'SUM[3]'. (LINT-29)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_2', input port 'A[2]' is connected directly to output port 'SUM[2]'. (LINT-29)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_2', input port 'A[1]' is connected directly to output port 'SUM[1]'. (LINT-29)
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW01_add_2', input port 'A[0]' is connected directly to output port 'SUM[0]'. (LINT-29)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_2', input port 'A[5]' is connected directly to output port 'SUM[5]'. (LINT-29)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_2', input port 'A[4]' is connected directly to output port 'SUM[4]'. (LINT-29)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_2', input port 'A[3]' is connected directly to output port 'SUM[3]'. (LINT-29)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_2', input port 'A[2]' is connected directly to output port 'SUM[2]'. (LINT-29)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_2', input port 'A[1]' is connected directly to output port 'SUM[1]'. (LINT-29)
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW01_add_2', input port 'A[0]' is connected directly to output port 'SUM[0]'. (LINT-29)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_2', input port 'A[5]' is connected directly to output port 'SUM[5]'. (LINT-29)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_2', input port 'A[4]' is connected directly to output port 'SUM[4]'. (LINT-29)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_2', input port 'A[3]' is connected directly to output port 'SUM[3]'. (LINT-29)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_2', input port 'A[2]' is connected directly to output port 'SUM[2]'. (LINT-29)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_2', input port 'A[1]' is connected directly to output port 'SUM[1]'. (LINT-29)
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW01_add_2', input port 'A[0]' is connected directly to output port 'SUM[0]'. (LINT-29)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_2', input port 'A[5]' is connected directly to output port 'SUM[5]'. (LINT-29)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_2', input port 'A[4]' is connected directly to output port 'SUM[4]'. (LINT-29)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_2', input port 'A[3]' is connected directly to output port 'SUM[3]'. (LINT-29)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_2', input port 'A[2]' is connected directly to output port 'SUM[2]'. (LINT-29)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_2', input port 'A[1]' is connected directly to output port 'SUM[1]'. (LINT-29)
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW01_add_2', input port 'A[0]' is connected directly to output port 'SUM[0]'. (LINT-29)
+Warning: In design 'rv32i_core_1_DW01_add_3', input port 'A[1]' is connected directly to output port 'SUM[1]'. (LINT-29)
+Warning: In design 'rv32i_core_1_DW01_add_3', input port 'A[0]' is connected directly to output port 'SUM[0]'. (LINT-29)
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_135' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[31]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[30]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[29]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[28]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[27]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[26]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[25]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[24]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[23]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[22]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[21]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[20]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[19]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[18]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[17]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[16]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[15]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[14]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[13]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[12]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[11]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[10]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[9]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[8]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[7]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[6]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[5]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[4]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[3]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[2]' is connected to logic 1. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[1]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[0]' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', a pin on submodule 'add_134' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'rv32i_alu', a pin on submodule 'sll_50' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'DATA_TC' is connected to logic 0. 
+Warning: In design 'rv32i_alu', a pin on submodule 'sll_50' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'SH_TC' is connected to logic 0. 
+Warning: In design 'rv32i_alu', a pin on submodule 'sra_52' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'DATA_TC' is connected to logic 1. 
+Warning: In design 'rv32i_alu', a pin on submodule 'sra_52' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'SH_TC' is connected to logic 0. 
+Warning: In design 'rv32i_alu', a pin on submodule 'srl_51' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'DATA_TC' is connected to logic 0. 
+Warning: In design 'rv32i_alu', a pin on submodule 'srl_51' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'SH_TC' is connected to logic 0. 
+Warning: In design 'rv32i_alu', a pin on submodule 'add_1_root_add_37_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'A[32]' is connected to logic 0. 
+Warning: In design 'rv32i_alu', a pin on submodule 'add_1_root_add_37_2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[32]' is connected to logic 0. 
+Warning: In design 'rv32i_branch_cmp', a pin on submodule 'r57' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'TC' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_3', a pin on submodule 'mult_32' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'TC' is connected to logic 1. 
+Warning: In design 'acc_mac_pe_ACC_W32_3', a pin on submodule 'add_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_0', a pin on submodule 'mult_32' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'TC' is connected to logic 1. 
+Warning: In design 'acc_mac_pe_ACC_W32_0', a pin on submodule 'add_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_1', a pin on submodule 'mult_32' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'TC' is connected to logic 1. 
+Warning: In design 'acc_mac_pe_ACC_W32_1', a pin on submodule 'add_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_2', a pin on submodule 'mult_32' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'TC' is connected to logic 1. 
+Warning: In design 'acc_mac_pe_ACC_W32_2', a pin on submodule 'add_37_S2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW02_mult_0', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[5]' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW02_mult_0', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[4]' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW02_mult_0', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[3]' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW02_mult_0', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[2]' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW02_mult_0', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[1]' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW02_mult_0', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[0]' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW02_mult_0', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW02_mult_0_DW02_mult_1', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[5]' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW02_mult_0_DW02_mult_1', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[4]' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW02_mult_0_DW02_mult_1', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[3]' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW02_mult_0_DW02_mult_1', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[2]' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW02_mult_0_DW02_mult_1', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[1]' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW02_mult_0_DW02_mult_1', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[0]' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW02_mult_0_DW02_mult_1', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW02_mult_0_DW02_mult_2', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[5]' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW02_mult_0_DW02_mult_2', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[4]' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW02_mult_0_DW02_mult_2', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[3]' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW02_mult_0_DW02_mult_2', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[2]' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW02_mult_0_DW02_mult_2', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[1]' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW02_mult_0_DW02_mult_2', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[0]' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW02_mult_0_DW02_mult_2', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW02_mult_0_DW02_mult_3', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[5]' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW02_mult_0_DW02_mult_3', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[4]' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW02_mult_0_DW02_mult_3', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[3]' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW02_mult_0_DW02_mult_3', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[2]' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW02_mult_0_DW02_mult_3', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[1]' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW02_mult_0_DW02_mult_3', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'B[0]' is connected to logic 0. 
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW02_mult_0_DW02_mult_3', a pin on submodule 'FS_1' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'rv32i_core_1', the same net is connected to more than one pin on submodule 'add_134'. (LINT-33)
+   Net 'n2' is connected to pins 'B[31]', 'B[30]'', 'B[29]', 'B[28]', 'B[27]', 'B[26]', 'B[25]', 'B[24]', 'B[23]', 'B[22]', 'B[21]', 'B[20]', 'B[19]', 'B[18]', 'B[17]', 'B[16]', 'B[15]', 'B[14]', 'B[13]', 'B[12]', 'B[11]', 'B[10]', 'B[9]', 'B[8]', 'B[7]', 'B[6]', 'B[5]', 'B[4]', 'B[3]', 'CI'.
+Warning: In design 'rv32i_core_1', the same net is connected to more than one pin on submodule 'add_134'. (LINT-33)
+   Net '*Logic0*' is connected to pins 'B[1]', 'B[0]''.
+Warning: In design 'rv32i_alu', the same net is connected to more than one pin on submodule 'sll_50'. (LINT-33)
+   Net 'n20' is connected to pins 'DATA_TC', 'SH_TC''.
+Warning: In design 'rv32i_alu', the same net is connected to more than one pin on submodule 'srl_51'. (LINT-33)
+   Net 'n19' is connected to pins 'DATA_TC', 'SH_TC''.
+Warning: In design 'rv32i_alu', the same net is connected to more than one pin on submodule 'add_1_root_add_37_2'. (LINT-33)
+   Net 'n21' is connected to pins 'A[32]', 'B[32]''.
+Warning: In design 'acc_mac_pe_ACC_W32_3', the same net is connected to more than one pin on submodule 'add_37_S2'. (LINT-33)
+   Net 'prod[15]' is connected to pins 'B[31]', 'B[30]'', 'B[29]', 'B[28]', 'B[27]', 'B[26]', 'B[25]', 'B[24]', 'B[23]', 'B[22]', 'B[21]', 'B[20]', 'B[19]', 'B[18]', 'B[17]', 'B[16]', 'B[15]'.
+Warning: In design 'acc_mac_pe_ACC_W32_0', the same net is connected to more than one pin on submodule 'add_37_S2'. (LINT-33)
+   Net 'prod[15]' is connected to pins 'B[31]', 'B[30]'', 'B[29]', 'B[28]', 'B[27]', 'B[26]', 'B[25]', 'B[24]', 'B[23]', 'B[22]', 'B[21]', 'B[20]', 'B[19]', 'B[18]', 'B[17]', 'B[16]', 'B[15]'.
+Warning: In design 'acc_mac_pe_ACC_W32_1', the same net is connected to more than one pin on submodule 'add_37_S2'. (LINT-33)
+   Net 'prod[15]' is connected to pins 'B[31]', 'B[30]'', 'B[29]', 'B[28]', 'B[27]', 'B[26]', 'B[25]', 'B[24]', 'B[23]', 'B[22]', 'B[21]', 'B[20]', 'B[19]', 'B[18]', 'B[17]', 'B[16]', 'B[15]'.
+Warning: In design 'acc_mac_pe_ACC_W32_2', the same net is connected to more than one pin on submodule 'add_37_S2'. (LINT-33)
+   Net 'prod[15]' is connected to pins 'B[31]', 'B[30]'', 'B[29]', 'B[28]', 'B[27]', 'B[26]', 'B[25]', 'B[24]', 'B[23]', 'B[22]', 'B[21]', 'B[20]', 'B[19]', 'B[18]', 'B[17]', 'B[16]', 'B[15]'.
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW02_mult_0', the same net is connected to more than one pin on submodule 'FS_1'. (LINT-33)
+   Net 'n37' is connected to pins 'B[5]', 'B[4]'', 'B[3]', 'B[2]', 'B[1]'.
+Warning: In design 'acc_mac_pe_ACC_W32_3_DW02_mult_0', the same net is connected to more than one pin on submodule 'FS_1'. (LINT-33)
+   Net '*Logic0*' is connected to pins 'B[0]', 'CI''.
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW02_mult_0_DW02_mult_1', the same net is connected to more than one pin on submodule 'FS_1'. (LINT-33)
+   Net 'n40' is connected to pins 'B[5]', 'B[4]'', 'B[3]', 'B[2]', 'B[1]'.
+Warning: In design 'acc_mac_pe_ACC_W32_2_DW02_mult_0_DW02_mult_1', the same net is connected to more than one pin on submodule 'FS_1'. (LINT-33)
+   Net '*Logic0*' is connected to pins 'B[0]', 'CI''.
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW02_mult_0_DW02_mult_2', the same net is connected to more than one pin on submodule 'FS_1'. (LINT-33)
+   Net 'n36' is connected to pins 'B[5]', 'B[4]'', 'B[3]', 'B[2]', 'B[1]'.
+Warning: In design 'acc_mac_pe_ACC_W32_1_DW02_mult_0_DW02_mult_2', the same net is connected to more than one pin on submodule 'FS_1'. (LINT-33)
+   Net '*Logic0*' is connected to pins 'B[0]', 'CI''.
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW02_mult_0_DW02_mult_3', the same net is connected to more than one pin on submodule 'FS_1'. (LINT-33)
+   Net 'n38' is connected to pins 'B[5]', 'B[4]'', 'B[3]', 'B[2]', 'B[1]'.
+Warning: In design 'acc_mac_pe_ACC_W32_0_DW02_mult_0_DW02_mult_3', the same net is connected to more than one pin on submodule 'FS_1'. (LINT-33)
+   Net '*Logic0*' is connected to pins 'B[0]', 'CI''.
+1

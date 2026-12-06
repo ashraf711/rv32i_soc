@@ -1,0 +1,96 @@
+ 
+****************************************
+Report : power
+        -analysis_effort high
+Design : soc_top
+Version: V-2023.12-SP5
+Date   : Sun Dec  6 16:39:16 2026
+****************************************
+
+
+Library(s) Used:
+
+    saed90nm_max (File: /apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_max.db)
+
+
+Operating Conditions: WORST   Library: saed90nm_max
+Wire Load Model Mode: enclosed
+
+Design        Wire Load Model            Library
+------------------------------------------------
+soc_top                280000            saed90nm_max
+soc_addr_decoder       8000              saed90nm_max
+rv32i_core_1_DW01_add_3
+                       8000              saed90nm_max
+rv32i_core_1_DW01_add_2
+                       8000              saed90nm_max
+rv32i_alu              35000             saed90nm_max
+rv32i_branch_cmp_DW01_cmp6_1
+                       8000              saed90nm_max
+rv32i_alu_DW01_add_4   8000              saed90nm_max
+rv32i_alu_DW_rash_6    8000              saed90nm_max
+rv32i_alu_DW_rash_2    8000              saed90nm_max
+rv32i_alu_DW01_ash_0_DW01_ash_1
+                       8000              saed90nm_max
+acc_mac_pe_ACC_W32_0_DW01_add_3
+                       8000              saed90nm_max
+acc_mac_pe_ACC_W32_0_DW02_mult_0_DW02_mult_3
+                       8000              saed90nm_max
+acc_mac_pe_ACC_W32_1_DW01_add_3
+                       8000              saed90nm_max
+acc_mac_pe_ACC_W32_1_DW02_mult_0_DW02_mult_2
+                       8000              saed90nm_max
+acc_mac_pe_ACC_W32_2_DW01_add_3
+                       8000              saed90nm_max
+acc_mac_pe_ACC_W32_2_DW02_mult_0_DW02_mult_1
+                       8000              saed90nm_max
+acc_mac_pe_ACC_W32_3_DW01_add_3
+                       8000              saed90nm_max
+acc_mac_pe_ACC_W32_3_DW02_mult_0
+                       8000              saed90nm_max
+acc_mac_pe_ACC_W32_0_DW01_add_2
+                       8000              saed90nm_max
+acc_mac_pe_ACC_W32_1_DW01_add_2
+                       8000              saed90nm_max
+acc_mac_pe_ACC_W32_2_DW01_add_2
+                       8000              saed90nm_max
+acc_mac_pe_ACC_W32_3_DW01_add_2
+                       8000              saed90nm_max
+
+
+Global Operating Voltage = 0.7  
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ns
+    Dynamic Power Units = 1uW    (derived from V,C,T units)
+    Leakage Power Units = 1pW
+
+
+Attributes
+----------
+i - Including register clock pin internal power
+
+
+  Cell Internal Power  = 556.9552 uW   (37%)
+  Net Switching Power  = 950.2643 uW   (63%)
+                         ---------
+Total Dynamic Power    =   1.5072 mW  (100%)
+
+Cell Leakage Power     = 749.3384 uW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
+clock_network     29.7761          165.2131        3.5893e+06          198.5785  (   8.80%)  i
+register           2.3377            3.6706        1.1236e+08          118.3696  (   5.25%)
+sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
+combinational    524.8404          781.3788        6.3339e+08        1.9396e+03  (  85.95%)
+--------------------------------------------------------------------------------------------------
+Total            556.9542 uW       950.2625 uW     7.4934e+08 pW     2.2566e+03 uW
+1
+

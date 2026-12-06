@@ -1,0 +1,1 @@
+stage=par design=soc_top wns_ns=-2.475 hold_wns_ns=0.267 met=NO cell_area=164170.138072 utilization=59.72% route_drcs=0 corner=max core_util_target=0.6

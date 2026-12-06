@@ -7,7 +7,13 @@
 #         reports/soc_top_switching.rpt, summary.txt
 # Env   : PT_TIME_BASED=1 to also run time-based analysis from the VCD
 # =====================================================================
-source [file join [file dirname [info script]] common.tcl]
+# Locate common.tcl via PROJ_ROOT (set by the Makefile); fall back to this
+# script's directory. PrimeTime's -f does not set [info script].
+if {[info exists ::env(PROJ_ROOT)]} {
+  source $::env(PROJ_ROOT)/syn/scripts/common.tcl
+} else {
+  source [file join [file dirname [info script]] common.tcl]
+}
 set DESIGN  [env_or DESIGN soc_top]
 set PAR     $PROJ_ROOT/build/icc-par/output
 set ACT     $PROJ_ROOT/build/vcs-post-par

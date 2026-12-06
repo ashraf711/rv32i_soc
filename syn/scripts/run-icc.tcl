@@ -56,7 +56,19 @@ route_opt -initial_route_only
 route_opt -skip_initial_route -effort medium -power
 insert_stdcell_filler -cell_with_metal SHFILL2 -connect_to_power VDD -connect_to_ground VSS
 route_opt -incremental -size_only
-route_search_repair -rerun_drc -loop 2
+save_mw_cel -as ${DESIGN}_route_opt
+
+# The GCD tutorial always runs route_search_repair. It is slow on a design
+# of this size, so run it only if the router still reports violations.
+redirect -variable vr0 { verify_zrt_route }
+set drc0 0
+regexp {Total number of DRCs = ([0-9]+)} $vr0 -> drc0
+if {$drc0 > 0} {
+  puts "INFO: $drc0 routing DRCs after route_opt; running route_search_repair"
+  route_search_repair -rerun_drc -loop 2
+} else {
+  puts "INFO: no routing DRCs after route_opt; skipping route_search_repair"
+}
 save_mw_cel -as ${DESIGN}_route
 
 # ---------------- reports ----------------

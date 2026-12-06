@@ -1,0 +1,54 @@
+ 
+****************************************
+check_design summary:
+Version:     V-2023.12-SP5
+Date:        Sun Dec  6 14:05:07 2026
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Inputs/Outputs                                                     28
+    Unconnected ports (LINT-28)                                    20
+    Feedthrough (LINT-29)                                           8
+
+Cells                                                               8
+    Cells do not drive (LINT-1)                                     8
+--------------------------------------------------------------------------------
+
+Warning: In design 'rv32i_alu', cell 'B_12' does not drive any nets. (LINT-1)
+Warning: In design 'rv32i_alu', cell 'B_13' does not drive any nets. (LINT-1)
+Warning: In design 'rv32i_alu', cell 'B_14' does not drive any nets. (LINT-1)
+Warning: In design 'rv32i_lsu', cell 'C196' does not drive any nets. (LINT-1)
+Warning: In design 'acc_mac_pe_ACC_W32_3', cell 'C190' does not drive any nets. (LINT-1)
+Warning: In design 'acc_mac_pe_ACC_W32_0', cell 'C190' does not drive any nets. (LINT-1)
+Warning: In design 'acc_mac_pe_ACC_W32_1', cell 'C190' does not drive any nets. (LINT-1)
+Warning: In design 'acc_mac_pe_ACC_W32_2', cell 'C190' does not drive any nets. (LINT-1)
+Warning: In design 'soc_addr_decoder', port 'i_addr[11]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'i_addr[10]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'i_addr[9]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'i_addr[8]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'i_addr[7]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'i_addr[6]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'i_addr[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'i_addr[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'i_addr[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'i_addr[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'i_addr[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'i_addr[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'd_addr[7]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'd_addr[6]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'd_addr[5]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'd_addr[4]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'd_addr[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'd_addr[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'd_addr[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'soc_addr_decoder', port 'd_addr[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'rv32i_lsu', input port 'store_data[7]' is connected directly to output port 'wdata[7]'. (LINT-29)
+Warning: In design 'rv32i_lsu', input port 'store_data[6]' is connected directly to output port 'wdata[6]'. (LINT-29)
+Warning: In design 'rv32i_lsu', input port 'store_data[5]' is connected directly to output port 'wdata[5]'. (LINT-29)
+Warning: In design 'rv32i_lsu', input port 'store_data[4]' is connected directly to output port 'wdata[4]'. (LINT-29)
+Warning: In design 'rv32i_lsu', input port 'store_data[3]' is connected directly to output port 'wdata[3]'. (LINT-29)
+Warning: In design 'rv32i_lsu', input port 'store_data[2]' is connected directly to output port 'wdata[2]'. (LINT-29)
+Warning: In design 'rv32i_lsu', input port 'store_data[1]' is connected directly to output port 'wdata[1]'. (LINT-29)
+Warning: In design 'rv32i_lsu', input port 'store_data[0]' is connected directly to output port 'wdata[0]'. (LINT-29)
+1

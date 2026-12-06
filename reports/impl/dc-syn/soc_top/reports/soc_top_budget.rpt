@@ -1,0 +1,4 @@
+design=soc_top T=10.0 ns corner=max T_IMEM=1.5 ns T_DMEM=1.5 ns L=7.0 ns
+seg1 PC->imem_addr      <= 0.350 ns
+seg2 instr->dmem_addr   <= 4.200 ns
+seg3 dmem_rdata->RF     <= 2.450 ns

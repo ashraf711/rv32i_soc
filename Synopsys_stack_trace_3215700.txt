@@ -1,0 +1,583 @@
+GNU gdb (Red Hat Enterprise Linux) 16.3-3.1.el9_8
+Copyright (C) 2024 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "x86_64-redhat-linux-gnu".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<https://www.gnu.org/software/gdb/bugs/>.
+Find the GDB manual and other documentation resources online at:
+    <http://www.gnu.org/software/gdb/documentation/>.
+
+For help, type "help".
+Type "apropos word" to search for commands related to "word".
+Attaching to process 3215700
+[New LWP 3215795]
+[New LWP 3215794]
+[New LWP 3215793]
+[New LWP 3215792]
+[New LWP 3215791]
+[New LWP 3215790]
+[New LWP 3215789]
+[New LWP 3215788]
+[New LWP 3215787]
+[New LWP 3215786]
+[New LWP 3215785]
+[New LWP 3215779]
+[New LWP 3215778]
+[New LWP 3215777]
+[New LWP 3215776]
+[New LWP 3215764]
+[New LWP 3215757]
+[New LWP 3215756]
+[New LWP 3215755]
+[New LWP 3215754]
+[New LWP 3215753]
+[New LWP 3215752]
+[New LWP 3215751]
+[New LWP 3215750]
+[New LWP 3215749]
+[New LWP 3215748]
+[New LWP 3215747]
+[New LWP 3215746]
+[New LWP 3215745]
+[New LWP 3215744]
+[New LWP 3215704]
+[New LWP 3215703]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+0x00007ff9e6eda34f in wait4 () from /lib64/libc.so.6
+Missing rpms, try: dnf --enablerepo='*debug*' install krb5-libs-debuginfo-1.21.1-10.el9_8.x86_64 libXft-debuginfo-2.3.3-8.el9.x86_64 libXScrnSaver-debuginfo-1.2.3-10.el9.x86_64 glibc-debuginfo-2.34-283.el9_8.x86_64 libblkid-debuginfo-2.37.4-25.el9.x86_64 file-libs-debuginfo-5.39-17.el9.x86_64 ncurses-compat-libs-debuginfo-6.2-8.20210508.1.el9.x86_64 libuuid-debuginfo-2.37.4-25.el9.x86_64 numactl-libs-debuginfo-2.0.19-3.el9.x86_64 libX11-debuginfo-1.8.12-1.el9.x86_64 libxcb-debuginfo-1.13.1-9.el9.x86_64 keyutils-libs-debuginfo-1.6.3-1.el9.x86_64 openssl-libs-debuginfo-3.5.5-6.el9_8.x86_64 libXrender-debuginfo-0.9.10-16.el9_8.1.x86_64 libXext-debuginfo-1.3.4-8.el9.x86_64 sqlite-libs-debuginfo-3.34.1-10.el9_8.x86_64 libXcomposite-debuginfo-0.4.5-7.el9.x86_64 expat-debuginfo-2.5.0-6.el9_8.1.x86_64 libXau-debuginfo-1.0.9-8.el9.x86_64 bzip2-libs-debuginfo-1.0.8-11.el9.x86_64 libselinux-debuginfo-3.6-3.el9.x86_64 pulseaudio-libs-glib2-debuginfo-15.0-3.el9.x86_64 pulseaudio-libs-debuginfo-15.0-3.el9.x86_64 glib2-debuginfo-2.68.4-19.el9_8.2.x86_64 libcom_err-debuginfo-1.46.5-8.el9.x86_64 graphite2-debuginfo-1.3.14-9.el9.x86_64 pcre2-debuginfo-10.40-6.el9.x86_64 dbus-libs-debuginfo-1.12.20-8.el9.x86_64 pcre-debuginfo-8.44-4.el9.x86_64 libsndfile-debuginfo-1.0.31-9.el9_8.1.x86_64 systemd-libs-debuginfo-252-67.el9_8.4.x86_64 libasyncns-debuginfo-0.8-22.el9.x86_64 gsm-debuginfo-1.0.19-6.el9.x86_64 libvorbis-debuginfo-1.3.7-5.el9.x86_64 opus-debuginfo-1.3.1-10.el9.x86_64 libogg-debuginfo-1.3.4-6.el9.x86_64 libcap-debuginfo-2.48-10.el9_8.1.x86_64 libgcrypt-debuginfo-1.10.0-13.el9_8.x86_64 libzstd-debuginfo-1.5.5-1.el9.x86_64 lz4-libs-debuginfo-1.9.3-5.el9.x86_64 libgpg-error-debuginfo-1.42-5.el9.x86_64 sssd-client-debuginfo-2.9.8-4.el9_8.1.x86_64 dbus-glib-debuginfo-0.110-13.el9.x86_64 libmount-debuginfo-2.37.4-25.el9.x86_64 libffi-debuginfo-3.4.2-8.el9.x86_64
+(gdb) (gdb) 
+Thread 33 (Thread 0x7ff9de5ff640 (LWP 3215703) "jemalloc_bg_thd"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x00007ff9fc57aea5 in SNPSle_9cd314246081122bc1d02346f13dd392f4d8e675ac9048e7 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libarrow.so.16
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 32 (Thread 0x7ff9dddfe640 (LWP 3215704) "pt_shell_exec"):
+#0  0x00007ff9e6ed5ae5 in clock_nanosleep@GLIBC_2.2.5 () at /lib64/libc.so.6
+#1  0x00007ff9e6eda597 in nanosleep () at /lib64/libc.so.6
+#2  0x000000001556b616 in SNPSee_d082cde5977e413db73d0ca12ca1094d07b137c80ac8b0285017be8fc378ea2522058640e5eace887b101d2ed2e0e8d17e3fb04333f8b960cdbe730d77814416bd509d4117f0492491f63fef0a47703dfab52e9a2e6c78e51ade4d570771377d ()
+#3  0x00007ff9fb2d69c0 in SNPSle_f6b8248d61bec50514df5b576d8029fdbc7e834c9a6ab83ef6f9818f469a618c () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libstdc++.so.6
+#4  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#5  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#6  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 31 (Thread 0x7ff9cf5ff640 (LWP 3215744) "pt_shell_exec"):
+#0  0x00007ff9e6f05cdd in select () at /lib64/libc.so.6
+#1  0x000000001ded28a6 in SNPSee_554ec7c90557bab679d871cd58526530 ()
+#2  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#3  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#4  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 30 (Thread 0x7ff9cedfe640 (LWP 3215745) "pt_shell_exec"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8acdf in pthread_cond_timedwait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x0000000015132bbb in SNPSee_23e791ebed4eefeffb2f914fd807e1917a0938c57a6ac6f1 ()
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 29 (Thread 0x7ff9ce5fcfc0 (LWP 3215746) "pt_shell_exec"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x0000000015139e98 in SNPSee_c4e6733fd6b7faa013a61ef6581007b5907daec8dc268df7 ()
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 28 (Thread 0x7ff9cd961fc0 (LWP 3215747) "pt_shell_exec"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x0000000015139e98 in SNPSee_c4e6733fd6b7faa013a61ef6581007b5907daec8dc268df7 ()
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 27 (Thread 0x7ff9cccc6fc0 (LWP 3215748) "pt_shell_exec"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x0000000015139e98 in SNPSee_c4e6733fd6b7faa013a61ef6581007b5907daec8dc268df7 ()
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 26 (Thread 0x7ff9cc02bfc0 (LWP 3215749) "pt_shell_exec"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x0000000015139e98 in SNPSee_c4e6733fd6b7faa013a61ef6581007b5907daec8dc268df7 ()
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 25 (Thread 0x7ff9cb390fc0 (LWP 3215750) "pt_shell_exec"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x0000000015139e98 in SNPSee_c4e6733fd6b7faa013a61ef6581007b5907daec8dc268df7 ()
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 24 (Thread 0x7ff9ca6f5fc0 (LWP 3215751) "pt_shell_exec"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x0000000015139e98 in SNPSee_c4e6733fd6b7faa013a61ef6581007b5907daec8dc268df7 ()
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 23 (Thread 0x7ff9c9a5afc0 (LWP 3215752) "pt_shell_exec"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x0000000015139e98 in SNPSee_c4e6733fd6b7faa013a61ef6581007b5907daec8dc268df7 ()
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 22 (Thread 0x7ff9c8dbffc0 (LWP 3215753) "pt_shell_exec"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x0000000015139e98 in SNPSee_c4e6733fd6b7faa013a61ef6581007b5907daec8dc268df7 ()
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 21 (Thread 0x7ff9c8124fc0 (LWP 3215754) "pt_shell_exec"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x0000000015139e98 in SNPSee_c4e6733fd6b7faa013a61ef6581007b5907daec8dc268df7 ()
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 20 (Thread 0x7ff9c7489fc0 (LWP 3215755) "pt_shell_exec"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x0000000015139e98 in SNPSee_c4e6733fd6b7faa013a61ef6581007b5907daec8dc268df7 ()
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 19 (Thread 0x7ff9c67eefc0 (LWP 3215756) "pt_shell_exec"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x0000000015139e98 in SNPSee_c4e6733fd6b7faa013a61ef6581007b5907daec8dc268df7 ()
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 18 (Thread 0x7ff9c5b53fc0 (LWP 3215757) "pt_shell_exec"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x0000000015139e98 in SNPSee_c4e6733fd6b7faa013a61ef6581007b5907daec8dc268df7 ()
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 17 (Thread 0x7ff9c4eb9640 (LWP 3215764) "pt_shell_exec"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8acdf in pthread_cond_timedwait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x000000001e226f95 in SNPSee_b71249bc6c685971abb10b7440ee764236074df731c84333005120aa2875f0e4cc9ee18b4cf661bcc64f588d87d212421c3c40d6cdab81e9 ()
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 16 (Thread 0x7ff9c3eb7640 (LWP 3215776) "pt_shell_exec"):
+#0  0x00007ff9e6f08bed in syscall () at /lib64/libc.so.6
+#1  0x00007ff9ff910d6c in SNPSle_a2e58ed30c9b1003751fd53ab587caac26b6948a216105b9648652fe3040d478ed2099b584f6aa37 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libtbb.so.12
+#2  0x00007ff9ff90aa48 in SNPSle_a2e58ed30c9b1003751fd53ab587caacda05d616f2cccd92dfee012f35ece435bc693db1512c7f02465c21be10da1f0415a9e6f40323378a () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libtbb.so.12
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 15 (Thread 0x7ff9c46b8640 (LWP 3215777) "pt_shell_exec"):
+#0  0x00007ff9e6f08bed in syscall () at /lib64/libc.so.6
+#1  0x00007ff9ff910d6c in SNPSle_a2e58ed30c9b1003751fd53ab587caac26b6948a216105b9648652fe3040d478ed2099b584f6aa37 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libtbb.so.12
+#2  0x00007ff9ff90aa48 in SNPSle_a2e58ed30c9b1003751fd53ab587caacda05d616f2cccd92dfee012f35ece435bc693db1512c7f02465c21be10da1f0415a9e6f40323378a () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libtbb.so.12
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 14 (Thread 0x7ff9c26b4640 (LWP 3215778) "pt_shell_exec"):
+#0  0x00007ff9e6f08bed in syscall () at /lib64/libc.so.6
+#1  0x00007ff9ff910d6c in SNPSle_a2e58ed30c9b1003751fd53ab587caac26b6948a216105b9648652fe3040d478ed2099b584f6aa37 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libtbb.so.12
+#2  0x00007ff9ff90aa48 in SNPSle_a2e58ed30c9b1003751fd53ab587caacda05d616f2cccd92dfee012f35ece435bc693db1512c7f02465c21be10da1f0415a9e6f40323378a () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libtbb.so.12
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 13 (Thread 0x7ff9c36b6640 (LWP 3215779) "pt_shell_exec"):
+#0  0x00007ff9e6f08bed in syscall () at /lib64/libc.so.6
+#1  0x00007ff9ff910d6c in SNPSle_a2e58ed30c9b1003751fd53ab587caac26b6948a216105b9648652fe3040d478ed2099b584f6aa37 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libtbb.so.12
+#2  0x00007ff9ff90aa48 in SNPSle_a2e58ed30c9b1003751fd53ab587caacda05d616f2cccd92dfee012f35ece435bc693db1512c7f02465c21be10da1f0415a9e6f40323378a () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libtbb.so.12
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 12 (Thread 0x7ff9befff640 (LWP 3215785) "pt_shell_exec"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x00007ff9c0123f8b in blas_thread_server () at /apps/synopsys2023/prime/V-2023.12-SP5/etc/Python/lib/python3.6/site-packages/numpy/core/../../numpy.libs/libopenblasp-r0-09e95953.3.13.so
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 11 (Thread 0x7ff9be7fe640 (LWP 3215786) "pt_shell_exec"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x00007ff9c0123f8b in blas_thread_server () at /apps/synopsys2023/prime/V-2023.12-SP5/etc/Python/lib/python3.6/site-packages/numpy/core/../../numpy.libs/libopenblasp-r0-09e95953.3.13.so
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 10 (Thread 0x7ff9b5dff640 (LWP 3215787) "pt_shell_exec"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x00007ff9c0123f8b in blas_thread_server () at /apps/synopsys2023/prime/V-2023.12-SP5/etc/Python/lib/python3.6/site-packages/numpy/core/../../numpy.libs/libopenblasp-r0-09e95953.3.13.so
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 9 (Thread 0x7ff9ad3ff640 (LWP 3215788) "pt_shell_exec"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x00007ff9c0123f8b in blas_thread_server () at /apps/synopsys2023/prime/V-2023.12-SP5/etc/Python/lib/python3.6/site-packages/numpy/core/../../numpy.libs/libopenblasp-r0-09e95953.3.13.so
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 8 (Thread 0x7ff9a49ff640 (LWP 3215789) "pt_shell_exec"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x00007ff9c0123f8b in blas_thread_server () at /apps/synopsys2023/prime/V-2023.12-SP5/etc/Python/lib/python3.6/site-packages/numpy/core/../../numpy.libs/libopenblasp-r0-09e95953.3.13.so
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 7 (Thread 0x7ff99bfff640 (LWP 3215790) "pt_shell_exec"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x00007ff9c0123f8b in blas_thread_server () at /apps/synopsys2023/prime/V-2023.12-SP5/etc/Python/lib/python3.6/site-packages/numpy/core/../../numpy.libs/libopenblasp-r0-09e95953.3.13.so
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 6 (Thread 0x7ff9935ff640 (LWP 3215791) "pt_shell_exec"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x00007ff9c0123f8b in blas_thread_server () at /apps/synopsys2023/prime/V-2023.12-SP5/etc/Python/lib/python3.6/site-packages/numpy/core/../../numpy.libs/libopenblasp-r0-09e95953.3.13.so
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 5 (Thread 0x7ff98abff640 (LWP 3215792) "pt_shell_exec"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x00007ff9c0123f8b in blas_thread_server () at /apps/synopsys2023/prime/V-2023.12-SP5/etc/Python/lib/python3.6/site-packages/numpy/core/../../numpy.libs/libopenblasp-r0-09e95953.3.13.so
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 4 (Thread 0x7ff9821ff640 (LWP 3215793) "pt_shell_exec"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x00007ff9c0123f8b in blas_thread_server () at /apps/synopsys2023/prime/V-2023.12-SP5/etc/Python/lib/python3.6/site-packages/numpy/core/../../numpy.libs/libopenblasp-r0-09e95953.3.13.so
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 3 (Thread 0x7ff9797ff640 (LWP 3215794) "pt_shell_exec"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x00007ff9c0123f8b in blas_thread_server () at /apps/synopsys2023/prime/V-2023.12-SP5/etc/Python/lib/python3.6/site-packages/numpy/core/../../numpy.libs/libopenblasp-r0-09e95953.3.13.so
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 2 (Thread 0x7ff970dff640 (LWP 3215795) "pt_shell_exec"):
+#0  0x00007ff9e6e8850a in __futex_abstimed_wait_common () at /lib64/libc.so.6
+#1  0x00007ff9e6e8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () at /lib64/libc.so.6
+#2  0x00007ff9c0123f8b in blas_thread_server () at /apps/synopsys2023/prime/V-2023.12-SP5/etc/Python/lib/python3.6/site-packages/numpy/core/../../numpy.libs/libopenblasp-r0-09e95953.3.13.so
+#3  0x000000001e0bd65b in SNPSee_d9c72da67e7a1f57e9891545cd875e2719332304182309de ()
+#4  0x00007ff9e6e8b529 in start_thread () at /lib64/libc.so.6
+#5  0x00007ff9e6f10710 in clone3 () at /lib64/libc.so.6
+
+Thread 1 (Thread 0x7ff9f27fdb00 (LWP 3215700) "pt_shell_exec"):
+#0  0x00007ff9e6eda34f in wait4 () at /lib64/libc.so.6
+#1  0x00007ff9e6e4f383 in do_system () at /lib64/libc.so.6
+#2  0x000000001e0e57bd in SNPSee_4f1eca636f186904 ()
+#3  0x000000001e0c4c72 in SNPSee_216f3c2f4c55dbceb170dcb7639b9c2cdd496024a8e266b98132685c735317487fd2aa296d8a7317 ()
+#4  0x000000001e0c6677 in SNPSee_216f3c2f4c55dbceb170dcb7639b9c2cdd496024a8e266b98132685c73531748e1eb9162e9fd7182 ()
+#5  0x000000000653e392 in SNPSee_b809e85fd48ae9cb7334117cf092be43fdbe4c9ef87aef20aa940e08182cf0edbf47ade14f482cd4 ()
+#6  0x0000000015568c59 in SNPSee_7b452a55e5f226236b345e346450c399578aab8ec8f958335ae5aeadd92698b2725b36bf012ac14e18e6bc31f83a7ee8 ()
+#7  0x000000001e11ebbd in SNPSee_b5b74bb29e23928e271a046254d5c62e ()
+#8  0x00007ff9e6e3fb30 in <signal handler called> () at /lib64/libc.so.6
+#9  0x00007ff9e6e8d34c in __pthread_kill_implementation () at /lib64/libc.so.6
+#10 0x00007ff9e6e3fa86 in raise () at /lib64/libc.so.6
+#11 0x00007ff9e6e29873 in abort () at /lib64/libc.so.6
+#12 0x00007ff9f26715b8 in dlfree[cold] () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libmetis.so
+#13 0x00007ff9f1b64e23 in CThunkObject_dealloc (myself=0x3738b710) at /slowfs/cerberus02/jessew/found_lib/072821/python/Python-3.6.10/Modules/_ctypes/callbacks.c:21
+#14 0x00007ff9fcd04d67 in SNPSle_cd632cb01e273a5f126d3b5130861b77 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#15 0x00007ff9f1b6144a in PyCData_clear (self=0x3700d5f8) at /slowfs/cerberus02/jessew/found_lib/072821/python/Python-3.6.10/Modules/_ctypes/_ctypes.c:2583
+#16 PyCFuncPtr_clear (self=0x3700d5f8) at /slowfs/cerberus02/jessew/found_lib/072821/python/Python-3.6.10/Modules/_ctypes/_ctypes.c:4030
+#17 PyCFuncPtr_dealloc (self=0x3700d5f8) at /slowfs/cerberus02/jessew/found_lib/072821/python/Python-3.6.10/Modules/_ctypes/_ctypes.c:4036
+#18 0x00007ff9fcd18506 in SNPSle_ca6da80cc0e98df5bbcece7203238256 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#19 0x00007ff9fcd3fa1f in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#20 0x00007ff9fcd422da in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#21 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#22 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#23 0x00007ff9fcd39391 in PyEval_EvalCodeEx () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#24 0x00007ff9fcdbaedb in PyEval_EvalCode () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#25 0x00007ff9fcdb9b9f in SNPSle_aab6ea02397bef09b09f2651d79515ff () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#26 0x00007ff9fcd08c10 in PyCFunction_Call () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#27 0x00007ff9fcd405c6 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#28 0x00007ff9fcd39fb3 in SNPSle_e8b1f773f7589067979f07f41431d0cb027a5e006f39e492 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#29 0x00007ff9fcd42360 in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#30 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#31 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#32 0x00007ff9fcd422da in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#33 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#34 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#35 0x00007ff9fcd422da in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#36 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#37 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#38 0x00007ff9fcd422da in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#39 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#40 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#41 0x00007ff9fcd422da in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#42 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#43 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#44 0x00007ff9fcd39fb3 in SNPSle_e8b1f773f7589067979f07f41431d0cb027a5e006f39e492 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#45 0x00007ff9fcd42360 in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#46 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#47 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#48 0x00007ff9fcd39391 in PyEval_EvalCodeEx () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#49 0x00007ff9fccf103e in SNPSle_6e0e0a5ebd9e6435713b84fe34b96565 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#50 0x00007ff9fcce4483 in PyObject_Call () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#51 0x00000000160816b2 in SNPSee_cd06b7bf406de2435b0f0d4340e988dd52a22e3a1cc09b2d57630ce242c4dcebf0f8b46d7b27a22f9775c2c45a14e5b7607b8f9b934bba9f5416bf34b1b3b7c68c92c3caa7f4d394e0c4932f6a07f28a ()
+#52 0x0000000016092c91 in SNPSee_02803736e2e5a876c3e89cc3aa4dba3056f2e07f55c83dded3b59f8ebc8f7e6b4b91beb4da63a8bb7886982c053688d22fb994f8c130ec779f9e0ab53807ad9cfa8cc11c8864530bc2958d20baa3c4c74e2a4e2f99587f53609b0aa72034832cef77970ac6d092cc7023beff481a5f3da44a0edada971cd9a791a202585cc239030ff5a7ec030f6fc2252977e784cac795dace49d9bd13e2c340a5dfb32e601625907b8d48a24b0320ab58c119ca047287179743200e26beb0c9e26453bb117e218e3eec6a5ba8414af706848625e944725f2e82f2c1a08be2c17ffb301d88ff7e0c0ca4c1db4e73 ()
+#53 0x00000000065aab56 in SNPSee_ab2c7fe9118d77fc89364e1122123d6445185f1afdf150a42616facf01d897f0b40be506429b71c1f13b794ac5fab0d5f9ade75d2cc57682c496b12d5c3d4ad0 ()
+#54 0x00007ff9fcd08b3f in _PyCFunction_FastCallDict () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#55 0x00007ff9fcce4249 in _PyObject_FastCallDict () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#56 0x00007ff9fccac5ce in SNPSle_e8b1f773f7589067267d8e6cd754b32177d8f8151c4b7feb092f9ed63eeaf7ed () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#57 0x00007ff9fcd39391 in PyEval_EvalCodeEx () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#58 0x00007ff9fcdbaedb in PyEval_EvalCode () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#59 0x00007ff9fcdb9b9f in SNPSle_aab6ea02397bef09b09f2651d79515ff () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#60 0x00007ff9fcd08c10 in PyCFunction_Call () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#61 0x00007ff9fcd405c6 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#62 0x00007ff9fcd39fb3 in SNPSle_e8b1f773f7589067979f07f41431d0cb027a5e006f39e492 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#63 0x00007ff9fcd42360 in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#64 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#65 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#66 0x00007ff9fcd422da in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#67 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#68 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#69 0x00007ff9fcd422da in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#70 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#71 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#72 0x00007ff9fcd422da in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#73 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#74 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#75 0x00007ff9fcd422da in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#76 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#77 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#78 0x00007ff9fcd39391 in PyEval_EvalCodeEx () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#79 0x00007ff9fccf103e in SNPSle_6e0e0a5ebd9e6435713b84fe34b96565 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#80 0x00007ff9fcce4483 in PyObject_Call () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#81 0x00007ff9fcd3c75e in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#82 0x00007ff9fcd39fb3 in SNPSle_e8b1f773f7589067979f07f41431d0cb027a5e006f39e492 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#83 0x00007ff9fcd42360 in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#84 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#85 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#86 0x00007ff9fcd39fb3 in SNPSle_e8b1f773f7589067979f07f41431d0cb027a5e006f39e492 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#87 0x00007ff9fcd42360 in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#88 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#89 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#90 0x00007ff9fcd39391 in PyEval_EvalCodeEx () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#91 0x00007ff9fccf103e in SNPSle_6e0e0a5ebd9e6435713b84fe34b96565 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#92 0x00007ff9fcce4483 in PyObject_Call () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#93 0x00000000160816b2 in SNPSee_cd06b7bf406de2435b0f0d4340e988dd52a22e3a1cc09b2d57630ce242c4dcebf0f8b46d7b27a22f9775c2c45a14e5b7607b8f9b934bba9f5416bf34b1b3b7c68c92c3caa7f4d394e0c4932f6a07f28a ()
+#94 0x0000000016092c91 in SNPSee_02803736e2e5a876c3e89cc3aa4dba3056f2e07f55c83dded3b59f8ebc8f7e6b4b91beb4da63a8bb7886982c053688d22fb994f8c130ec779f9e0ab53807ad9cfa8cc11c8864530bc2958d20baa3c4c74e2a4e2f99587f53609b0aa72034832cef77970ac6d092cc7023beff481a5f3da44a0edada971cd9a791a202585cc239030ff5a7ec030f6fc2252977e784cac795dace49d9bd13e2c340a5dfb32e601625907b8d48a24b0320ab58c119ca047287179743200e26beb0c9e26453bb117e218e3eec6a5ba8414af706848625e944725f2e82f2c1a08be2c17ffb301d88ff7e0c0ca4c1db4e73 ()
+#95 0x00000000065aab56 in SNPSee_ab2c7fe9118d77fc89364e1122123d6445185f1afdf150a42616facf01d897f0b40be506429b71c1f13b794ac5fab0d5f9ade75d2cc57682c496b12d5c3d4ad0 ()
+#96 0x00007ff9fcd08b3f in _PyCFunction_FastCallDict () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#97 0x00007ff9fcce4249 in _PyObject_FastCallDict () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#98 0x00007ff9fccac5ce in SNPSle_e8b1f773f7589067267d8e6cd754b32177d8f8151c4b7feb092f9ed63eeaf7ed () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#99 0x00007ff9fcd39391 in PyEval_EvalCodeEx () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#100 0x00007ff9fcdbaedb in PyEval_EvalCode () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#101 0x00007ff9fcdb9b9f in SNPSle_aab6ea02397bef09b09f2651d79515ff () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#102 0x00007ff9fcd08c10 in PyCFunction_Call () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#103 0x00007ff9fcd405c6 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#104 0x00007ff9fcd39fb3 in SNPSle_e8b1f773f7589067979f07f41431d0cb027a5e006f39e492 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#105 0x00007ff9fcd42360 in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#106 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#107 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#108 0x00007ff9fcd422da in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#109 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#110 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#111 0x00007ff9fcd422da in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#112 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#113 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#114 0x00007ff9fcd422da in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#115 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#116 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#117 0x00007ff9fcd422da in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#118 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#119 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#120 0x00007ff9fcd39391 in PyEval_EvalCodeEx () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#121 0x00007ff9fccf103e in SNPSle_6e0e0a5ebd9e6435713b84fe34b96565 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#122 0x00007ff9fcce4483 in PyObject_Call () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#123 0x00007ff9fcd3c75e in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#124 0x00007ff9fcd39fb3 in SNPSle_e8b1f773f7589067979f07f41431d0cb027a5e006f39e492 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#125 0x00007ff9fcd42360 in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#126 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#127 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#128 0x00007ff9fcd39fb3 in SNPSle_e8b1f773f7589067979f07f41431d0cb027a5e006f39e492 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#129 0x00007ff9fcd42360 in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#130 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#131 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#132 0x00007ff9fcd39391 in PyEval_EvalCodeEx () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#133 0x00007ff9fccf103e in SNPSle_6e0e0a5ebd9e6435713b84fe34b96565 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#134 0x00007ff9fcce4483 in PyObject_Call () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#135 0x00000000160816b2 in SNPSee_cd06b7bf406de2435b0f0d4340e988dd52a22e3a1cc09b2d57630ce242c4dcebf0f8b46d7b27a22f9775c2c45a14e5b7607b8f9b934bba9f5416bf34b1b3b7c68c92c3caa7f4d394e0c4932f6a07f28a ()
+#136 0x0000000016092c91 in SNPSee_02803736e2e5a876c3e89cc3aa4dba3056f2e07f55c83dded3b59f8ebc8f7e6b4b91beb4da63a8bb7886982c053688d22fb994f8c130ec779f9e0ab53807ad9cfa8cc11c8864530bc2958d20baa3c4c74e2a4e2f99587f53609b0aa72034832cef77970ac6d092cc7023beff481a5f3da44a0edada971cd9a791a202585cc239030ff5a7ec030f6fc2252977e784cac795dace49d9bd13e2c340a5dfb32e601625907b8d48a24b0320ab58c119ca047287179743200e26beb0c9e26453bb117e218e3eec6a5ba8414af706848625e944725f2e82f2c1a08be2c17ffb301d88ff7e0c0ca4c1db4e73 ()
+#137 0x00000000065aab56 in SNPSee_ab2c7fe9118d77fc89364e1122123d6445185f1afdf150a42616facf01d897f0b40be506429b71c1f13b794ac5fab0d5f9ade75d2cc57682c496b12d5c3d4ad0 ()
+#138 0x00007ff9fcd08b3f in _PyCFunction_FastCallDict () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#139 0x00007ff9fcce4249 in _PyObject_FastCallDict () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#140 0x00007ff9fccac5ce in SNPSle_e8b1f773f7589067267d8e6cd754b32177d8f8151c4b7feb092f9ed63eeaf7ed () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#141 0x00007ff9fcd39391 in PyEval_EvalCodeEx () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#142 0x00007ff9fcdbaedb in PyEval_EvalCode () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#143 0x00007ff9fcdb9b9f in SNPSle_aab6ea02397bef09b09f2651d79515ff () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#144 0x00007ff9fcd08c10 in PyCFunction_Call () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#145 0x00007ff9fcd405c6 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#146 0x00007ff9fcd39fb3 in SNPSle_e8b1f773f7589067979f07f41431d0cb027a5e006f39e492 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#147 0x00007ff9fcd42360 in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#148 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#149 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#150 0x00007ff9fcd422da in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#151 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#152 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#153 0x00007ff9fcd422da in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#154 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#155 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#156 0x00007ff9fcd422da in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#157 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#158 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#159 0x00007ff9fcd422da in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#160 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#161 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#162 0x00007ff9fcd39fb3 in SNPSle_e8b1f773f7589067979f07f41431d0cb027a5e006f39e492 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#163 0x00007ff9fcd42360 in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#164 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#165 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#166 0x00007ff9fcd39391 in PyEval_EvalCodeEx () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#167 0x00007ff9fccf103e in SNPSle_6e0e0a5ebd9e6435713b84fe34b96565 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#168 0x00007ff9fcce4483 in PyObject_Call () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#169 0x00000000160816b2 in SNPSee_cd06b7bf406de2435b0f0d4340e988dd52a22e3a1cc09b2d57630ce242c4dcebf0f8b46d7b27a22f9775c2c45a14e5b7607b8f9b934bba9f5416bf34b1b3b7c68c92c3caa7f4d394e0c4932f6a07f28a ()
+#170 0x0000000016092c91 in SNPSee_02803736e2e5a876c3e89cc3aa4dba3056f2e07f55c83dded3b59f8ebc8f7e6b4b91beb4da63a8bb7886982c053688d22fb994f8c130ec779f9e0ab53807ad9cfa8cc11c8864530bc2958d20baa3c4c74e2a4e2f99587f53609b0aa72034832cef77970ac6d092cc7023beff481a5f3da44a0edada971cd9a791a202585cc239030ff5a7ec030f6fc2252977e784cac795dace49d9bd13e2c340a5dfb32e601625907b8d48a24b0320ab58c119ca047287179743200e26beb0c9e26453bb117e218e3eec6a5ba8414af706848625e944725f2e82f2c1a08be2c17ffb301d88ff7e0c0ca4c1db4e73 ()
+#171 0x00000000065aab56 in SNPSee_ab2c7fe9118d77fc89364e1122123d6445185f1afdf150a42616facf01d897f0b40be506429b71c1f13b794ac5fab0d5f9ade75d2cc57682c496b12d5c3d4ad0 ()
+#172 0x00007ff9fcd08b3f in _PyCFunction_FastCallDict () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#173 0x00007ff9fcce4249 in _PyObject_FastCallDict () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#174 0x00007ff9fccac5ce in SNPSle_e8b1f773f7589067267d8e6cd754b32177d8f8151c4b7feb092f9ed63eeaf7ed () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#175 0x00007ff9fcd39391 in PyEval_EvalCodeEx () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#176 0x00007ff9fcdbaedb in PyEval_EvalCode () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#177 0x00007ff9fcdb9b9f in SNPSle_aab6ea02397bef09b09f2651d79515ff () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#178 0x00007ff9fcd08c10 in PyCFunction_Call () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#179 0x00007ff9fcd405c6 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#180 0x00007ff9fcd39fb3 in SNPSle_e8b1f773f7589067979f07f41431d0cb027a5e006f39e492 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#181 0x00007ff9fcd42360 in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#182 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#183 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#184 0x00007ff9fcd422da in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#185 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#186 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#187 0x00007ff9fcd422da in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#188 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#189 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#190 0x00007ff9fcd422da in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#191 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#192 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#193 0x00007ff9fcd422da in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#194 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#195 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#196 0x00007ff9fcd39391 in PyEval_EvalCodeEx () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#197 0x00007ff9fccf103e in SNPSle_6e0e0a5ebd9e6435713b84fe34b96565 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#198 0x00007ff9fcce4483 in PyObject_Call () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#199 0x00007ff9fcd3c75e in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#200 0x00007ff9fcd39fb3 in SNPSle_e8b1f773f7589067979f07f41431d0cb027a5e006f39e492 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#201 0x00007ff9fcd42360 in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#202 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#203 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#204 0x00007ff9fcd39fb3 in SNPSle_e8b1f773f7589067979f07f41431d0cb027a5e006f39e492 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#205 0x00007ff9fcd42360 in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#206 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#207 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#208 0x00007ff9fcd39391 in PyEval_EvalCodeEx () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#209 0x00007ff9fccf103e in SNPSle_6e0e0a5ebd9e6435713b84fe34b96565 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#210 0x00007ff9fcce4483 in PyObject_Call () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#211 0x00000000160816b2 in SNPSee_cd06b7bf406de2435b0f0d4340e988dd52a22e3a1cc09b2d57630ce242c4dcebf0f8b46d7b27a22f9775c2c45a14e5b7607b8f9b934bba9f5416bf34b1b3b7c68c92c3caa7f4d394e0c4932f6a07f28a ()
+#212 0x0000000016092c91 in SNPSee_02803736e2e5a876c3e89cc3aa4dba3056f2e07f55c83dded3b59f8ebc8f7e6b4b91beb4da63a8bb7886982c053688d22fb994f8c130ec779f9e0ab53807ad9cfa8cc11c8864530bc2958d20baa3c4c74e2a4e2f99587f53609b0aa72034832cef77970ac6d092cc7023beff481a5f3da44a0edada971cd9a791a202585cc239030ff5a7ec030f6fc2252977e784cac795dace49d9bd13e2c340a5dfb32e601625907b8d48a24b0320ab58c119ca047287179743200e26beb0c9e26453bb117e218e3eec6a5ba8414af706848625e944725f2e82f2c1a08be2c17ffb301d88ff7e0c0ca4c1db4e73 ()
+#213 0x00000000065aab56 in SNPSee_ab2c7fe9118d77fc89364e1122123d6445185f1afdf150a42616facf01d897f0b40be506429b71c1f13b794ac5fab0d5f9ade75d2cc57682c496b12d5c3d4ad0 ()
+#214 0x00007ff9fcd08b3f in _PyCFunction_FastCallDict () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#215 0x00007ff9fcce4249 in _PyObject_FastCallDict () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#216 0x00007ff9fccac5ce in SNPSle_e8b1f773f7589067267d8e6cd754b32177d8f8151c4b7feb092f9ed63eeaf7ed () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#217 0x00007ff9fcd39391 in PyEval_EvalCodeEx () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#218 0x00007ff9fcdbaedb in PyEval_EvalCode () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#219 0x00007ff9fcdb9b9f in SNPSle_aab6ea02397bef09b09f2651d79515ff () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#220 0x00007ff9fcd08c10 in PyCFunction_Call () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#221 0x00007ff9fcd405c6 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#222 0x00007ff9fcd39fb3 in SNPSle_e8b1f773f7589067979f07f41431d0cb027a5e006f39e492 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#223 0x00007ff9fcd42360 in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#224 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#225 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#226 0x00007ff9fcd422da in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#227 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#228 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#229 0x00007ff9fcd422da in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#230 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#231 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#232 0x00007ff9fcd422da in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#233 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#234 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#235 0x00007ff9fcd422da in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#236 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#237 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#238 0x00007ff9fcd39fb3 in SNPSle_e8b1f773f7589067979f07f41431d0cb027a5e006f39e492 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#239 0x00007ff9fcd42360 in SNPSle_c3ae390e4537160e71a2f0e018263f34 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#240 0x00007ff9fcd42019 in SNPSle_2f009274271763001cb6e0e15a4c51d2 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#241 0x00007ff9fcd3b026 in _PyEval_EvalFrameDefault () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#242 0x00007ff9fcd39391 in PyEval_EvalCodeEx () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#243 0x00007ff9fccf103e in SNPSle_6e0e0a5ebd9e6435713b84fe34b96565 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#244 0x00007ff9fcce4483 in PyObject_Call () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#245 0x00000000160816b2 in SNPSee_cd06b7bf406de2435b0f0d4340e988dd52a22e3a1cc09b2d57630ce242c4dcebf0f8b46d7b27a22f9775c2c45a14e5b7607b8f9b934bba9f5416bf34b1b3b7c68c92c3caa7f4d394e0c4932f6a07f28a ()
+#246 0x0000000016092c91 in SNPSee_02803736e2e5a876c3e89cc3aa4dba3056f2e07f55c83dded3b59f8ebc8f7e6b4b91beb4da63a8bb7886982c053688d22fb994f8c130ec779f9e0ab53807ad9cfa8cc11c8864530bc2958d20baa3c4c74e2a4e2f99587f53609b0aa72034832cef77970ac6d092cc7023beff481a5f3da44a0edada971cd9a791a202585cc239030ff5a7ec030f6fc2252977e784cac795dace49d9bd13e2c340a5dfb32e601625907b8d48a24b0320ab58c119ca047287179743200e26beb0c9e26453bb117e218e3eec6a5ba8414af706848625e944725f2e82f2c1a08be2c17ffb301d88ff7e0c0ca4c1db4e73 ()
+#247 0x00000000065aab56 in SNPSee_ab2c7fe9118d77fc89364e1122123d6445185f1afdf150a42616facf01d897f0b40be506429b71c1f13b794ac5fab0d5f9ade75d2cc57682c496b12d5c3d4ad0 ()
+#248 0x00007ff9fcd08b3f in _PyCFunction_FastCallDict () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#249 0x00007ff9fcce4249 in _PyObject_FastCallDict () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#250 0x00007ff9fccac5ce in SNPSle_e8b1f773f7589067267d8e6cd754b32177d8f8151c4b7feb092f9ed63eeaf7ed () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#251 0x00007ff9fcd39391 in PyEval_EvalCodeEx () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#252 0x00007ff9fcdbaedb in PyEval_EvalCode () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#253 0x00007ff9fcdc5ca3 in SNPSle_3a7a52971c6e0fe0 () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#254 0x00007ff9fcdc5c4d in PyRun_StringFlags () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#255 0x00007ff9fcdc5b9d in PyRun_SimpleStringFlags () at /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/../../pt/shlib/libpython3.6m.so.1.0
+#256 0x00000000091786c3 in SNPSee_daac299d2f10d932ba2382ac185d0ab3cefb207bf7ab240b ()
+#257 0x00000000065d39f0 in SNPSee_f064a07d3630f91fc1929050dd26eb6b68266d196a0d2b1227adc8e3bede46b534efd635da231c002bd1d0fd332f869279fa4664cac723e1c3de941e019ef348 ()
+#258 0x0000000008595775 in SNPSee_b81f4656f0d7d3ca1b0bca755b60caeae9a7c6b9842b96f0e3cd6ddeb45326b47991b7f03aa9ed313dc6f4be736c03c0 ()
+#259 0x00000000065c8946 in SNPSee_dac3cb484503dfaa8eb61c0e5c14faf62233760e924df29600cdd0d9e51f301235933d25d7c7b3f0 ()
+#260 0x00000000065c89ec in SNPSee_7acac6ac42b1a57512853e3ef70c22226a263a6ef37c761b ()
+#261 0x000000000654b319 in SNPSee_9f6004067db3f8c058a62ccd4dedac925e01bbb05cb0c4559501d92f2c5bac024c1ce31a8a06a11b ()
+#262 0x00000000160c3100 in SNPSee_ac5f9249447df91c573ec02fe3f0cfc516b51aab0999fd3a18792a8321797c096173c3644bc7ee34dc6a08b2cf345af15e611f2fbc666a971856678be27848d1bb2ce86589da76f530baa2898715e45acd3f693afeac32e238a27511439a84d4 ()
+#263 0x0000000016129f9d in SNPSee_a134a1d4ce4b8848ceedb33561c93148e0320c95907ecba87fac9268c2613bc89275a80b7e39f4da9aa14489ec4a715b4e5d4b84349c1d4ee5a7c5e2ad6a154f ()
+#264 0x000000001607af81 in SNPSee_9a1dcb48285d5f95766b647894897858066bd70d3bf11ed3 ()
+#265 0x000000000654d1d2 in SNPSee_513e068b590df54de32f331b4970d2be ()
+#266 0x0000000006537aa5 in SNPSee_5a24f30b88271223 ()
+#267 0x00007ff9e6e2a610 in __libc_start_call_main () at /lib64/libc.so.6
+#268 0x00007ff9e6e2a6c0 in __libc_start_main_impl () at /lib64/libc.so.6
+#269 0x0000000006537029 in SNPSee_d06eed713327be76 ()
+(gdb) Detaching from program: /apps/synopsys2023/prime/V-2023.12-SP5/linux64/syn/bin/pt_shell_exec, process 3215700
+[Inferior 1 (process 3215700) detached]
+(gdb) 

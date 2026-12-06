@@ -1,0 +1,1 @@
+stage=syn design=soc_top clk_ns=10.000 wns_ns=-66.963 met=NO cell_area=165135.054671 flops=1291 latches=0 corner=max t_imem=1.5 t_dmem=1.5 rf_reset=1 worst_path=imem_rdata[15]->u_core/u_regfile/regs_q_reg[27][23]/D

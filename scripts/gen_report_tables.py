@@ -126,14 +126,14 @@ def synth_table():
     for f in sorted(glob.glob(os.path.join(ROOT, 'reports', 'impl', 'dc-syn', '*', 'summary.txt'))):
         kv = dict(re.findall(r'(\w+)=(\S+)', open(f).read()))
         rows.append('%s & %s & %s & %s & %s & %s & %s & %s/%s \\\\' % (
-            tex(kv.get('design', '?')), kv.get('corner', '?'), kv.get('clk_ns', '?'),
+            tex(kv.get('design', '?')), kv.get('corner', '?') + '/' + kv.get('wlm', 'auto'), kv.get('clk_ns', '?'),
             kv.get('wns_ns', '?'), kv.get('met', '?'), kv.get('cell_area', '?'),
             kv.get('flops', '?'), kv.get('t_imem', '?'), kv.get('t_dmem', '?')))
     n = len(rows)
     if not rows:
         rows = [r'\multicolumn{8}{c}{\pending{run make syn\_all}} \\']
     write('synthesis.tex', r'\begin{tabular}{@{}llrrlrrr@{}}\toprule' '\n'
-          r'Design & Corner & $T$ (ns) & WNS (ns) & Met & Cell area ($\mu$m$^2$) & Flops & $t_\mathrm{imem}/t_\mathrm{dmem}$ (ns) \\ \midrule' '\n'
+          r'Design & Corner/WLM & $T$ (ns) & WNS (ns) & Met & Cell area ($\mu$m$^2$) & Flops & $t_\mathrm{imem}/t_\mathrm{dmem}$ (ns) \\ \midrule' '\n'
           + '\n'.join(rows) + '\n' r'\bottomrule\end{tabular}' '\n')
     return n
 
@@ -159,8 +159,12 @@ def impl_table():
     rows.append(('Place \\& route (ICC)', 'setup WNS %s ns, hold WNS %s ns, util %s, DRCs %s' % (
         par['wns_ns'], par['hold_wns_ns'], tex(par['utilization']), par['route_drcs']) if par else None))
     pw = kv_of('reports/impl/pt-pwr/summary.txt')
-    rows.append(('Power (PrimeTime PX)', '%s W (%s, workload %s)' % (
-        pw['total_power_W'], pw['mode'], tex(pw['workload'])) if pw else None))
+    if pw and pw.get('tool') == 'icc':
+        rows.append(('Power (IC Compiler, SAIF)', 'dynamic %s, leakage %s (workload %s)' % (
+            tex(pw['dynamic']), tex(pw['leakage']), tex(pw['workload']))))
+    else:
+        rows.append(('Power (PrimeTime PX)', '%s W (%s, workload %s)' % (
+            pw['total_power_W'], pw['mode'], tex(pw['workload'])) if pw else None))
     body = '\n'.join('%s & %s \\\\' % (k, v if v else r'\pending{not run}') for k, v in rows)
     write('implementation.tex', r'\begin{tabular}{@{}lp{0.62\linewidth}@{}}\toprule' '\n'
           r'Stage (\code{soc\_top}) & Result \\ \midrule' '\n' + body + '\n' r'\bottomrule\end{tabular}' '\n')

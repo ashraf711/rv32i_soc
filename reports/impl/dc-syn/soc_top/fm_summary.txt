@@ -1,0 +1,1 @@
+stage=fm design=soc_top status=SUCCEEDED

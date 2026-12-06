@@ -1,0 +1,194 @@
+Warning: There are infeasible paths detected in your design that were ignored during optimization. Please run 'report_timing -attributes' and/or 'create_qor_snapshot/query_qor_snapshot -infeasible_paths' to identify these paths.  (OPT-1721)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -max_paths 5
+Design : soc_top
+Version: V-2023.12-SP5
+Date   : Sun Dec  6 14:14:20 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: WORST   Library: saed90nm_max
+Wire Load Model Mode: enclosed
+
+  Startpoint: u_acc/busy_q_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_acc/k_q_reg[0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            280000                saed90nm_max
+  acc_top            35000                 saed90nm_max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  u_acc/busy_q_reg/CLK (DFFARX1)           0.00 #     0.00 r
+  u_acc/busy_q_reg/QN (DFFARX1)            0.47       0.47 f
+  u_acc/U90/Q (MUX21X2)                    0.54       1.01 f
+  u_acc/k_q_reg[0]/D (DFFARX2)             0.03       1.04 f
+  data arrival time                                   1.04
+
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  clock uncertainty                        0.50       0.50
+  u_acc/k_q_reg[0]/CLK (DFFARX2)           0.00       0.50 r
+  library hold time                       -0.02       0.48
+  data required time                                  0.48
+  -----------------------------------------------------------
+  data required time                                  0.48
+  data arrival time                                  -1.04
+  -----------------------------------------------------------
+  slack (MET)                                         0.56
+
+
+  Startpoint: rst_meta_q_reg/CLK
+              (internal path startpoint clocked by clk)
+  Endpoint: rst_sync_q_reg
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            280000                saed90nm_max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  input external delay                     0.00       0.00 r
+  rst_meta_q_reg/CLK (DFFARX1)             0.00 #     0.00 r
+  rst_meta_q_reg/Q (DFFARX1)               0.71       0.71 f
+  rst_sync_q_reg/D (DFFARX1)               0.32       1.03 f
+  data arrival time                                   1.03
+
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  clock uncertainty                        0.50       0.50
+  rst_sync_q_reg/CLK (DFFARX1)             0.00       0.50 r
+  library hold time                       -0.02       0.48
+  data required time                                  0.48
+  -----------------------------------------------------------
+  data required time                                  0.48
+  data arrival time                                  -1.03
+  -----------------------------------------------------------
+  slack (MET)                                         0.56
+
+
+  Startpoint: u_acc/done_q_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_acc/done_q_reg
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            280000                saed90nm_max
+  acc_top            35000                 saed90nm_max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  u_acc/done_q_reg/CLK (DFFARX1)           0.00 #     0.00 r
+  u_acc/done_q_reg/Q (DFFARX1)             0.72       0.72 f
+  u_acc/U342/Q (MUX21X1)                   0.29       1.01 f
+  u_acc/done_q_reg/D (DFFARX1)             0.03       1.04 f
+  data arrival time                                   1.04
+
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  clock uncertainty                        0.50       0.50
+  u_acc/done_q_reg/CLK (DFFARX1)           0.00       0.50 r
+  library hold time                       -0.02       0.48
+  data required time                                  0.48
+  -----------------------------------------------------------
+  data required time                                  0.48
+  data arrival time                                  -1.04
+  -----------------------------------------------------------
+  slack (MET)                                         0.56
+
+
+  Startpoint: u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            280000                saed90nm_max
+  acc_top            35000                 saed90nm_max
+  acc_mac_pe_ACC_W32_3 8000                saed90nm_max
+
+  Point                                                                Incr       Path
+  ---------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                0.00       0.00
+  clock network delay (ideal)                                          0.00       0.00
+  u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[1]/CLK (DFFARX1)      0.00 #     0.00 r
+  u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[1]/Q (DFFARX1)        0.73       0.73 f
+  u_acc/u_array/g_row[0].g_col[0].u_pe/U76/Q (MUX21X1)                 0.40       1.13 f
+  u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[1]/D (DFFARX1)        0.03       1.16 f
+  data arrival time                                                               1.16
+
+  clock clk (rise edge)                                                0.00       0.00
+  clock network delay (ideal)                                          0.00       0.00
+  clock uncertainty                                                    0.50       0.50
+  u_acc/u_array/g_row[0].g_col[0].u_pe/acc_q_reg[1]/CLK (DFFARX1)      0.00       0.50 r
+  library hold time                                                   -0.02       0.48
+  data required time                                                              0.48
+  ---------------------------------------------------------------------------------------
+  data required time                                                              0.48
+  data arrival time                                                              -1.16
+  ---------------------------------------------------------------------------------------
+  slack (MET)                                                                     0.68
+
+
+  Startpoint: u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  soc_top            280000                saed90nm_max
+  acc_top            35000                 saed90nm_max
+  acc_mac_pe_ACC_W32_2 8000                saed90nm_max
+
+  Point                                                                Incr       Path
+  ---------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                0.00       0.00
+  clock network delay (ideal)                                          0.00       0.00
+  u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[1]/CLK (DFFARX1)      0.00 #     0.00 r
+  u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[1]/Q (DFFARX1)        0.73       0.73 f
+  u_acc/u_array/g_row[0].g_col[1].u_pe/U76/Q (MUX21X1)                 0.40       1.13 f
+  u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[1]/D (DFFARX1)        0.03       1.16 f
+  data arrival time                                                               1.16
+
+  clock clk (rise edge)                                                0.00       0.00
+  clock network delay (ideal)                                          0.00       0.00
+  clock uncertainty                                                    0.50       0.50
+  u_acc/u_array/g_row[0].g_col[1].u_pe/acc_q_reg[1]/CLK (DFFARX1)      0.00       0.50 r
+  library hold time                                                   -0.02       0.48
+  data required time                                                              0.48
+  ---------------------------------------------------------------------------------------
+  data required time                                                              0.48
+  data arrival time                                                              -1.16
+  ---------------------------------------------------------------------------------------
+  slack (MET)                                                                     0.68
+
+
+1
