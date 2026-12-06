@@ -10,7 +10,8 @@ Reads (whichever exist; VCS logs are preferred over Icarus):
   reports/sim/programs/summary_<sim>.txt     program tests (+ ISS trace compare)
   reports/sim/random/summary_<sim>.txt       random programs
   reports/sim/programs/fw_acc.<sim>.log      accelerator cycle measurements
-  syn/work/<design>/summary.txt              Design Compiler one-line summaries
+  reports/impl/dc-syn/<design>/summary.txt   Design Compiler one-line summaries
+  reports/impl/...                           Formality, gate-level sim, ICC, PrimeTime
 Writes docs/report/generated/*.tex. Missing data becomes \\pending{...}.
 """
 import argparse
@@ -115,20 +116,55 @@ def speedup_table(sim):
           + '\n'.join(rows) + '\n' r'\bottomrule\end{tabular}' '\n')
 
 
+def kv_of(path):
+    txt = rd(path)
+    return dict(re.findall(r'(\w+)=(\S+)', txt)) if txt else None
+
+
 def synth_table():
     rows = []
-    for f in sorted(glob.glob(os.path.join(ROOT, 'syn', 'work', '*', 'summary.txt'))):
+    for f in sorted(glob.glob(os.path.join(ROOT, 'reports', 'impl', 'dc-syn', '*', 'summary.txt'))):
         kv = dict(re.findall(r'(\w+)=(\S+)', open(f).read()))
-        rows.append('%s & %s & %s & %s & %s & %s & %s/%s \\\\' % (
-            tex(kv.get('design', '?')), kv.get('clk_ns', '?'), kv.get('wns_ns', '?'),
-            kv.get('met', '?'), kv.get('cell_area', '?'), kv.get('flops', '?'),
-            kv.get('t_imem', '?'), kv.get('t_dmem', '?')))
+        rows.append('%s & %s & %s & %s & %s & %s & %s & %s/%s \\\\' % (
+            tex(kv.get('design', '?')), kv.get('corner', '?'), kv.get('clk_ns', '?'),
+            kv.get('wns_ns', '?'), kv.get('met', '?'), kv.get('cell_area', '?'),
+            kv.get('flops', '?'), kv.get('t_imem', '?'), kv.get('t_dmem', '?')))
+    n = len(rows)
     if not rows:
-        rows = [r'\multicolumn{7}{c}{\pending{run make syn\_all with SAED90\_DB set}} \\']
-    write('synthesis.tex', r'\begin{tabular}{@{}lrrlrrr@{}}\toprule' '\n'
-          r'Design & $T$ (ns) & WNS (ns) & Met & Cell area & Flops & $t_\mathrm{imem}/t_\mathrm{dmem}$ (ns) \\ \midrule' '\n'
+        rows = [r'\multicolumn{8}{c}{\pending{run make syn\_all}} \\']
+    write('synthesis.tex', r'\begin{tabular}{@{}llrrlrrr@{}}\toprule' '\n'
+          r'Design & Corner & $T$ (ns) & WNS (ns) & Met & Cell area ($\mu$m$^2$) & Flops & $t_\mathrm{imem}/t_\mathrm{dmem}$ (ns) \\ \midrule' '\n'
           + '\n'.join(rows) + '\n' r'\bottomrule\end{tabular}' '\n')
-    return len(rows) if 'pending' not in rows[0] else 0
+    return n
+
+
+def impl_table():
+    """One row per implementation stage of soc_top (lab flow)."""
+    def last_line(path, pat):
+        t = rd(path)
+        if not t:
+            return None
+        m = [l for l in t.splitlines() if re.search(pat, l)]
+        return m[-1] if m else None
+    rows = []
+    syn = kv_of('reports/impl/dc-syn/soc_top/summary.txt')
+    rows.append(('Synthesis (DC)', 'WNS %s ns at %s ns, area %s' % (syn['wns_ns'], syn['clk_ns'], syn['cell_area'])
+                 if syn else None))
+    fm = kv_of('reports/impl/dc-syn/soc_top/fm_summary.txt')
+    rows.append(('Equivalence (Formality)', fm['status'] if fm else None))
+    for st, name in (('syn', 'Post-synthesis simulation'), ('par', 'Post-P\\&R simulation')):
+        l = last_line('reports/impl/gls_%s_summary.txt' % st, r'PROGRAMS PASSED|FAILED')
+        rows.append((name, tex(l) if l else None))
+    par = kv_of('reports/impl/icc-par/summary.txt')
+    rows.append(('Place \\& route (ICC)', 'setup WNS %s ns, hold WNS %s ns, util %s, DRCs %s' % (
+        par['wns_ns'], par['hold_wns_ns'], tex(par['utilization']), par['route_drcs']) if par else None))
+    pw = kv_of('reports/impl/pt-pwr/summary.txt')
+    rows.append(('Power (PrimeTime PX)', '%s W (%s, workload %s)' % (
+        pw['total_power_W'], pw['mode'], tex(pw['workload'])) if pw else None))
+    body = '\n'.join('%s & %s \\\\' % (k, v if v else r'\pending{not run}') for k, v in rows)
+    write('implementation.tex', r'\begin{tabular}{@{}lp{0.62\linewidth}@{}}\toprule' '\n'
+          r'Stage (\code{soc\_top}) & Result \\ \midrule' '\n' + body + '\n' r'\bottomrule\end{tabular}' '\n')
+    return sum(1 for _, v in rows if v)
 
 
 def main():
@@ -139,6 +175,7 @@ def main():
     ppass, ptot = program_table(sim)
     speedup_table(sim)
     nsyn = synth_table()
+    nimpl = impl_table()
     r = random_stats(sim)
     simname = {'vcs': 'Synopsys VCS', 'iverilog': 'Icarus Verilog'}[sim]
     macros = [r'\newcommand{\SimTool}{%s}' % simname,
@@ -153,8 +190,9 @@ def main():
         macros += [r'\newcommand{\RandPass}{\pending{run make random}}',
                    r'\newcommand{\RandCommits}{\pending{}}', r'\newcommand{\RandFaults}{\pending{}}']
     write('macros.tex', '\n'.join(macros) + '\n')
-    print('gen_report_tables: sim=%s unit %d/%d, programs %d/%d, random %s, synthesis rows %d -> %s'
-          % (sim, upass, utot, ppass, ptot, '%d/%d' % r[:2] if r else 'none', nsyn, OUT))
+    print('gen_report_tables: sim=%s unit %d/%d, programs %d/%d, random %s, synthesis rows %d, '
+          'implementation stages %d/6 -> %s'
+          % (sim, upass, utot, ppass, ptot, '%d/%d' % r[:2] if r else 'none', nsyn, nimpl, OUT))
 
 
 if __name__ == '__main__':

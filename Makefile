@@ -15,11 +15,24 @@
 #   make sw                        rebuild tests/*/{imem,dmem}.hex (needs RISC-V GCC)
 #   make vectors                   regenerate decoder/accelerator vector files
 #
-# Lint / synthesis
+# Lint
 #   make lint                      Verilator -Wall on every RTL module
-#   make syn DESIGN=rv32i_core [CLK_NS=10]   Synopsys Design Compiler
-#   make syn_all                   rv32i_core, acc_top, soc_top
-#   make clean
+#
+# ASIC implementation flow (UAH lab convention; needs the Synopsys tools:
+#   source /apps/synopsys2023/synopsys2023.bashrc)
+#   make syn  [DESIGN=soc_top] [CLK_NS=10]  1 Design Compiler   -> build/dc-syn/<design>
+#   make fm   [DESIGN=soc_top]              2 Formality (RTL vs netlist)
+#   make gls_syn                            3 post-synthesis gate-level simulation
+#   make par                                4 IC Compiler place & route -> build/icc-par
+#   make gls_par                            5 post-P&R gate-level simulation
+#   make power [POWER_TEST=fw_acc]          6 PrimeTime PX power      -> build/pt-pwr
+#   make impl_all                           steps 1-6 in order for soc_top
+#   make syn_all                            synthesize soc_top, rv32i_core, acc_top
+#   make sweep DESIGN=soc_top PERIODS="12 10 8 6"   clock-period sweep
+#   Results are copied to reports/impl/ (kept in git; used by the report).
+#
+#   make clean                     simulation builds only
+#   make clean_impl                implementation work directories (build/dc-syn, ...)
 # =====================================================================
 
 SIM      ?= vcs
@@ -70,7 +83,8 @@ TBSRC = $(or $(TBSRC_$(TB)),tb/$(TB).sv)
 TOP   = $(or $(TOP_$(TB)),$(TB))
 DEFS  = $(DEFS_$(TB)) $(if $(filter 1,$(WAVES)),DUMP_VCD) $(if $(filter tb_soc,$(TB)),RF_RESET_VAL=$(RF_RESET))
 SRCS  = $(PKG) $(RTL_$(TB)) $(TBSRC)
-BUILD = build/$(SIM)/$(TB)$(if $(filter 0,$(RF_RESET)),_rf0)
+SIMDIR = $(if $(filter vcs,$(SIM)),vcs-src,$(SIM))
+BUILD = build/$(SIMDIR)/$(TB)$(if $(filter 0,$(RF_RESET)),_rf0)
 LOG   = reports/sim/$(TB).$(SIM).log
 
 ifeq ($(SIM),vcs)
@@ -91,7 +105,8 @@ else
   $(error Unknown SIM=$(SIM); use vcs or iverilog)
 endif
 
-.PHONY: compile sim unit prog programs random all_tests sw vectors lint syn syn_all clean
+.PHONY: compile sim unit prog programs random all_tests sw vectors lint syn syn_all fm gls_syn par gls_par \
+        power impl_all sweep clean clean_impl
 
 # ---------------------------------------------------------------------
 # Simulation
@@ -115,7 +130,7 @@ CAUSE  ?= 11
 prog:
 	@$(MAKE) --no-print-directory compile TB=tb_soc > /dev/null
 	@mkdir -p reports/sim/programs
-	@cd build/$(SIM)/tb_soc$(if $(filter 0,$(RF_RESET)),_rf0) && \
+	@cd build/$(SIMDIR)/tb_soc$(if $(filter 0,$(RF_RESET)),_rf0) && \
 	  $(if $(filter vcs,$(SIM)),./simv,vvp -n sim.vvp) \
 	  +imem=$(CURDIR)/tests/$(TEST)/imem.hex +dmem=$(CURDIR)/tests/$(TEST)/dmem.hex \
 	  +expect_status=$(STATUS) +expect_cause=$(CAUSE) \
@@ -152,18 +167,85 @@ lint:
 	    && echo "lint clean: $$m" || exit 1; \
 	done
 
-DESIGN ?= rv32i_core
-CLK_NS ?= 10.0
+# ---------------------------------------------------------------------
+# ASIC implementation flow (DC -> Formality -> GLS -> ICC -> GLS -> PT)
+# ---------------------------------------------------------------------
+DESIGN     ?= soc_top
+CLK_NS     ?= 10.0
+POWER_TEST ?= fw_acc
+PERIODS    ?= 12 10 8 7 6
+TOOLENV     = PROJ_ROOT=$(CURDIR) DESIGN=$(DESIGN)
+SCR         = $(CURDIR)/syn/scripts
+# show the tool's one-line summary and any errors; if the tool wrote no
+# SUMMARY line, it failed: show the end of its log
+define show
+	@if grep -q "SUMMARY:" $(1); then grep -E "^(Error|ERROR)|SUMMARY:" $(1) | head -20; \
+	 else echo "FAILED: no SUMMARY line in $(1); last lines:"; tail -15 $(1); exit 1; fi
+endef
+# fail early with a helpful message if a Synopsys tool is not on PATH
+define need
+	@command -v $(1) > /dev/null || { echo "$(1) not found: run  source /apps/synopsys2023/synopsys2023.bashrc"; exit 1; }
+endef
+
 syn:
-	@mkdir -p syn/work/$(DESIGN)
-	cd syn/work/$(DESIGN) && DESIGN=$(DESIGN) CLK_NS=$(CLK_NS) \
-	  dc_shell -f ../../scripts/dc_synth.tcl | tee dc_shell.log
+	$(call need,dc_shell)
+	@mkdir -p build/dc-syn/$(DESIGN) reports/impl/dc-syn/$(DESIGN)
+	@echo "dc_shell: $(DESIGN) at $(CLK_NS) ns (log: build/dc-syn/$(DESIGN)/dc.log)"
+	cd build/dc-syn/$(DESIGN) && $(TOOLENV) CLK_NS=$(CLK_NS) dc_shell -f $(SCR)/run-dc.tcl > dc.log 2>&1 || true
+	$(call show,build/dc-syn/$(DESIGN)/dc.log)
+	@cp -r build/dc-syn/$(DESIGN)/reports build/dc-syn/$(DESIGN)/summary.txt reports/impl/dc-syn/$(DESIGN)/ 2>/dev/null || true
 
 syn_all:
+	$(MAKE) syn DESIGN=soc_top
 	$(MAKE) syn DESIGN=rv32i_core
 	$(MAKE) syn DESIGN=acc_top
+
+fm:
+	$(call need,fm_shell)
+	@test -f build/dc-syn/$(DESIGN)/output/$(DESIGN)_syn.ddc || { echo "run make syn DESIGN=$(DESIGN) first"; exit 1; }
+	cd build/dc-syn/$(DESIGN) && $(TOOLENV) fm_shell -f $(SCR)/run-fm.tcl > fm.log 2>&1 || true
+	$(call show,build/dc-syn/$(DESIGN)/fm.log)
+	@cp build/dc-syn/$(DESIGN)/fm_summary.txt build/dc-syn/$(DESIGN)/reports/$(DESIGN)_formality.rpt \
+	    reports/impl/dc-syn/$(DESIGN)/ 2>/dev/null || true
+
+gls_syn:
+	scripts/run_gls.sh syn
+
+par:
+	$(call need,icc_shell)
+	@test -f build/dc-syn/soc_top/output/soc_top_syn.ddc || { echo "run make syn first"; exit 1; }
+	@mkdir -p build/icc-par reports/impl/icc-par
+	@echo "icc_shell: place & route soc_top (log: build/icc-par/icc.log; this takes a while)"
+	cd build/icc-par && PROJ_ROOT=$(CURDIR) icc_shell -shared_license -f $(SCR)/run-icc.tcl > icc.log 2>&1 || true
+	$(call show,build/icc-par/icc.log)
+	@cp -r build/icc-par/reports build/icc-par/summary.txt reports/impl/icc-par/ 2>/dev/null || true
+
+gls_par:
+	scripts/run_gls.sh par
+
+power:
+	$(call need,pt_shell)
+	scripts/run_gls.sh par $(POWER_TEST)
+	cd build/vcs-post-par && vcd2saif -input soc.vcd -output soc.saif > vcd2saif.log 2>&1
+	@mkdir -p build/pt-pwr reports/impl/pt-pwr
+	cd build/pt-pwr && PROJ_ROOT=$(CURDIR) POWER_TEST=$(POWER_TEST) pt_shell -f $(SCR)/run-pt.tcl > pt.log 2>&1 || true
+	$(call show,build/pt-pwr/pt.log)
+	@cp -r build/pt-pwr/reports build/pt-pwr/summary.txt reports/impl/pt-pwr/ 2>/dev/null || true
+
+impl_all:
 	$(MAKE) syn DESIGN=soc_top
+	$(MAKE) fm DESIGN=soc_top
+	$(MAKE) gls_syn
+	$(MAKE) par
+	$(MAKE) gls_par
+	$(MAKE) power
+
+sweep:
+	syn/scripts/dc_sweep.sh $(DESIGN) "$(PERIODS)"
 
 clean:
-	rm -rf build build_*.out reports/sim/*.log reports/sim/programs reports/sim/random \
-	       tests/random *.vcd ucli.key csrc simv* syn/work
+	rm -rf build/vcs-src build/iverilog build/vcs build_*.out reports/sim/*.log \
+	       reports/sim/programs reports/sim/random tests/random *.vcd ucli.key csrc simv*
+
+clean_impl:
+	rm -rf build/dc-syn build/icc-par build/vcs-post-syn build/vcs-post-par build/pt-pwr

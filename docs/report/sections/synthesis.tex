@@ -1,6 +1,14 @@
-\section{Synthesis and Timing}
-% Library, constraints, memory budgets (see syn/work/<design>/reports/budget.rpt).
+\section{ASIC Implementation}
+% Flow: DC synthesis -> Formality -> post-synthesis gate-level simulation ->
+% IC Compiler place & route -> post-P&R gate-level simulation -> PrimeTime PX.
+% Library: SAED90 (corner in the table). Memory budgets: see
+% reports/impl/dc-syn/<design>/reports/<design>_budget.rpt.
 \begin{table}[H]\centering\small
-\caption{Design Compiler results (SAED90). Clock periods are conditional on the memory budgets.}
+\caption{Design Compiler results. Clock periods are conditional on the memory budgets.}
 \input{generated/synthesis}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Implementation flow for \code{soc\_top}.}
+\input{generated/implementation}
 \end{table}

@@ -13,7 +13,14 @@
 //                            scripts/compare_trace.py)
 //   +quiet                   suppress CONSOLE output (VALUE lines are always logged)
 //
-// Built-in invariant checks (every cycle):
+// Gate-level mode (+define+GATE_SIM, used by scripts/run_gls.sh): the DUT is
+// a synthesized or placed-and-routed netlist, so no internal RTL names
+// exist. Only port-level checks run (halt cause, TEST_STATUS, no stores and
+// frozen imem_addr after halt); +trace is ignored. With +define+DUMP_VCD the
+// switching activity of tb_soc.dut is written to +vcd=<file> (default
+// soc.vcd) for PrimeTime power analysis.
+//
+// Built-in invariant checks in RTL mode (every cycle):
 //   * PC is word aligned
 //   * dmem byte enables are nonzero exactly when a store is issued
 //   * once halted: no RF write, no store, PC frozen, fault info frozen
@@ -43,7 +50,11 @@ module tb_soc;
   logic [31:0] status_q;
   logic        status_set, quiet;
 
+`ifdef GATE_SIM
+  soc_top dut (                      // netlist: parameters already applied
+`else
   soc_top #(.RF_RESET(1'(`RF_RESET_VAL))) dut (
+`endif
     .clk, .rst_n, .imem_addr, .imem_rdata,
     .ext_addr, .ext_wdata, .ext_be, .dmem_we, .dmem_rdata, .test_we, .test_rdata,
     .halted, .fault_cause, .fault_pc, .fault_tval
@@ -60,6 +71,7 @@ module tb_soc;
   int unsigned exp_cause, max_cycles;
   logic [31:0] exp_status;
   string       trace_file;
+  string       vcd_file;
   int          trace_fd;
   bit          do_trace;
 
@@ -70,6 +82,23 @@ module tb_soc;
   logic [31:0] halt_pc_snapshot;
   logic [31:0] m;
 
+`ifdef GATE_SIM
+  // Port-level monitor for netlists
+  logic halted_seen = 1'b0;
+  always @(negedge clk) begin
+    if (rst_n) begin
+      cycles++;
+      if (halted) begin
+        if (!halted_seen) begin
+          halted_seen = 1'b1;
+          halt_pc_snapshot = imem_addr;
+        end
+        check32("halted: no store (dmem_we|test_we)", {31'd0, dmem_we | test_we}, 32'd0);
+        check32("halted: imem_addr frozen", imem_addr, halt_pc_snapshot);
+      end
+    end
+  end
+`else
   always @(negedge clk) begin
     if (rst_n && dut.rst_sync_q) begin
       cycles++;
@@ -101,6 +130,7 @@ module tb_soc;
 
   // Latch the PC at halt (for the frozen-PC invariant)
   always @(posedge halted) halt_pc_snapshot = dut.u_core.pc_q;
+`endif
 
   // ---------------- main ----------------
   initial begin
@@ -111,6 +141,10 @@ module tb_soc;
     if (!$value$plusargs("max_cycles=%d", max_cycles))    max_cycles = 2_000_000;
     quiet    = $test$plusargs("quiet");
     do_trace = $value$plusargs("trace=%s", trace_file);
+`ifdef GATE_SIM
+    if (do_trace) $display("NOTE: +trace ignored in gate-level mode");
+    do_trace = 1'b0;
+`endif
     if (do_trace) begin
       trace_fd = $fopen(trace_file, "w");
       if (trace_fd == 0) begin
@@ -119,7 +153,12 @@ module tb_soc;
       end
     end
 `ifdef DUMP_VCD
+ `ifdef GATE_SIM
+    if (!$value$plusargs("vcd=%s", vcd_file)) vcd_file = "soc.vcd";
+    $dumpfile(vcd_file); $dumpvars(0, tb_soc.dut);
+ `else
     $dumpfile("tb_soc.vcd"); $dumpvars(0, tb_soc);
+ `endif
 `endif
     cycles = 0; retired = 0;
     rst_n = 1'b0;
@@ -136,10 +175,12 @@ module tb_soc;
         $fwrite(trace_fd, "HALT cause=%0d pc=%08x tval=%08x\n", fault_cause, fault_pc, fault_tval);
       // Final architectural state: exposes writes by a faulting instruction,
       // which never appear as a commit line.
+`ifndef GATE_SIM
       for (int r = 1; r < 32; r++)
         $fwrite(trace_fd, "FINAL x%0d=%08x\n", r, dut.u_core.u_regfile.regs_q[r]);
       for (int w = 0; w < 1024; w++)
         $fwrite(trace_fd, "FINAL dmem[%08x]=%08x\n", 32'h0001_0000 + 4*w, u_dmem.mem[w]);
+`endif
       $fclose(trace_fd);
     end
 

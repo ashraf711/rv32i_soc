@@ -13,7 +13,7 @@ model, plus a Synopsys VCS / Design Compiler flow.
 | Test programs (assembly + C) and pre-built images | `sw/`, `tests/` |
 | Python reference models and generators | `model/` |
 | Regression, trace comparison and coverage scripts | `scripts/` |
-| Design Compiler scripts | `syn/scripts/` |
+| ASIC flow scripts (DC, Formality, ICC, PrimeTime) | `syn/scripts/`, results in `reports/impl/` |
 
 ---
 
@@ -36,20 +36,28 @@ model, plus a Synopsys VCS / Design Compiler flow.
 ## 1. Quick start (Synopsys)
 
 ```sh
+source /apps/synopsys2023/synopsys2023.bashrc     # UAH lab setup (put it in ~/.bashrc)
 unzip rv32i_soc.zip && cd rv32i_soc
 
-# --- Simulation with VCS (default simulator) ---
+# --- RTL verification with VCS (default simulator) ---
 make unit                 # 9 module-level unit tests
 make programs             # 36 programs on the SoC + trace comparison vs. the ISS
 make random NRAND=20      # 20 constrained-random programs vs. the ISS
 scripts/run_all.sh        # all of the above -> reports/summary_vcs.txt
 
-# --- Synthesis with Design Compiler ---
-export SAED90_DB=/path/to/SAED90nm/.../saed90nm_typ.db    # your library
-make syn DESIGN=rv32i_core CLK_NS=10
-make syn DESIGN=acc_top    CLK_NS=10
-make syn DESIGN=soc_top    CLK_NS=10
-syn/scripts/dc_sweep.sh soc_top "12 10 8 7 6"             # find the achievable clock
+# --- ASIC flow, same steps as the lab tutorials (section 6) ---
+make syn                  # 1 Design Compiler, soc_top at 10 ns
+make fm                   # 2 Formality: RTL == netlist
+make gls_syn              # 3 post-synthesis gate-level simulation (all 36 programs)
+make par                  # 4 IC Compiler placement & routing
+make gls_par              # 5 post-P&R gate-level simulation
+make power                # 6 PrimeTime PX power from fw_acc switching activity
+#   or all six:  make impl_all
+make syn_all              # also synthesize rv32i_core and acc_top
+make sweep PERIODS="12 10 8 7 6"   # achievable clock period
+
+# --- report ---
+make -C docs/report       # tables generated from reports/ -> docs/report/report.pdf
 ```
 
 What you need:
@@ -57,7 +65,7 @@ What you need:
 | Tool | Needed for | Status |
 |---|---|---|
 | Synopsys VCS (SystemVerilog) | all simulation | yours |
-| Synopsys Design Compiler + SAED90 `.db` | synthesis | yours |
+| Synopsys DC, Formality, IC Compiler, PrimeTime + SAED90 EDK | ASIC flow | on blackhawk (`/apps/synopsys2023`, `/apps/designlib/SAED90_EDK`) |
 | Python 3 with NumPy | trace comparison, vector generation | standard |
 | RISC-V GNU toolchain (`riscv64-unknown-elf-gcc`, rv32i multilib) | only for **rebuilding** programs | optional: images are pre-built in `tests/` |
 | Icarus Verilog ≥ 12, Verilator ≥ 5 | free pre-check (`SIM=iverilog`), lint | optional |
@@ -221,7 +229,8 @@ rv32i_soc/
 │   ├── programs.txt         program list: name, expected TEST_STATUS, expected cause, ISS?
 │   ├── <program>/           pre-built imem.hex, dmem.hex, prog.elf, prog.dis
 │   └── vectors/             decoder_vectors.hex, acc_vectors.hex
-├── syn/scripts/             dc_synth.tcl, dc_sweep.sh
+├── syn/scripts/             common.tcl (library paths), run-dc.tcl, run-fm.tcl, run-icc.tcl,
+│                           run-pt.tcl, dc_sweep.sh
 ├── docs/report/            LaTeX report; tables generated from logs (make -C docs/report)
 ├── CLAUDE.md, .claude/      Claude Code project memory, skills (/regress /synth /report
 │                           /new-feature), rtl-reviewer subagent, permission rules
@@ -349,21 +358,21 @@ failure.
 
 ### 5.2 What the VCS commands look like
 
-The Makefile compiles each testbench once into `build/vcs/<tb>/simv`, then
+The Makefile compiles each testbench once into `build/vcs-src/<tb>/simv`, then
 runs it from that directory:
 
 ```sh
 vcs -full64 -sverilog -timescale=1ns/1ps +incdir+tb -debug_access+all \
-    -top tb_soc -Mdir=build/vcs/tb_soc/csrc -o build/vcs/tb_soc/simv -l .../compile.log \
+    -top tb_soc -Mdir=build/vcs-src/tb_soc/csrc -o build/vcs-src/tb_soc/simv -l .../compile.log \
     rtl/rv32i_pkg.sv rtl/...sv tb/sim_imem.sv tb/sim_dmem.sv tb/sim_test_dev.sv tb/tb_soc.sv
-cd build/vcs/tb_soc && ./simv +imem=$PWD/../../../tests/isa_alu/imem.hex \
+cd build/vcs-src/tb_soc && ./simv +imem=$PWD/../../../tests/isa_alu/imem.hex \
     +dmem=.../dmem.hex +expect_status=1 +expect_cause=11 +trace=.../isa_alu.rtl.trace
 ```
 
 ### 5.3 Waveforms
 
 Add `WAVES=1` to write a VCD file in the build directory. For example,
-`make sim TB=tb_acc WAVES=1 SIM=vcs` creates `build/vcs/tb_acc/tb_acc.vcd`.
+`make sim TB=tb_acc WAVES=1 SIM=vcs` creates `build/vcs-src/tb_acc/tb_acc.vcd`.
 Open it in GTKWave, or convert it for DVE with `vcd2vpd tb_acc.vcd tb_acc.vpd`.
 Because the build uses `-debug_access+all`, you can also run
 `./simv -gui` in the build directory for interactive DVE/Verdi debugging.
@@ -384,35 +393,54 @@ and `tb_soc.dut.u_acc.{busy_q, done_q, err_q, k_q, a_q, b_q, c}`.
 
 ---
 
-## 6. Synthesis with Design Compiler
+## 6. ASIC implementation flow (UAH lab convention)
 
-### 6.1 Running
+The flow follows the CPE 427/527 tutorials (DC, GCD "VLSI Hello World", ICC,
+Lab 4): the same tools, SAED90 EDK paths, `build/` directory layout and,
+where possible, the same commands. All library paths live in
+`syn/scripts/common.tcl`. The defaults are blackhawk's
+`/apps/designlib/SAED90_EDK/SAED_EDK90nm` and the **max** (slow) corner, as in the
+GCD flow. Override them with `SAED90_EDK=...` or `LIB_CORNER=typ`.
 
-```sh
-export SAED90_DB=/your/path/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_typ.db
-make syn DESIGN=rv32i_core CLK_NS=10       # runs in syn/work/rv32i_core/
-make syn_all                               # core, accelerator, SoC
-syn/scripts/dc_sweep.sh rv32i_core "12 10 8 7 6 5"   # period sweep table
-```
+> These scripts have not been run with the Synopsys tools yet. Their Tcl was
+> executed against stubbed tool commands here, so syntax and control flow are
+> checked, but the first real run on blackhawk is the actual test. Run the
+> steps one at a time the first time.
 
-Optional environment variables: `T_IMEM_NS`, `T_DMEM_NS` (memory access budgets,
-default 1.5 ns each); `DRIVE_CELL`/`DRIVE_PIN`/`LOAD_CELL_PIN` (defaults
-`INVX1`/`ZN`/`INVX1/INP`; change them if your SAED90 version uses other names);
-`COMPILE=plain` (if DC Ultra is not licensed); `RF_RESET=0` (area study).
+### 6.1 Steps
 
-Outputs in `syn/work/<DESIGN>/`:
+| # | Command | Tool and script | Work directory | Key outputs |
+|---|---|---|---|---|
+| 1 | `make syn [DESIGN=soc_top] [CLK_NS=10]` | `dc_shell -f syn/scripts/run-dc.tcl` | `build/dc-syn/<design>/` | `output/<d>_syn.{ddc,sv,sdc,sdf,svf}`, `reports/<d>_{timing,area,power,qor,...}.rpt`, `summary.txt` |
+| 2 | `make fm` | `fm_shell -f run-fm.tcl` (uses the `.svf`) | `build/dc-syn/soc_top/` | `reports/soc_top_formality.rpt`, `fm_summary.txt` |
+| 3 | `make gls_syn` | VCS + `saed90nm.v` + netlist + `tb_soc` (`+define+GATE_SIM`) | `build/vcs-post-syn/` | per-program logs, `summary.txt` |
+| 4 | `make par` | `icc_shell -shared_license -f run-icc.tcl` | `build/icc-par/` | `output/soc_top_par.{v,sdc,sbpf.max}`, `reports/*.rpt`, `summary.txt` |
+| 5 | `make gls_par` | as step 3 with the routed netlist | `build/vcs-post-par/` | per-program logs, `summary.txt` |
+| 6 | `make power [POWER_TEST=fw_acc]` | gate-level run with VCD, `vcd2saif`, `pt_shell -f run-pt.tcl` | `build/pt-pwr/` | `reports/soc_top_pwr_average.rpt`, `summary.txt` |
 
-| File | Content |
-|---|---|
-| `summary.txt` | one line: period, WNS, met?, cell area, flops, latches, budgets, worst path |
-| `reports/qor.rpt`, `area.rpt`, `reference.rpt` | QoR, hierarchical area, cell usage |
-| `reports/timing_max.rpt`, `timing_min.rpt` | 10 worst setup paths (pins, nets, transitions), hold |
-| `reports/constraints.rpt` | all violators |
-| `reports/power.rpt` | vectorless estimate (see §10) |
-| `reports/latches.rpt` | must report 0 latches |
-| `reports/check_design*.rpt`, `check_timing.rpt` | design and constraint sanity |
-| `reports/budget.rpt` | the memory budgets the result depends on |
-| `netlist/<DESIGN>.{v,ddc,sdc,sdf}` | gate-level netlist and constraints |
+Each step prints the tool's one-line `SUMMARY:` (or the end of the log if it
+failed). Its reports and summary are copied to `reports/impl/`, which is
+tracked in git and read by `scripts/gen_report_tables.py`. Run long steps
+(especially `make par`) inside `tmux`. `make clean_impl` deletes the work
+directories.
+
+**Gate-level simulation.** `tb_soc` compiled with `+define+GATE_SIM` uses only
+the SoC ports: halt cause, `TEST_STATUS`, and no stores with a frozen PC after
+the halt. A synthesized netlist has no internal RTL names, so the commit trace
+is RTL-only. As in the tutorials, there is no SDF back-annotation (zero-delay
+cell models). If timing-check violations from the cell models produce X values,
+rerun with `GLS_OPTS=+notimingcheck scripts/run_gls.sh syn`.
+
+**Power.** `make power` runs `POWER_TEST` (default `fw_acc`: accelerator
+regression plus the software baseline, about 18.5k cycles) on the routed
+netlist, dumps a VCD of `tb_soc.dut`, converts it with `vcd2saif`, and runs
+PrimeTime PX in averaged mode with the routed parasitics, exactly as in the GCD
+tutorial. `PT_TIME_BASED=1 make power` adds the time-based analysis.
+
+Other environment options: `T_IMEM_NS`, `T_DMEM_NS` (memory budgets, default
+1.5 ns), `COMPILE=ultra` (`compile_ultra` in place of the lab's
+`compile -map_effort medium -area_effort medium`), `RF_RESET=0` (area study),
+`CORE_UTIL` (ICC, default 0.6).
 
 ### 6.2 Constraint methodology (why the single-cycle path needs budgets)
 
@@ -442,11 +470,16 @@ the address decoder, accelerator read mux and fault logic.
 
 1. **Core vs accelerator area:** `make syn DESIGN=rv32i_core` vs `DESIGN=acc_top`
    (MAC-array overhead; four 8×8 multipliers and four 32-bit accumulators).
-2. **Achievable clock:** `dc_sweep.sh soc_top`, and the same sweep with
-   `T_IMEM_NS=T_DMEM_NS=1.0` and `2.0` to show how much the memory budget dominates.
-3. **Register-file reset:** `RF_RESET=1` vs `RF_RESET=0` (992 flops with and
-   without asynchronous reset).
-4. **Accelerator speedup:** from simulation (§8.3), with area cost from item 1.
+2. **Achievable clock:** `make sweep DESIGN=soc_top`, and the same sweep with
+   `T_IMEM_NS=1.0 T_DMEM_NS=1.0` and `2.0` to show how much the memory budget
+   dominates. The table is written to `reports/impl/sweep_soc_top.txt`.
+3. **Register-file reset:** `make syn DESIGN=rv32i_core` vs
+   `RF_RESET=0 make syn DESIGN=rv32i_core` (992 flops with and without
+   asynchronous reset; copy the first summary before running the second).
+4. **Synthesis vs. layout:** compare `reports/impl/dc-syn/soc_top/summary.txt`
+   (wire-load estimate) with `reports/impl/icc-par/summary.txt` (routed).
+5. **Accelerator speedup:** from simulation (§8.3), with area cost from item 1 and
+   energy per product from `make power`.
 
 ---
 
@@ -577,7 +610,7 @@ OpenROAD/LibreLane place-and-route.
 | (ii) CPU RTL: PC, decoder, imm gen, RF, ALU, load/store, control | done | `rtl/rv32i_*.sv` |
 | (iii) Self-checking CPU and MAC-PE testbenches with passing logs | done (Icarus); **VCS logs to be produced** | `reports/sim/`, run `make unit programs` with VCS |
 | (iv) 2×2 MAC datapath + controller + register interface | done (beyond preliminary: verified and integrated) | `rtl/acc_*.sv`, `tb_acc`, `acc_basic`, `fw_acc` |
-| (v) Early synthesis / timing baseline | **scripts ready; run DC** | `syn/scripts/`, §6 |
+| (v) Early synthesis / timing baseline | **scripts ready; run `make syn`** | `syn/scripts/`, §6 |
 | Submission files `rtl/ tb/ sw/ tests/ scripts/ reports/` | present | this archive |
 | Milestone PDF (waveforms, test summaries, remaining tasks) | your write-up; use §5.3, §8 and `reports/summary_vcs.txt` | — |
 
@@ -596,8 +629,10 @@ that configures the accelerator, polls DONE and checks results) already works:
 | `tb_decoder`/`tb_acc`: `loaded 0 vectors` | run from the repository root (`make sim …`), or `make vectors` |
 | `sim_imem: WARNING no +imem` | use `make prog TEST=…`, or pass `+imem=<absolute path>` |
 | Program test `halt cause` mismatch | check `tests/<name>/prog.dis` at `fault_pc`; compare with `reports/sim/programs/<name>.iss.trace` |
-| DC: `ERROR: set SAED90_DB` | export the full path of the `.db` file |
-| DC: `set_driving_cell failed` | your library uses different cell/pin names: set `DRIVE_CELL`, `DRIVE_PIN`, `LOAD_CELL_PIN` |
-| DC: `compile_ultra unavailable` | the script falls back to `compile`; or set `COMPILE=plain` |
-| DC reports latches > 0 | should not happen (Verilator reports no latches); send `reports/latches.rpt` |
+| `dc_shell not found` (or `fm_shell`, `icc_shell`, `pt_shell`) | `source /apps/synopsys2023/synopsys2023.bashrc` |
+| `ERROR: library .../saed90nm_max.db not found` | set `SAED90_EDK` to your `SAED_EDK90nm` directory |
+| A step prints `FAILED: no SUMMARY line` | read the log it names (`build/<stage>/*.log`); send the first `Error:` lines |
+| ICC: `write_verilog` netlist contains filler cells and VCS can't find `SHFILL2` | the script tries `-no_physical_only_cells`/`-no_core_filler_cells`; remove `SHFILL*` instances or tell me your ICC version |
+| Gate-level run gives X values / timing-check violations | `GLS_OPTS=+notimingcheck scripts/run_gls.sh syn` |
+| DC reports latches > 0 | should not happen (Verilator reports no latches); send `reports/impl/dc-syn/<design>/reports/<design>_latches.rpt` |
 | `make sw` fails: `cannot find -lgcc` | the toolchain lacks the rv32i/ilp32 multilib; use the pre-built images or a `riscv32-unknown-elf` toolchain |

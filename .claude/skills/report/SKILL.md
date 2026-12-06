@@ -7,7 +7,7 @@ argument-hint: "[section to update, e.g. verification | synthesis | milestone1]"
 Update the report. Focus: $ARGUMENTS
 
 1. Regenerate data tables: `python3 scripts/gen_report_tables.py`
-   (writes docs/report/generated/*.tex from reports/ and syn/work/).
+   (writes docs/report/generated/*.tex from reports/ and reports/impl/).
 2. Edit only the prose in `docs/report/sections/*.tex`. Every quantitative
    claim must come from a generated table or a log file; cite the log path in a
    comment next to it. If data is missing (e.g. DC not run yet), write

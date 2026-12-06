@@ -1,4 +1,4 @@
-Random regression  sim=iverilog  count=40  first_seed=1  2026-11-30T18:55:06-06:00
+Random regression  sim=iverilog  count=40  first_seed=1  2026-12-06T13:52:33-06:00
 PASS  seed 1      trace rand_1 (575 commits + final x1-x31/DMEM identical, HALT cause=11 pc=00000afc tval=00000000)
 PASS  seed 2      trace rand_2 (567 commits + final x1-x31/DMEM identical, HALT cause=11 pc=00000afc tval=00000000)
 PASS  seed 3      trace rand_3 (553 commits + final x1-x31/DMEM identical, HALT cause=11 pc=00000afc tval=00000000)

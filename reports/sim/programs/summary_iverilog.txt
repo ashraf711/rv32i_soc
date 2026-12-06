@@ -1,4 +1,4 @@
-Program regression  sim=iverilog  rf_reset=1  2026-11-30T18:55:01-06:00
+Program regression  sim=iverilog  rf_reset=1  2026-12-06T13:52:28-06:00
 PASS  isa_alu                    tb_soc (380 checks, seed 1) | trace isa_alu (183 commits + final x1-x31/DMEM identical, HALT cause=11 pc=000002e4 tval=00000000)
 PASS  isa_branch                 tb_soc (184 checks, seed 1) | trace isa_branch (85 commits + final x1-x31/DMEM identical, HALT cause=11 pc=00000110 tval=00000000)
 PASS  isa_jump                   tb_soc (122 checks, seed 1) | trace isa_jump (54 commits + final x1-x31/DMEM identical, HALT cause=11 pc=000000d8 tval=00000000)
