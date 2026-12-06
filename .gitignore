@@ -21,3 +21,4 @@ CLAUDE.local.md
 docs/report/build.log
 docs/report/report.pdf
 docs/report/*.aux
+docs/report/*.log
