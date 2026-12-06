@@ -1,0 +1,16 @@
+\section{Verification}
+Verification uses three layers: self-checking unit testbenches, program-level
+tests whose commit traces are compared with a Python instruction-set simulator,
+and constrained-random programs.
+
+\begin{table}[H]\centering\small
+\caption{Unit-level testbenches (\SimTool{}).}\input{generated/unit_tests}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Program-level tests on the SoC: \ProgPass{} passed.}\input{generated/programs}
+\end{table}
+
+Constrained-random programs: \RandPass{} passed, \RandCommits{} committed
+instructions compared with the reference model, \RandFaults{} of them ending in
+an injected fault.

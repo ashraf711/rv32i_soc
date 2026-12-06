@@ -1,0 +1,35 @@
+% =====================================================================
+%  Project report: RV32I SoC with a 2x2 INT8 MAC accelerator
+%  Build: make            (pdflatex x2; tables come from ../../scripts/gen_report_tables.py)
+%  Numbers: only via generated/*.tex -- never typed by hand.
+% =====================================================================
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype,amsmath,booktabs,graphicx,xcolor,float}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\code}[1]{\texttt{#1}}
+% Visible placeholder for data that does not exist yet
+\newcommand{\pending}[1]{\textcolor{orange!80!black}{\textbf{[pending: #1]}}}
+\input{generated/macros}
+
+\title{Design, Verification, and ASIC-Oriented Evaluation of a\\
+       32-bit RISC-V Processor with a Matrix-Multiplication Accelerator}
+\author{\textit{Your Name} \\ VLSI Course Project}
+\date{\today}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/architecture}
+\input{sections/verification}
+\input{sections/results}
+\input{sections/synthesis}
+\input{sections/status}
+
+\end{document}

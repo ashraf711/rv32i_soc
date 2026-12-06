@@ -11,7 +11,7 @@
 //   +trace=<file>            write the commit trace (format shared with
 //                            model/rv32i_iss.py; compared by
 //                            scripts/compare_trace.py)
-//   +quiet                   suppress CONSOLE/VALUE output
+//   +quiet                   suppress CONSOLE output (VALUE lines are always logged)
 //
 // Built-in invariant checks (every cycle):
 //   * PC is word aligned

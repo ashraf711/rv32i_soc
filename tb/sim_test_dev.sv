@@ -18,7 +18,7 @@ module sim_test_dev (
   output logic [31:0] rdata,
   output logic [31:0] status_q,     // last nonzero TEST_STATUS write
   output logic        status_set,   // 1 once TEST_STATUS has been written
-  input  logic        quiet         // suppress CONSOLE/VALUE printing
+  input  logic        quiet         // suppress CONSOLE printing (VALUE is always logged)
 );
   logic [31:0] cycle_q;
   logic [31:0] masked;
@@ -48,7 +48,7 @@ module sim_test_dev (
                    status_set <= 1'b1;
                  end
           6'h02: if (be[0] && !quiet) $write("%c", wdata[7:0]);
-          6'h03: if (!quiet) $display("VALUE: 0x%08h (%0d)", masked, $signed(masked));
+          6'h03: $display("VALUE: 0x%08h (%0d)", masked, $signed(masked));  // always logged: measurements
           default: ;
         endcase
       end

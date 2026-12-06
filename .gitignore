@@ -16,3 +16,8 @@ novas*
 *.aux
 *.out
 tests/*/prog.elf.map
+CLAUDE.local.md
+.claude/settings.local.json
+docs/report/build.log
+docs/report/report.pdf
+docs/report/*.aux

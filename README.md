@@ -222,6 +222,9 @@ rv32i_soc/
 │   ├── <program>/           pre-built imem.hex, dmem.hex, prog.elf, prog.dis
 │   └── vectors/             decoder_vectors.hex, acc_vectors.hex
 ├── syn/scripts/             dc_synth.tcl, dc_sweep.sh
+├── docs/report/            LaTeX report; tables generated from logs (make -C docs/report)
+├── CLAUDE.md, .claude/      Claude Code project memory, skills (/regress /synth /report
+│                           /new-feature), rtl-reviewer subagent, permission rules
 └── reports/                 simulation logs and summaries (from the run in §8)
 ```
 
