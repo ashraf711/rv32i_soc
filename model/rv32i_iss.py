@@ -1,28 +1,14 @@
 #!/usr/bin/env python3
 """
-rv32i_iss.py -- architectural reference model (instruction-set simulator)
-for the RV32I SoC, following docs/spec_isa_mmio.tex v1.1.
+rv32i_iss.py -- RV32I reference model (ISS) for the SoC, written from the spec, not the RTL.
 
-Written independently of the SystemVerilog RTL (decode is table-driven by
-mnemonic, immediates are assembled from the spec's bit-field diagrams) so
-that the two implementations can check each other.
+Accelerator and CYCLE accesses are not modelled (timing dependent): UnsupportedAccess.
+Trace format, shared with tb/tb_soc.sv:
+    <pc> <instr>[ r<n>=<val>][ st <waddr> <be> <data>]   one line per commit
+    HALT cause=<c> pc=<pc> tval=<tval>
+    FINAL x<n>=<val> / FINAL dmem[<addr>]=<val>          final state after the halt
 
-Models: 32 registers, IMEM (fetch-only), DMEM, the simulation test device
-(TEST_STATUS / CONSOLE / VALUE writes), and the precise fault/halt model
-(spec Table 3). Accesses to the accelerator window or CYCLE register are
-NOT modeled (they are timing dependent) and raise UnsupportedAccess.
-
-Commit-trace format (must match tb/tb_soc.sv exactly):
-    <pc:08x> <instr:08x>[ r<n>=<val:08x>][ st <waddr:08x> <be:x> <data:08x>]
-    HALT cause=<c> pc=<pc:08x> tval=<tval:08x>
-    FINAL x<n>=<val:08x>              (n = 1..31, after the halt)
-    FINAL dmem[<addr:08x>]=<val:08x>  (all 1024 DMEM words)
-'st' data is the store data with disabled byte lanes masked to zero and
-waddr is the word-aligned address. Register writes to x0 are not printed.
-
-Usage:
-    python3 model/rv32i_iss.py --imem imem.hex [--dmem dmem.hex]
-                               [--trace out.trace] [--max-steps N]
+Usage: python3 model/rv32i_iss.py --imem imem.hex [--dmem dmem.hex] [--trace out.trace] [--max-steps N]
 """
 import argparse
 import sys
@@ -56,9 +42,7 @@ def bits(x, hi, lo):
     return (x >> lo) & ((1 << (hi - lo + 1)) - 1)
 
 
-# --------------------------------------------------------------------------
 # Decode: returns (mnemonic, fields) or None if illegal (spec sec. 3.1)
-# --------------------------------------------------------------------------
 def imm_i(x): return sext(bits(x, 31, 20), 12)
 def imm_s(x): return sext((bits(x, 31, 25) << 5) | bits(x, 11, 7), 12)
 def imm_b(x): return sext((bits(x, 31, 31) << 12) | (bits(x, 7, 7) << 11) |
@@ -109,10 +93,7 @@ def decode(x):
     return None
 
 
-# --------------------------------------------------------------------------
-# Expected decoder control outputs, used to generate tb_decoder vectors.
-# Returns (values, care) dicts over the decoder's output names.
-# --------------------------------------------------------------------------
+# Expected decoder outputs (values, care) for the tb_decoder vectors.
 ALU = dict(add=0, sub=1, sll=2, slt=3, sltu=4, xor=5, srl=6, sra=7, or_=8,
            and_=9, pass_b=10)
 IMM = dict(I=0, S=1, B=2, U=3, J=4)
@@ -172,9 +153,7 @@ def expected_controls(x):
     return v, care
 
 
-# --------------------------------------------------------------------------
 # Hex image I/O ($readmemh format: one 32-bit word per line)
-# --------------------------------------------------------------------------
 def read_hex(path, nwords):
     words = [0] * nwords
     i = 0
@@ -192,9 +171,7 @@ def read_hex(path, nwords):
     return words
 
 
-# --------------------------------------------------------------------------
 # Simulator
-# --------------------------------------------------------------------------
 class Halt(Exception):
     def __init__(self, cause, pc, tval):
         super().__init__(cause)
@@ -216,7 +193,7 @@ class ISS:
         self.halt = None
         self.steps = 0
 
-    # ---- data memory map ----
+    # data memory map
     def _region(self, a):
         if DMEM_BASE <= a < DMEM_BASE + DMEM_BYTES: return 'dmem'
         if ACC_BASE <= a < ACC_BASE + ACC_BYTES: return 'acc'
@@ -259,7 +236,7 @@ class ISS:
             return
         raise UnsupportedAccess('store to %08x (acc not modeled)' % a)
 
-    # ---- one instruction ----
+    # one instruction
     def step(self):
         pc = self.pc
         if not (IMEM_BASE <= pc < IMEM_BASE + IMEM_BYTES):
@@ -336,7 +313,7 @@ class ISS:
             else:
                 raise AssertionError('unhandled ' + m)
 
-        # ---- commit ----
+        # commit
         line = '%08x %08x' % (pc, ins)
         if rd_val is not None and f['rd'] != 0:
             x[f['rd']] = rd_val & M32

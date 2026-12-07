@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
 """
-acc_model.py -- golden model of the 2x2 INT8 accelerator (spec v1.1 sec. 7)
-and vector/header generator.
+acc_model.py -- golden model of the 2x2 INT8 accelerator; writes test vectors.
 
   python3 model/acc_model.py --hex tests/vectors/acc_vectors.hex   # for tb_acc
   python3 model/acc_model.py --header sw/fw/acc_vectors.h -n 32    # for firmware
-
-Register packing: A = {A11, A10, A01, A00} (A00 in bits [7:0]); same for B.
-Results are signed 32-bit: C[i][j] = sum_k A[i][k] * B[k][j].
 """
 import argparse
 import os

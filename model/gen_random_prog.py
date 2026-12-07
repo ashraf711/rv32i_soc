@@ -1,20 +1,9 @@
 #!/usr/bin/env python3
 """
-gen_random_prog.py -- constrained-random RV32I program generator.
+gen_random_prog.py -- constrained-random RV32I program generator (no toolchain needed).
 
-Writes <out>/imem.hex and <out>/dmem.hex (no toolchain needed: machine code
-is produced by the encoder below, which is cross-checked against the GNU
-assembler by --selftest). The program is legal and always terminates:
-
-  * x31 holds the DMEM base and is never written; loads/stores use it with
-    random offsets aligned for their size (in-range, never faulting);
-  * branches and jumps go FORWARD by 1..4 instructions (JALR targets are
-    computed with AUIPC, sometimes with bit 0 set to test the &~1 rule);
-  * x0 appears as a destination now and then (writes must be discarded);
-  * the epilogue writes TEST_STATUS = 1 and executes ECALL.
-  * --fault appends one random fault instead of the normal epilogue.
-
-Correctness is judged by comparing the RTL commit trace with the ISS:
+Programs never fault and always end: x31 is the DMEM base, jumps only go forward, and the
+epilogue writes TEST_STATUS = 1 and runs ECALL (--fault ends with a random fault instead).
   python3 model/gen_random_prog.py --seed 7 -o tests/random/rand_7
 """
 import argparse
@@ -28,7 +17,7 @@ M32 = 0xFFFF_FFFF
 DMEM_BASE = 0x0001_0000
 
 
-# ---------------------------------------------------------------- encoder
+# encoder
 def r_type(f7, rs2, rs1, f3, rd, opc):
     return (f7 << 25) | (rs2 << 20) | (rs1 << 15) | (f3 << 12) | (rd << 7) | opc
 
@@ -91,7 +80,7 @@ def enc(m, rd=0, rs1=0, rs2=0, imm=0):
     raise ValueError(m)
 
 
-# ---------------------------------------------------------------- generator
+# generator
 class Gen:
     BASE = 31                                    # x31 = DMEM base, never written
 
@@ -206,7 +195,7 @@ def write_images(code, out, rng):
             fh.write('/* %04x: %08x */  %s\n' % (4 * i, w, t))
 
 
-# ---------------------------------------------------------------- self-test
+# self-test
 def selftest(n=3000, seed=99):
     """Encode random instructions and compare with GNU as output."""
     cross = os.environ.get('CROSS', 'riscv64-unknown-elf-')

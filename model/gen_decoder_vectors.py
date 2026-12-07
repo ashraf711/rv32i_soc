@@ -1,17 +1,8 @@
 #!/usr/bin/env python3
 """
-gen_decoder_vectors.py -- expected-value vectors for tb/tb_decoder.sv,
-produced by the independent Python reference decoder (rv32i_iss.py).
+gen_decoder_vectors.py -- expected decoder outputs for tb/tb_decoder.sv, from rv32i_iss.py.
 
-Each output line is one 96-bit hex word:  {instr[31:0], exp[31:0], care[31:0]}
-Control fields are packed LSB-first in this order (widths in brackets):
-  rf_we[1] wb_sel[2] alu_op[4] alu_a_pc[1] alu_b_imm[1] imm_sel[3]
-  is_branch[1] is_jal[1] is_jalr[1] mem_re[1] mem_we[1]
-  is_ecall[1] is_ebreak[1] illegal[1]                     (20 bits total)
-
-Corpus: every legal mnemonic with random fields, systematic near-misses
-(every funct3 x selected funct7 per opcode), special SYSTEM/FENCE words,
-and fully random 32-bit words.
+Each line is {instr, exp, care} (3 x 32 bits); control fields are packed LSB-first in CTRL_NAMES order.
 """
 import argparse
 import os
