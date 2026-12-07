@@ -1,14 +1,8 @@
 #!/usr/bin/env python3
 """
-elf2hex.py -- convert a linked RV32 ELF into imem.hex / dmem.hex
-($readmemh format, one little-endian 32-bit word per line; line n is the
-word at region base + 4n). Uses only the ELF program headers (PT_LOAD),
-so no third-party packages are needed.
+elf2hex.py -- convert a linked RV32 ELF into imem.hex / dmem.hex ($readmemh, one word per line).
 
   python3 scripts/elf2hex.py prog.elf outdir/
-
-Byte-order self-check: the first instruction word written to imem.hex is
-compared with the raw bytes at the ELF entry point decoded little-endian.
 """
 import os
 import struct

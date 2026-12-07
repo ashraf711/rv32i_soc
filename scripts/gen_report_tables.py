@@ -1,18 +1,10 @@
 #!/usr/bin/env python3
 """
-gen_report_tables.py -- turn regression logs and synthesis summaries into
-LaTeX tables for docs/report (so no number in the report is typed by hand).
+gen_report_tables.py -- turn the logs under reports/ into LaTeX tables for docs/report.
 
   python3 scripts/gen_report_tables.py [--sim vcs|iverilog]
 
-Reads (whichever exist; VCS logs are preferred over Icarus):
-  reports/sim/summary_<sim>.txt              unit tests
-  reports/sim/programs/summary_<sim>.txt     program tests (+ ISS trace compare)
-  reports/sim/random/summary_<sim>.txt       random programs
-  reports/sim/programs/fw_acc.<sim>.log      accelerator cycle measurements
-  reports/impl/dc-syn/<design>/summary.txt   Design Compiler one-line summaries
-  reports/impl/...                           Formality, gate-level sim, ICC, PrimeTime
-Writes docs/report/generated/*.tex. Missing data becomes \\pending{...}.
+Writes docs/report/generated/*.tex; missing data becomes \pending{...}.
 """
 import argparse
 import glob

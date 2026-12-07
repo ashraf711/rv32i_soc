@@ -3,18 +3,9 @@
 
   result_plots.py [--out DIR] [--index FILE] [speedup|area|power|timing|all ...]
 
-No number is typed into this script. Each value is read with a regex from the log
-or report that docs/report/RESULTS_INDEX.md cites. Every plotted value must also
-appear in RESULTS_INDEX.md. The few derived values (a sum, a difference, a ratio)
-must be listed there as **derived**, with the same digits. If any check fails, the
-script stops and draws nothing.
-
-  speedup.pdf          fw_acc software vs accelerator cycles (fw_acc.vcs.log)
-  area_breakdown.pdf   DC hierarchical cell area (soc_top_area.rpt)
-  power_breakdown.pdf  SAIF power, total and per block (soc_top_icc_pwr*.rpt)
-  timing_dc_vs_icc.pdf worst setup/hold slack, DC vs routed ICC, same clock
-
-Needs matplotlib. `make figures` runs it through `uv run --with matplotlib` by default.
+Values are read from the logs and must also appear in RESULTS_INDEX.md, else nothing is drawn.
+Outputs: speedup.pdf, area_breakdown.pdf, power_breakdown.pdf, timing_dc_vs_icc.pdf.
+Needs matplotlib (`make figures` uses uv).
 """
 import argparse
 import os
@@ -71,7 +62,7 @@ def report(name, rows):
         print(f'  {label:<34} {value:<26} {src}')
 
 
-# ----------------------------------------------------------------------------- data
+# data
 def data_speedup(ix):
     path = SRC['fw_acc']
     vals = []
@@ -82,8 +73,7 @@ def data_speedup(ix):
                 vals.append((int(m.group(1)), n))
     if len(vals) != 4:
         raise ValueError(f'speedup: expected 4 VALUE lines in fw_acc.vcs.log, found {len(vals)}')
-    # Order from the firmware console string (sw/c/fw_acc.c:99):
-    # sw(-128 case), acc(-128 case), sw(random), acc(random).
+    # Order (sw/c/fw_acc.c:99): sw(-128), acc(-128), sw(random), acc(random).
     cases = []
     for name, (sw, ln_sw), (acc, ln_acc) in (('All elements −128', vals[0], vals[1]),
                                               ('Random vector', vals[2], vals[3])):
@@ -174,7 +164,7 @@ def data_timing(ix):
     return dict(clk=clk, **vals)
 
 
-# ----------------------------------------------------------------------------- drawing
+# drawing
 def mpl():
     try:
         import matplotlib

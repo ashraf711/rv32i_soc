@@ -1,11 +1,6 @@
 #!/usr/bin/env bash
-# =====================================================================
-# run_random.sh -- constrained-random program regression.
-# Usage: SIM=vcs|iverilog scripts/run_random.sh <count> <first_seed>
-# For each seed: generate a program (every 4th one ends in a random
-# fault), get the expected TEST_STATUS / halt cause from the ISS, run it
-# on tb_soc, and compare the commit traces instruction by instruction.
-# =====================================================================
+# run_random.sh -- random programs on tb_soc, traces compared with the ISS.
+# Usage: SIM=vcs|iverilog scripts/run_random.sh <count> <first_seed>   (every 4th ends in a fault)
 set -u
 SIM=${SIM:-vcs}
 RF_RESET=${RF_RESET:-1}

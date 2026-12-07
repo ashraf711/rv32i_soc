@@ -3,9 +3,6 @@
 
   check_code_unchanged.py [--ref HEAD] [PATH ...]     (default: rtl tb model scripts syn/scripts sw Makefile)
 
-Comments are removed per file type (SV/C/asm/linker: // and /* */; Python: # and
-docstrings; Tcl, shell, Make: #). What remains is compared line by line, keeping
-indentation and collapsing other whitespace runs, and ignoring blank lines.
 Prints "code unchanged" or "CODE CHANGED" per file; exit 1 if any file changed.
 """
 import argparse
@@ -20,7 +17,7 @@ DEFAULT_PATHS = ['rtl', 'tb', 'model', 'scripts', 'syn/scripts', 'sw', 'Makefile
 PRAGMA = re.compile(r'\b(verilator|synopsys|pragma|shellcheck|noqa|pylint|type:\s*ignore)\b')
 
 
-# ---------------------------------------------------------------- strippers
+# strippers
 def strip_c(text, char_quotes=False):
     """// and /* */ comments; "..." strings kept (and '...' when char_quotes)."""
     out, i, n = [], 0, len(text)
@@ -131,7 +128,7 @@ def strip_make(text):
     return '\n'.join(out)
 
 
-# ---------------------------------------------------------------- main
+# main
 def git(*args):
     return subprocess.run(['git', *args], capture_output=True, text=True)
 

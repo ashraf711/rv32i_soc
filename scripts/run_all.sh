@@ -1,10 +1,6 @@
 #!/usr/bin/env bash
-# =====================================================================
-# run_all.sh -- complete verification run: lint (if Verilator is
-# installed), unit tests, program tests with ISS trace comparison, and a
-# random-program regression. Writes reports/summary_<sim>.txt.
-# Usage: SIM=vcs|iverilog [NRAND=20] [SEED=1] scripts/run_all.sh
-# =====================================================================
+# run_all.sh -- full verification: lint (if Verilator exists), unit, programs, random.
+# Usage: SIM=vcs|iverilog [NRAND=20] [SEED=1] scripts/run_all.sh  -> reports/summary_<sim>.txt
 set -u
 SIM=${SIM:-vcs}
 NRAND=${NRAND:-20}

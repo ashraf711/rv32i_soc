@@ -1,11 +1,7 @@
 #!/usr/bin/env bash
-# =====================================================================
 # regress.sh -- run each testbench and summarize PASS/FAIL.
 # Usage: SIM=vcs|iverilog SEED=<n> scripts/regress.sh tb_a tb_b ...
-# A test passes only if its log contains exactly one "TEST PASSED" line
-# and no "TEST FAILED" / "ERROR" / "Error" lines.
-# Exit status is nonzero if any test fails.
-# =====================================================================
+# Pass = exactly one "TEST PASSED" line and no FAILED/ERROR lines.
 set -u
 SIM=${SIM:-vcs}
 SEED=${SEED:-1}

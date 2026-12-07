@@ -34,7 +34,7 @@ done
 if [ "$SIM" = vcs ]; then BDIR=${BDIR:-build/vcs-src/tb_soc}; RUN=./simv
 else                      BDIR=${BDIR:-build/iverilog/tb_soc}; RUN="vvp -n sim.vvp"; fi
 
-# ---------------------------------------------------------------- helpers
+# helpers
 B=$'\e[1m'; C=$'\e[36m'; G=$'\e[32m'; Y=$'\e[33m'; N=$'\e[0m'
 [ -t 1 ] || { B=; C=; G=; Y=; N=; }
 banner() { printf '\n%s== %s ==%s\n' "$B$C" "$1" "$N"; }
@@ -42,7 +42,7 @@ say()    { printf '%s%s%s\n' "$Y" "$1" "$N"; }
 cmd()    { printf '%s$ %s%s\n' "$G" "$1" "$N"; }
 pause()  { [ "${NOPAUSE:-0}" = 1 ] && return; printf '\n%s[Enter] %s%s' "$B" "$1" "$N"; read -r _; }
 
-# run tb_soc on one program from the pre-built directory; log + trace in $OUT
+# run tb_soc on one program from the pre-built dir; log and trace go to $OUT
 simrun() {  # name status cause [extra plusargs]
   local name=$1 st=$2 ca=$3; shift 3
   mkdir -p "$OUT"
@@ -57,7 +57,7 @@ need_live() {
   fi
 }
 
-# ---------------------------------------------------------------- prepare
+# prepare
 if [ "$MODE" = prepare ]; then
   banner "Preparing the demo (SIM=$SIM)"
   command -v python3 >/dev/null || { echo "python3 not found"; exit 1; }
@@ -82,7 +82,7 @@ fi
 [ "$MODE" = live ] && need_live
 SRC=$OUT; [ "$MODE" = backup ] && SRC=$BACKUP
 
-# ---------------------------------------------------------------- steps
+# steps
 step1() {
   banner "1/4  Accelerator firmware: software vs accelerator cycles"
   say "fw_acc times one 2x2 INT8 product in software (shift-add) and on the accelerator."

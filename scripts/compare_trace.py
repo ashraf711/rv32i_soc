@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
 """
-compare_trace.py -- compare an RTL commit trace (tb_soc +trace=) with the
-architectural reference model (model/rv32i_iss.py) for the same program.
+compare_trace.py -- compare an RTL commit trace (tb_soc +trace=) with model/rv32i_iss.py.
 
   python3 scripts/compare_trace.py --imem I.hex --dmem D.hex --rtl R.trace [--name N]
 
-Prints exactly one line "TEST PASSED: trace <name> ..." or
-"TEST FAILED: trace <name> ..." followed by context around the first
-mismatch. Exit status 0 on match.
+Prints one TEST PASSED/FAILED line, then context around the first mismatch.
 """
 import argparse
 import os

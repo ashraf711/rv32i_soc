@@ -3,10 +3,7 @@
 
   check_paper_numbers.py PAPER.tex [--index RESULTS_INDEX.md]
 
-Numbers inside comments, \\label/\\ref/\\cite/\\input/\\includegraphics arguments,
-hex constants and the architectural constants listed in ARCH (fixed by the
-specification, not measured) are skipped. Everything else must occur in the
-index text (commas and minus signs normalized). Exit 1 lists the offenders.
+Skips comments, labels/refs, hex values and the spec constants in ARCH. Exit 1 lists offenders.
 """
 import argparse, os, re, sys
 

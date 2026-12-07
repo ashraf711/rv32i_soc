@@ -1,21 +1,7 @@
 #!/usr/bin/env bash
-# =====================================================================
-# run_gls.sh -- gate-level simulation of the synthesized (syn) or
-# placed-and-routed (par) soc_top netlist with the SAED90 cell models
-# (UAH lab steps "post-synthesis verification" / "post-P&R verification").
-#
-#   scripts/run_gls.sh syn            # all programs in tests/programs.txt
-#   scripts/run_gls.sh par
-#   scripts/run_gls.sh par fw_acc     # one program, also dumps soc.vcd for power
-#
-# Netlists:  build/dc-syn/soc_top/output/soc_top_syn.sv
-#            build/icc-par/output/soc_top_par.v
-# Work dir:  build/vcs-post-syn/ or build/vcs-post-par/
-# Summary:   build/vcs-post-<stage>/summary.txt (copied to reports/impl/)
-# Env:       SAED90_EDK (default /apps/designlib/SAED90_EDK/SAED_EDK90nm)
-#            GLS_OPTS   extra VCS compile options, e.g. +notimingcheck
-# Needs VCS: the cell library is Synopsys-specific.
-# =====================================================================
+# run_gls.sh -- gate-level simulation of the syn or par soc_top netlist (needs VCS + SAED90).
+#   scripts/run_gls.sh syn|par [program]    # one program also dumps soc.vcd for power
+# Summary in build/vcs-post-<stage>/summary.txt; GLS_OPTS adds VCS options.
 set -u
 STAGE=${1:?usage: run_gls.sh syn|par [program]}
 ONE=${2:-}

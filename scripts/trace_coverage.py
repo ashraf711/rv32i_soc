@@ -4,10 +4,7 @@ trace_coverage.py -- functional coverage from commit traces.
 
   python3 scripts/trace_coverage.py reports/sim/programs/*.rtl.trace
 
-Reports, over all given traces: executions per RV32I mnemonic (with
-rd = x0 counts), taken / not-taken counts per branch, store byte-lane
-patterns, load lane offsets per size, and every halt cause seen. Any
-mnemonic of Table 1 that never executed is listed as a coverage hole.
+Counts mnemonics, branch outcomes, byte lanes and halt causes; lists never-run mnemonics as holes.
 """
 import collections
 import os

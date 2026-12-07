@@ -1,21 +1,14 @@
 #!/usr/bin/env python3
 """vcd_plot.py -- draw digital timing diagrams from a VCD file to PDF (no simulator).
 
-Clock and single-bit signals are drawn as step waveforms. Buses are drawn as hexagon
-segments labelled in hex. x/z values are drawn in red.
-
-Report presets (windows are picked automatically from signal events and printed):
+Report figures:
     scripts/vcd_plot.py --waves docs/report/waves --out docs/report/figures all
-    scripts/vcd_plot.py --waves docs/report/waves --out docs/report/figures soc_branch
+Ad-hoc:
+    scripts/vcd_plot.py --vcd soc.vcd --sig tb_soc.dut.clk --sig tb_soc.dut.u_acc.c:31:0=C00 \
+        --from 100 --to 220 -o out.pdf
 
-Ad-hoc use:
-    scripts/vcd_plot.py --vcd soc.vcd --sig tb_soc.dut.clk --sig tb_soc.dut.u_core.pc_q \\
-        --sig tb_soc.dut.u_acc.c:31:0=C00 --from 100 --to 220 -o out.pdf
-
-A signal spec is NAME[:MSB:LSB][=LABEL]. NAME is the full dotted hierarchical name, or any
-unique suffix of it. Times are in ns.
-
-Needs matplotlib. `make figures` runs it through `uv run --with matplotlib` by default.
+A signal is NAME[:MSB:LSB][=LABEL]; NAME may be any unique suffix. Times are in ns.
+Needs matplotlib (`make figures` uses uv).
 """
 import argparse
 import bisect
@@ -26,7 +19,7 @@ import sys
 _UNITS = {'s': 1e9, 'ms': 1e6, 'us': 1e3, 'ns': 1.0, 'ps': 1e-3, 'fs': 1e-6}
 
 
-# --------------------------------------------------------------------------- VCD parsing
+# VCD parsing
 class Vcd:
     """Header of a VCD plus value-change traces for the requested signals.
 
@@ -169,7 +162,7 @@ def to_hex(v):
     return out
 
 
-# --------------------------------------------------------------------------- signals
+# signals
 class Sig:
     def __init__(self, label, trace, width):
         self.label, self.trace, self.width = label, trace, width
@@ -197,7 +190,7 @@ def load(vcd, specs):
     return sigs
 
 
-# --------------------------------------------------------------------------- rendering
+# rendering
 def plot(sigs, t0, t1, out, title=None, clk_trace=None):
     import matplotlib
     matplotlib.use('Agg')
@@ -294,7 +287,7 @@ def plot(sigs, t0, t1, out, title=None, clk_trace=None):
     plt.close(fig)
 
 
-# --------------------------------------------------------------------------- presets
+# presets
 def clk_edges(vcd, clk):
     tr = vcd.traces([vcd.resolve(clk)])
     tr = next(iter(tr.values()))
@@ -345,8 +338,7 @@ def fig_soc_acc(waves, outdir):
     tr = vcd.traces([nb, nd, na, ns])
     t_busy = rises(tr[nb])[0]
     t_done = rises(tr[nd], t_busy)[0]
-    # STATUS reads (ACC base + 0x04), sampled mid-cycle; window ends one cycle after the
-    # first STATUS read that sees DONE
+    # window ends one cycle after the first STATUS read (ACC + 0x04) that sees DONE
     status = format(0x40000004, '032b')
     polls = [k for k in range(edge_idx(edges, t_busy), len(edges) - 1)
              if sample(tr[ns], edges[k] + 2.5) == '1' and sample(tr[na], edges[k] + 2.5) == status]
@@ -374,8 +366,7 @@ def fig_soc_branch(waves, outdir, ncyc=12):
     # per-cycle branch outcome, sampled mid-cycle: None (no branch), True/False (taken or not)
     outcome = [None if sample(tr[nib], t + 2.5) != '1' else sample(tr[nbr], t + 2.5) == '1'
                for t in edges]
-    # earliest ncyc-cycle window after reset with a taken and a not-taken branch,
-    # starting 2 cycles before its first branch
+    # first window with both a taken and a not-taken branch, from 2 cycles before it
     k_rst = edge_idx(edges, t_rst) + 1
     for i0 in range(k_rst, len(edges) - ncyc):
         w = outcome[i0 + 2:i0 + ncyc]
@@ -397,7 +388,7 @@ def fig_soc_branch(waves, outdir, ncyc=12):
 PRESETS = {'acc': fig_acc, 'soc_acc': fig_soc_acc, 'soc_branch': fig_soc_branch}
 
 
-# --------------------------------------------------------------------------- main
+# main
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('preset', nargs='*', help='acc | soc_acc | soc_branch | all')

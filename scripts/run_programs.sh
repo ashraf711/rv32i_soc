@@ -1,14 +1,7 @@
 #!/usr/bin/env bash
-# =====================================================================
-# run_programs.sh -- run every program in a list on tb_soc and, where
-# marked, compare its commit trace against the Python ISS.
-#
-# List format (tests/programs.txt), one program per line:
-#   <name> <expect_status_hex> <expect_cause_dec> <iss:yes|no>
-#   e.g.   isa_alu   1  11  yes
-#          f_ebreak  0   3  yes      (status 0 = must not write TEST_STATUS)
-# Summary: reports/sim/programs/summary_<sim>.txt ; exit status != 0 on failure.
-# =====================================================================
+# run_programs.sh -- run every program in tests/programs.txt on tb_soc, with ISS trace compare.
+# List line: <name> <expect_status_hex> <expect_cause_dec> <iss:yes|no>
+# Summary: reports/sim/programs/summary_<sim>.txt
 set -u
 SIM=${SIM:-vcs}
 RF_RESET=${RF_RESET:-1}
