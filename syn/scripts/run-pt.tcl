@@ -1,14 +1,7 @@
-# =====================================================================
-# run-pt.tcl -- PrimeTime PX power analysis of the placed-and-routed SoC
-# (UAH GCD tutorial flow). Run from build/pt-pwr/ via `make power`, which
-# first produces build/vcs-post-par/soc.vcd (gate-level simulation of a
-# workload, default fw_acc) and soc.saif (vcd2saif).
-# Output: reports/soc_top_pwr_average.rpt [, soc_top_pwr_timebased.rpt],
-#         reports/soc_top_switching.rpt, summary.txt
-# Env   : PT_TIME_BASED=1 to also run time-based analysis from the VCD
-# =====================================================================
-# Locate common.tcl via PROJ_ROOT (set by the Makefile); fall back to this
-# script's directory. PrimeTime's -f does not set [info script].
+# run-pt.tcl -- PrimeTime PX power of the routed SoC (make power, from build/pt-pwr/).
+# Activity comes from the post-P&R gate-level run of fw_acc (SAIF); PT_TIME_BASED=1 adds a VCD run.
+#
+# Find common.tcl via PROJ_ROOT; PrimeTime's -f does not set [info script].
 if {[info exists ::env(PROJ_ROOT)]} {
   source $::env(PROJ_ROOT)/syn/scripts/common.tcl
 } else {
@@ -30,7 +23,7 @@ current_design $DESIGN
 link
 read_sdc $PAR/${DESIGN}_par.sdc
 
-# ---------------- averaged mode (SAIF) ----------------
+# averaged mode (SAIF)
 set power_analysis_mode averaged
 read_saif $ACT/soc.saif -strip_path tb_soc/dut
 report_switching_activity -list_not_annotated > reports/${DESIGN}_switching.rpt
@@ -45,7 +38,7 @@ puts $fh "stage=power design=$DESIGN mode=averaged workload=$WORKLD total_power_
 close $fh
 puts "SUMMARY: [exec cat summary.txt]"
 
-# ---------------- time-based mode (VCD), optional ----------------
+# time-based mode (VCD), optional
 if {[env_or PT_TIME_BASED 0] == 1} {
   set power_analysis_mode time_based
   read_vcd $ACT/soc.vcd -strip_path tb_soc/dut

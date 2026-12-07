@@ -1,16 +1,10 @@
-# =====================================================================
-# run-fm.tcl -- Formality equivalence check, RTL vs. synthesized netlist
-# (GCD tutorial flow). Run from build/dc-syn/<DESIGN>/ after run-dc.tcl:
-#     make fm DESIGN=soc_top
-# Output: reports/<DESIGN>_formality.rpt, reports/<DESIGN>_fm_unmatched.rpt,
-#         fm_summary.txt ("stage=fm design=... status=SUCCEEDED|FAILED")
-# =====================================================================
+# run-fm.tcl -- Formality check, RTL vs synthesized netlist (make fm, after run-dc.tcl).
+# Writes reports/<DESIGN>_formality.rpt and fm_summary.txt.
 source [file join [file dirname [info script]] common.tcl]
 set DESIGN [env_or DESIGN soc_top]
 file mkdir reports
 
-# Formality resolves relative file names through search_path, so "." must be
-# on it; the DC outputs are also given by absolute path to be safe.
+# Formality resolves relative names through search_path, so "." must be on it.
 set_app_var search_path ". $DB_DIR $RTL_DIR"
 set OUT [file normalize output]
 set_app_var synopsys_auto_setup true

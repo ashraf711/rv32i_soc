@@ -1,31 +1,7 @@
-# =====================================================================
-# run-dc.tcl -- Design Compiler synthesis (UAH lab convention).
-#
-# Run from build/dc-syn/<DESIGN>/ (the Makefile does this):
-#     make syn DESIGN=soc_top CLK_NS=10
-# which executes, in build/dc-syn/soc_top:
-#     dc_shell -f <repo>/syn/scripts/run-dc.tcl
-#
-# Environment (all optional):
-#   DESIGN     soc_top | rv32i_core | acc_top        (soc_top)
-#   CLK_NS     clock period in ns                    (10.0)
-#   T_IMEM_NS  instruction-memory access budget      (1.5)
-#   T_DMEM_NS  data-memory access budget             (1.5)
-#   COMPILE    lab | ultra                           (lab = compile -map_effort medium -area_effort medium)
-#   RF_RESET   1 | 0  register-file reset            (1)
-#   LIB_CORNER, SAED90_EDK  see common.tcl
-#
-# Outputs (lab layout):
-#   reports/<DESIGN>_{timing,area,power,qor,constraints,hierarchy,resources,
-#                     reference,check_design,latches,budget}.rpt
-#   output/<DESIGN>_syn.{ddc,sv,sdc,sdf,svf}   summary.txt (one line)
-#
-# Memory budgeting (spec v1.1 sec. 11). IMEM and DMEM are outside the
-# synthesis boundary, but the single-cycle path runs through both:
-#   PC -> IMEM -> decode/RF/ALU -> DMEM -> load align -> RF
-# L = T - T_IMEM - T_DMEM is split 5% / 60% / 35% over the three in-core
-# segments. Every reported clock period is conditional on these budgets.
-# =====================================================================
+# run-dc.tcl -- Design Compiler synthesis, run from build/dc-syn/<DESIGN>/ by `make syn`.
+# Env: DESIGN, CLK_NS (10), T_IMEM_NS / T_DMEM_NS (1.5), COMPILE (lab|ultra), RF_RESET (1).
+# IMEM and DMEM sit outside the boundary but on the single-cycle path, so each gets a fixed
+# access-time budget; the rest of the period is split over the in-core segments (spec sec. 11).
 source [file join [file dirname [info script]] common.tcl]
 
 set DESIGN   [env_or DESIGN soc_top]
@@ -40,7 +16,7 @@ set F3 0.35
 
 file mkdir work reports output
 
-# ---------------- libraries (as in the lab tutorials) ----------------
+# libraries (as in the lab tutorials)
 set_app_var search_path    [concat . $DB_DIR $RTL_DIR $search_path]
 set_app_var target_library [list $DB_DIR/$TARGET_DB]
 set_app_var link_library   [list * $DB_DIR/$TARGET_DB]
@@ -50,11 +26,10 @@ define_design_lib WORK -path work
 # SVF for Formality (GCD tutorial)
 set_svf output/${DESIGN}_syn.svf
 
-# ---------------- read and elaborate ----------------
+# read and elaborate
 analyze -library WORK -format sverilog $RTL_PATHS
-# Elaborate with default parameters so the top keeps its plain name
-# (gate-level simulation instantiates "soc_top"). Only the area study
-# with RF_RESET=0 overrides the parameter.
+# Default parameters keep the plain top name that gate-level simulation expects;
+# only the RF_RESET=0 area study overrides it.
 if {$RF_RESET == 1 || $DESIGN eq "acc_top"} {
   elaborate -architecture verilog -library WORK $DESIGN
 } else {
@@ -65,7 +40,7 @@ link
 uniquify
 check_design > reports/${DESIGN}_check_design_pre.rpt
 
-# ---------------- constraints ----------------
+# constraints
 set T $CLK_NS
 set L [expr {$T - $T_IMEM - $T_DMEM}]
 if {$L <= 0} {
@@ -125,7 +100,7 @@ switch -- $DESIGN {
 set_max_area 0
 check_timing > reports/${DESIGN}_check_timing.rpt
 
-# ---------------- compile ----------------
+# compile
 if {$COMPILE eq "ultra"} {
   compile_ultra -no_autoungroup
 } else {
@@ -134,7 +109,7 @@ if {$COMPILE eq "ultra"} {
 check_design > reports/${DESIGN}_check_design.rpt
 set_svf -off
 
-# ---------------- reports (GCD tutorial set + extras) ----------------
+# reports (GCD tutorial set + extras)
 report_timing -transition_time -nets -attributes -nosplit -max_paths 10 > reports/${DESIGN}_timing.rpt
 report_timing -delay_type min -max_paths 5 -nosplit > reports/${DESIGN}_timing_hold.rpt
 report_area -nosplit -hierarchy > reports/${DESIGN}_area.rpt
@@ -170,7 +145,7 @@ puts $fh [format "stage=syn design=%s clk_ns=%.3f wns_ns=%.3f met=%s cell_area=%
 close $fh
 puts "SUMMARY: [exec cat summary.txt]"
 
-# ---------------- outputs (lab layout) ----------------
+# outputs (lab layout)
 change_names -rules verilog -hierarchy
 write -format ddc     -hierarchy -output output/${DESIGN}_syn.ddc
 write -format verilog -hierarchy -output output/${DESIGN}_syn.sv

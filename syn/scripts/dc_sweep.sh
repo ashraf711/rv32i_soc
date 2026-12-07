@@ -1,11 +1,6 @@
 #!/usr/bin/env bash
-# =====================================================================
-# dc_sweep.sh -- clock-period sweep to find the achievable clock.
-# Usage: syn/scripts/dc_sweep.sh <DESIGN> "12 10 8 7 6"   (or: make sweep)
-# Each period runs in build/dc-syn/<DESIGN>_<period>/. The table goes to
-# reports/impl/sweep_<DESIGN>.txt. The smallest period with met=yes is the
-# achievable clock under the stated memory budgets and library corner.
-# =====================================================================
+# dc_sweep.sh -- clock-period sweep (make sweep): syn/scripts/dc_sweep.sh <DESIGN> "12 10 8 7 6"
+# Table in reports/impl/sweep_<DESIGN>.txt; results hold only under the stated memory budgets.
 set -u
 DESIGN=${1:?design}
 PERIODS=${2:-"12 10 8 7 6"}

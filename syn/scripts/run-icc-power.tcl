@@ -1,12 +1,5 @@
-# =====================================================================
-# run-icc-power.tcl -- fallback power analysis in IC Compiler, for systems
-# where PrimeTime (pt_shell) does not run. Uses the routed design saved by
-# run-icc.tcl (soc_top_route), its extracted parasitics, and the same
-# switching activity (SAIF from the post-P&R gate-level run of fw_acc).
-# Run from build/pt-pwr/ via:   make power_icc
-# Output: reports/soc_top_icc_saif.rpt, reports/soc_top_icc_pwr.rpt,
-#         summary.txt ("stage=power tool=icc ...")
-# =====================================================================
+# run-icc-power.tcl -- power in IC Compiler (make power_icc), for when pt_shell does not run.
+# Uses the routed design, its parasitics and the same SAIF as run-pt.tcl.
 if {[info exists ::env(PROJ_ROOT)]} {
   source $::env(PROJ_ROOT)/syn/scripts/common.tcl
 } else {

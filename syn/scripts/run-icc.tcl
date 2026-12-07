@@ -1,19 +1,12 @@
-# =====================================================================
-# run-icc.tcl -- IC Compiler placement & routing of the synthesized SoC
-# (UAH GCD / gray-counter tutorial flow). Run from build/icc-par/:
-#     make par                (= icc_shell -shared_license -f run-icc.tcl)
-# Input : build/dc-syn/soc_top/output/soc_top_syn.{ddc,sdc}
-# Output: output/soc_top_par.{v,sdc,sbpf.max,sbpf.min}, reports/*.rpt,
-#         summary.txt, Milkyway library soc_top_LIB/
-# Env   : CORE_UTIL (default 0.6), DESIGN (default soc_top)
-# =====================================================================
+# run-icc.tcl -- IC Compiler place and route of the synthesized SoC (make par, from build/icc-par/).
+# Env: CORE_UTIL (0.6), DESIGN (soc_top). Writes output/soc_top_par.*, reports/ and summary.txt.
 source [file join [file dirname [info script]] common.tcl]
 set DESIGN    [env_or DESIGN soc_top]
 set CORE_UTIL [env_or CORE_UTIL 0.6]
 set SYN       $PROJ_ROOT/build/dc-syn/$DESIGN/output
 file mkdir reports output
 
-# ---------------- libraries ----------------
+# libraries
 set_app_var search_path    "$DB_DIR/"
 set_app_var target_library $TARGET_DB
 set_app_var link_library   "* $TARGET_DB"
@@ -28,7 +21,7 @@ read_sdc $SYN/${DESIGN}_syn.sdc
 set_tlu_plus_files -max_tluplus $TLU_MAX -min_tluplus $TLU_MIN -tech2itf_map $TECH2ITF
 save_mw_cel -as ${DESIGN}_init
 
-# ---------------- floorplan and power plan (GCD tutorial) ----------------
+# floorplan and power plan (GCD tutorial)
 create_floorplan -core_utilization $CORE_UTIL -start_first_row \
   -left_io2core 30 -bottom_io2core 30 -right_io2core 30 -top_io2core 30
 derive_pg_connection -power_net VDD -power_pin VDD -ground_net VSS -ground_pin VSS -create_ports top
@@ -42,13 +35,13 @@ synthesize_fp_rail -power_budget 1000 -voltage_supply 1.2 -target_voltage_drop 2
 commit_fp_rail
 save_mw_cel -as ${DESIGN}_fp
 
-# ---------------- placement (gray-counter tutorial) ----------------
+# placement (gray-counter tutorial)
 place_opt
 derive_pg_connection -power_net VDD -power_pin VDD -ground_net VSS -ground_pin VSS
 report_placement_utilization > reports/${DESIGN}_place_util.rpt
 save_mw_cel -as ${DESIGN}_place
 
-# ---------------- clock tree and routing (GCD tutorial) ----------------
+# clock tree and routing (GCD tutorial)
 clock_opt -only_cts -no_clock_route
 route_group -all_clock_nets -search_repair_loop 15
 report_qor > reports/${DESIGN}_cts_qor.rpt
@@ -58,8 +51,7 @@ insert_stdcell_filler -cell_with_metal SHFILL2 -connect_to_power VDD -connect_to
 route_opt -incremental -size_only
 save_mw_cel -as ${DESIGN}_route_opt
 
-# The GCD tutorial always runs route_search_repair. It is slow on a design
-# of this size, so run it only if the router still reports violations.
+# route_search_repair is slow here, so run it only if violations remain.
 redirect -variable vr0 { verify_zrt_route }
 set drc0 0
 regexp {Total number of DRCs = ([0-9]+)} $vr0 -> drc0
@@ -71,7 +63,7 @@ if {$drc0 > 0} {
 }
 save_mw_cel -as ${DESIGN}_route
 
-# ---------------- reports ----------------
+# reports
 verify_zrt_route                                  > reports/${DESIGN}_verify_route.rpt
 report_placement_utilization                      > reports/${DESIGN}_route_util.rpt
 report_qor                                        > reports/${DESIGN}_route_qor.rpt
@@ -80,7 +72,7 @@ report_timing -delay max -max_paths 10            > reports/${DESIGN}_route_setu
 report_timing -delay min -max_paths 10            > reports/${DESIGN}_route_hold.rpt
 report_power                                      > reports/${DESIGN}_route_power.rpt
 
-# ---------------- outputs ----------------
+# outputs
 change_names -rules verilog -hierarchy
 # Netlist without physical-only cells (fillers), so it simulates with saed90nm.v
 if {[catch {write_verilog -no_physical_only_cells output/${DESIGN}_par.v}]} {

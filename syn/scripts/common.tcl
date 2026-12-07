@@ -1,13 +1,5 @@
-# =====================================================================
-# common.tcl -- library locations and project paths shared by the DC,
-# Formality, ICC and PrimeTime scripts. Defaults follow the UAH CPE 427/527
-# lab tutorials on blackhawk (SAED90 EDK under /apps/designlib).
-#
-# Override with environment variables if your installation differs:
-#   SAED90_EDK   .../SAED_EDK90nm          (EDK root)
-#   LIB_CORNER   max | typ | min           (default max, as in the GCD flow)
-#   PROJ_ROOT    repository root           (set by the Makefile)
-# =====================================================================
+# common.tcl -- library and project paths shared by the DC, Formality, ICC and PT scripts.
+# Defaults follow the blackhawk lab setup; override with SAED90_EDK, LIB_CORNER (max|typ|min), PROJ_ROOT.
 
 proc env_or {name default} {
   if {[info exists ::env($name)] && $::env($name) ne ""} { return $::env($name) }
