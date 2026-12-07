@@ -1,0 +1,105 @@
+% =====================================================================
+% System block diagram (tikzpicture fragment, about 6.2 in wide).
+% Use: \input{figures/system}. Needs in the preamble:
+%   \usepackage{tikz}
+%   \usetikzlibrary{positioning,fit,calc,arrows.meta}
+% Instance and signal names follow rtl/soc_top.sv, rtl/acc_top.sv,
+% rtl/acc_mac_array.sv, rtl/rv32i_core.sv and tb/tb_soc.sv. Addresses come
+% from the rtl/soc_addr_decoder.sv header and spec v1.1 (sec. 7, 8).
+% =====================================================================
+\begin{tikzpicture}[
+    font=\scriptsize, >={Stealth[length=3.5pt]},
+    blk/.style={draw, thick, rounded corners=2pt, align=center, fill=white},
+    sub/.style={draw, align=center, font=\tiny\ttfamily, inner sep=1.5pt,
+                fill=black!6, minimum width=13.5mm, minimum height=4.2mm},
+    ext/.style={draw, thick, dashed, rounded corners=2pt, align=center, fill=black!10,
+                font=\tiny, inner sep=2.5pt},
+    sig/.style={font=\tiny\ttfamily, inner sep=1.2pt},
+    bus/.style={->, thick},
+  ]
+  % ---------------- rv32i_core u_core ---------------------------------
+  \node[sub] (dec) at (-3.35,  1.10) {u\_decoder};
+  \node[sub] (imm) at (-1.85,  1.10) {u\_imm\_gen};
+  \node[sub] (rf)  at (-3.35,  0.50) {u\_regfile};
+  \node[sub] (alu) at (-1.85,  0.50) {u\_alu};
+  \node[sub] (bc)  at (-3.35, -0.10) {u\_branch\_cmp};
+  \node[sub] (lsu) at (-1.85, -0.10) {u\_lsu};
+  \node[above=0.5mm of $(dec.north)!0.5!(imm.north)$] (coret)
+       {\textbf{rv32i\_core} \texttt{u\_core}};
+  \node[blk, fill=none, fit=(coret)(dec)(imm)(bc)(lsu), inner sep=1.5mm] (core) {};
+
+  % ---------------- reset synchronizer ---------------------------------
+  \node[blk, font=\tiny] (rst) at (-2.6, 2.75)
+       {reset synchronizer \texttt{rst\_meta\_q}\,$\to$\,\texttt{rst\_sync\_q}};
+  \draw[->] (rst.south -| core.north) -- node[sig, right] {rst\_sync\_q (also to u\_acc)} (core.north);
+
+  % ---------------- address decoder and read mux ----------------------
+  \node[blk, font=\scriptsize\ttfamily, minimum height=7mm] (adec) at (2.15, 1.05)
+       {soc\_addr\_decoder\\ u\_decode};
+  \node[blk, minimum width=15mm, minimum height=7mm] (mux) at (2.50, -0.25) {read mux};
+  \draw[bus] (core.east |- 0,1.25) -- node[sig, above] {d\_addr/we/re} (adec.west |- 0,1.25);
+  \draw[->] (core.east |- 0,1.05) -- node[sig, below] {imem\_addr} (adec.west |- 0,1.05);
+  \draw[->] (adec.west |- 0,0.78) -- node[sig, below] {d\_err, imem\_err} (core.east |- 0,0.78);
+  \draw[->] (adec.south -| mux.north) -- node[sig, right, align=left] {sel\_dmem\\ sel\_test} (mux.north);
+  \draw[bus] (mux.west) -- node[sig, above, pos=0.7] {d\_rdata} (core.east |- mux.west);
+
+  % ---------------- acc_top u_acc --------------------------------------
+  \node[blk, text width=19mm, font=\tiny] (regs) at (-2.55, -2.45)
+       {\textbf{register bank}\\
+        \texttt{CTRL STATUS A B}\\ \texttt{C00..C11 ID}\\
+        \texttt{busy\_q done\_q err\_q k\_q}};
+  \node[sub, minimum width=10mm] (pe00) at (0.85, -2.30) {u\_pe[0][0]};
+  \node[sub, minimum width=10mm] (pe01) at (2.20, -2.30) {u\_pe[0][1]};
+  \node[sub, minimum width=10mm] (pe10) at (0.85, -2.85) {u\_pe[1][0]};
+  \node[sub, minimum width=10mm] (pe11) at (2.20, -2.85) {u\_pe[1][1]};
+  \node[above=0.3mm of $(pe00.north)!0.5!(pe01.north)$, font=\tiny, align=center] (arrt)
+       {\textbf{acc\_mac\_array} \texttt{u\_array}\\ 2$\times$2 \texttt{acc\_mac\_pe}};
+  \node[draw, rounded corners=2pt, fit=(arrt)(pe00)(pe11), inner sep=1mm] (arr) {};
+  \draw[->] (regs.east |- pe00) -- node[sig, above, align=center] {a\_col\\ b\_row} (arr.west |- pe00);
+  \draw[<-] (regs.east |- pe10) -- node[sig, below] {c} (arr.west |- pe10);
+  \node[blk, fill=none, fit=(regs)(arr), inner sep=1.5mm] (accb) {};
+  \node[anchor=north, inner sep=1pt] (acct) at (accb.south)
+       {\textbf{acc\_top} \texttt{u\_acc} (0x4000\_0000, 256\,B)};
+  \node[fit=(accb)(acct), inner sep=0pt] (acc) {};
+
+  \draw[bus] (core.south -| regs.north) -- node[sig, left, align=right, pos=0.3]
+             {d\_addr[7:2], d\_wdata\\ d\_be, d\_we} (regs.north);
+  \draw[->] (accb.north -| mux.south) -- node[sig, right] {acc\_rdata} (mux.south);
+  \draw[->] (adec.south -| 1.00,0) -- node[sig, left, pos=0.78] {sel\_acc} (accb.north -| 1.00,0);
+
+  % ---------------- external data bus (shared by DMEM and test device) -
+  % the bus leaves soc_top as ports and branches in tb_soc (outside the boundary)
+  \coordinate (bx) at (4.55, 0);
+  \coordinate (rx) at (3.55, 0);
+  \coordinate (bnd) at (3.75, 0);
+  \draw[thick] (core.east |- 0,1.75) -- node[sig, above, pos=0.55]
+       {ext\_addr, ext\_wdata, ext\_be} (bx |- 0,1.75) -- (bx |- 0,-0.15);
+  \fill (bx |- 0,1.45) circle (1.1pt);
+
+  % ---------------- synthesis boundary ---------------------------------
+  \node[draw, thick, dashed, rounded corners=4pt, inner sep=2.5mm,
+        fit=(rst)(core)(adec)(mux)(acc)(bnd)] (soc) {};
+  \node[anchor=north east, align=right, font=\tiny] at (soc.north east)
+       {\textbf{\scriptsize soc\_top}\\ synthesis boundary\\ (DC / ICC netlist)};
+  \draw[<-] (rst.north) -- ++(0,0.75) node[sig, right, pos=0.85] {rst\_n};
+
+  % ---------------- outside the boundary (simulation-only models) -----
+  \node[ext, anchor=east] (imem) at (-5.45, 1.00)
+       {\textbf{sim\_imem}\\ \texttt{u\_imem}\\ IMEM 0x0000\_0000\\ 4\,KiB, fetch only};
+  \draw[bus] (core.west |- 0,1.20) -- node[sig, above, pos=0.5] {imem\_addr} (imem.east |- 0,1.20);
+  \draw[bus] (imem.east |- 0,0.80) -- node[sig, below, pos=0.5] {imem\_rdata} (core.west |- 0,0.80);
+  \node[font=\tiny, align=center, below=2mm of imem]
+       {dashed grey:\\ simulation-only\\ models in \texttt{tb\_soc}};
+
+  \node[ext, anchor=west] (dmem) at (5.75, 1.20)
+       {\textbf{sim\_dmem}\\ \texttt{u\_dmem}\\ DMEM 0x0001\_0000\\ 4\,KiB};
+  \node[ext, anchor=west] (test) at (5.75, -0.45)
+       {\textbf{sim\_test\_dev}\\ \texttt{u\_test}\\ TEST 0x4000\_1000};
+  \draw[bus] (bx |- 0,1.45) -- node[sig, above, pos=0.6] {dmem\_we} (dmem.west |- 0,1.45);
+  \draw[bus] (bx |- 0,-0.15) -- node[sig, above, pos=0.6] {test\_we} (test.west |- 0,-0.15);
+  % read data back into the mux
+  \draw[bus] (dmem.west |- 0,0.92) -- node[sig, below, pos=0.26] {dmem\_rdata}
+             (rx |- 0,0.92) |- (mux.east |- 0,0.00);
+  \draw[bus] (test.west |- 0,-0.47) -- node[sig, below, pos=0.32] {test\_rdata}
+             (mux.east |- 0,-0.47);
+\end{tikzpicture}

@@ -14,6 +14,9 @@
 # Software / vectors (only needed if programs or models change)
 #   make sw                        rebuild tests/*/{imem,dmem}.hex (needs RISC-V GCC)
 #   make vectors                   regenerate decoder/accelerator vector files
+#   make figures                   report figures in docs/report/figures/: timing diagrams from
+#                                  docs/report/waves/*.vcd and result charts from reports/
+#                                  (values checked against RESULTS_INDEX.md; PLOT_PY=python3 if it has matplotlib)
 #
 # Lint
 #   make lint                      Verilator -Wall on every RTL module
@@ -43,6 +46,7 @@ WAVES    ?= 0
 RF_RESET ?= 1
 NRAND    ?= 20
 PYTHON   ?= python3
+PLOT_PY  ?= uv run --with matplotlib python3
 PLUSARGS ?=
 
 # ---------------------------------------------------------------------
@@ -106,7 +110,7 @@ else
   $(error Unknown SIM=$(SIM); use vcs or iverilog)
 endif
 
-.PHONY: compile sim unit prog programs random all_tests sw vectors lint syn syn_all fm gls_syn par gls_par \
+.PHONY: compile sim unit prog programs random all_tests sw vectors figures lint syn syn_all fm gls_syn par gls_par \
         power power_icc impl_all sweep clean clean_impl
 
 # ---------------------------------------------------------------------
@@ -158,6 +162,10 @@ sw:
 vectors:
 	$(PYTHON) model/gen_decoder_vectors.py -o tests/vectors/decoder_vectors.hex
 	$(PYTHON) model/acc_model.py --hex tests/vectors/acc_vectors.hex
+
+figures:
+	$(PLOT_PY) scripts/vcd_plot.py --waves docs/report/waves --out docs/report/figures all
+	$(PLOT_PY) scripts/result_plots.py --out docs/report/figures all
 
 # ---------------------------------------------------------------------
 # Lint (Verilator) and synthesis (Design Compiler)

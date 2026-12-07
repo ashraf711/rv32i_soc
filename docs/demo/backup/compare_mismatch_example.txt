@@ -1,0 +1,11 @@
+# Example of a FAILING comparison, made by editing one value (r10) in a copy of the trace.
+# Not from a real RTL bug; it shows what the report looks like.
+TEST FAILED: trace f_sw_misaligned (first mismatch at commit 1 of 1062)
+        0 ISS: 00000000 5a5a6537 r10=5a5a6000
+        0 RTL: 00000000 5a5a6537 r10=5a5a6000
+>>      1 ISS: 00000004 a5a50513 r10=5a5a5a5a
+>>      1 RTL: 00000004 a5a50513 r10=5a5a5a5b
+        2 ISS: 00000008 000103b7 r7=00010000
+        2 RTL: 00000008 000103b7 r7=00010000
+        3 ISS: 0000000c 00a3a023 st 00010000 f 5a5a5a5a
+        3 RTL: 0000000c 00a3a023 st 00010000 f 5a5a5a5a

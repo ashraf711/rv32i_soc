@@ -1,0 +1,540 @@
+% =====================================================================
+%  Final report, IEEE conference format (IEEEtran, two-column).
+%  Build:  make -C docs/report/final      (pdflatex + bibtex)
+%  Every result in this paper is copied from docs/report/RESULTS_INDEX.md,
+%  which cites the log line it comes from. scripts/check_paper_numbers.py
+%  checks that rule mechanically.
+% =====================================================================
+\documentclass[conference,letterpaper]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,calc,arrows.meta}
+\graphicspath{{../figures/}}
+\newcommand{\code}[1]{\texttt{#1}}
+\def\UrlBreaks{\do\/\do-\do_\do.}
+
+\begin{document}
+
+\title{A Verified RV32I SoC with a 2$\times$2 INT8\\
+       MAC Accelerator: Design, Verification\\
+       and SAED90 Implementation}
+
+\author{\IEEEauthorblockN{Md Ashraf Hossain Ifty}
+\IEEEauthorblockA{CPE 527 Course Project\\
+Department of Electrical and Computer Engineering\\
+The University of Alabama in Huntsville, Huntsville, AL, USA}}
+
+\maketitle
+
+% ---------------------------------------------------------------------
+\begin{abstract}
+This paper presents a small system-on-chip (SoC) that pairs a single-cycle
+RV32I processor with a memory-mapped 2$\times$2 signed 8-bit (INT8)
+matrix-multiplication accelerator, together with its verification and its
+implementation in the Synopsys SAED90 educational library. A written
+specification fixes the instruction set, memory map, precise fault-and-halt
+model and register map before any RTL is written. Verification uses three
+layers: exhaustive and randomized unit testbenches (482,927 checks), 36
+directed programs, and constrained-random programs, all compared commit by
+commit against an independently written Python instruction-set simulator.
+The SoC was synthesized with Design Compiler, proven equivalent with
+Formality, simulated at gate level before and after layout, placed and routed
+with IC Compiler, and analyzed for power with switching activity from a
+real workload. At a 10~ns clock target the routed design reaches a worst
+setup slack of $-2.475$~ns with zero routing DRCs and no hold violations,
+while Design Compiler's wire-load estimate for the same constraint is
+$-66.963$~ns. The accelerator computes a 2$\times$2 product 9.3$\times$
+faster than software, but its measured cost is dominated by memory-mapped
+I/O rather than by the 2-cycle multiply-accumulate array.
+\end{abstract}
+
+\begin{IEEEkeywords}
+RISC-V, RV32I, hardware accelerator, memory-mapped I/O, functional
+verification, mutation analysis, ASIC design flow, static timing analysis.
+\end{IEEEkeywords}
+
+% ---------------------------------------------------------------------
+\section{Introduction}
+Small processors with a tightly coupled accelerator are a common pattern in
+embedded and machine-learning hardware: a general-purpose core runs the
+control code, and a fixed-function block performs the arithmetic kernel. The
+goal of this project was to build such a system end to end, from an
+architectural contract to a routed layout, and to measure what each design
+decision costs.
+
+\textbf{Scope.} The design comprises (i) a single-cycle RV32I core that
+supports all base-integer instructions except the privileged and CSR
+extensions, with a precise halt on every exception; (ii) a 2$\times$2 INT8
+output-stationary multiply-accumulate (MAC) accelerator behind a
+memory-mapped register bank; and (iii) an address decoder and read
+multiplexer. Instruction memory, data memory and a test device are
+simulation models outside the synthesis boundary.
+
+\textbf{Contributions.}
+\begin{itemize}
+\item A complete, specification-first RV32I SoC with an accelerator, in which
+      every architectural rule, including fault priority and the accelerator's
+      error behavior, is written down before implementation.
+\item A three-layer verification methodology with an independent reference
+      model, whole-state trace comparison and mutation analysis, which also
+      covers the gate-level netlists.
+\item A full Synopsys flow (DC, Formality, gate-level simulation, ICC, power),
+      including a memory-budget constraint method for a single-cycle core whose
+      critical path leaves the synthesis boundary twice.
+\item An analysis of the results: why the synthesis estimate and the routed
+      result differ so widely, which structural path
+      DC reports as critical, and why the accelerator's benefit is bounded by
+      the bus interface.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{Background}
+\textbf{RV32I.} RISC-V is an open load-store ISA~\cite{riscv-unpriv}. The
+RV32I base provides 32 general registers (\code{x0} hard-wired to zero),
+integer arithmetic, logic and shifts, conditional branches, jumps with link,
+and byte, half-word and word loads and stores. A single-cycle
+implementation~\cite{patterson-riscv} executes each instruction in one clock
+period, so its clock is bounded by the longest fetch--decode--execute--memory--write-back
+chain.
+
+\textbf{MMIO accelerators.} A memory-mapped accelerator exposes operand,
+control, status and result registers in the processor's address space; the
+processor drives it with ordinary loads and stores. The interface needs no
+new instructions, but every operand transfer, start command, status poll and
+result read is a separate bus access, which is significant when the kernel
+itself is short. Larger systems use direct memory access or custom
+instructions to amortize this cost~\cite{gemmini}.
+
+\textbf{Output-stationary MAC arrays.} Matrix multiplication
+$C=AB$ maps onto a grid of processing elements (PEs)~\cite{kung-systolic}.
+In an output-stationary dataflow~\cite{eyeriss,sze-tutorial} each PE keeps one
+partial sum $C_{ij}$ in a local accumulator while operands stream past it, so
+partial sums never move. For an $N\times N$ product, step $k$ broadcasts
+column $k$ of $A$ along the rows and row $k$ of $B$ down the columns, and the
+result is complete after $N$ steps. INT8 operands with 32-bit accumulation
+are the usual choice for quantized inference~\cite{jacob-quant,tpu}.
+
+% ---------------------------------------------------------------------
+\section{Specification and Architecture}
+\subsection{System}
+Fig.~\ref{fig:system} shows the SoC. The synthesis boundary
+(\code{soc\_top}) contains the core, a two-flop reset synchronizer, the
+address decoder with its read multiplexer, and the accelerator. The memory
+map places a 4~KiB fetch-only instruction memory at \code{0x0000\_0000}, a
+4~KiB data memory at \code{0x0001\_0000}, the 256-byte accelerator window at
+\code{0x4000\_0000} and a 256-byte simulation test device at
+\code{0x4000\_1000}. Decoding compares all 32 address bits, so no region
+aliases; any other address is an access fault.
+
+\begin{figure*}[t]
+\centering
+\input{../figures/system}
+\caption{System block diagram. Instance and signal names are those of the RTL.
+The dashed box is the synthesis boundary; IMEM, DMEM and the test device are
+simulation models in the testbench. The shared external bus leaves
+\code{soc\_top} as ports.}
+\label{fig:system}
+\end{figure*}
+
+\subsection{Core datapath}
+The core commits one instruction on every rising edge. The program counter
+drives the instruction memory combinationally; the instruction is decoded,
+the register file is read, and the ALU computes either a result or a memory
+address. The data memory is read in the same cycle, and the load-store unit
+aligns and sign-extends the loaded value before write-back. Two adders besides
+the ALU produce $PC+4$ and the branch/\code{JAL} target $PC+\mathit{imm}$; the
+\code{JALR} target reuses the ALU with bit~0 cleared. A dedicated branch
+comparator (\code{u\_branch\_cmp}) produces \code{br\_taken}, and the ALU
+shares one 33-bit adder among \code{ADD}, \code{SUB}, \code{SLT} and
+\code{SLTU}. Store data is replicated across byte lanes and selected by the
+byte enables, so no store shifter is needed.
+
+\subsection{Fault and halt model}
+The specification defines nine fault causes, numbered like RISC-V
+\code{mcause} exceptions: instruction access, illegal instruction,
+breakpoint, environment call, misaligned target, misaligned load or store,
+and load or store access fault. All checks are evaluated in the same cycle
+with a fixed priority (fetch access $>$ illegal $>$ \code{EBREAK}/\code{ECALL}
+$>$ misalignment $>$ data access). The halt is \emph{precise}: the faulting
+instruction writes no register, no memory and no MMIO register, and the core
+latches \code{halted}, \code{fault\_cause}, \code{fault\_pc} and
+\code{fault\_tval} until reset. Because the decoder's error output depends on
+the data address, the data-bus strobes are gated only by locally known
+conditions and never by that error, which avoids a combinational loop through
+the decoder.
+
+\subsection{Accelerator and register map}
+The accelerator (\code{acc\_top}) holds a register bank and a 2$\times$2 array of
+\code{acc\_mac\_pe} instances. Each PE multiplies two signed 8-bit values and
+either loads or adds the product into its 32-bit accumulator. The register map
+is: \code{CTRL} (+0x00, write \code{START}), \code{STATUS} (+0x04,
+\code{BUSY}/\code{DONE}/\code{ERR}), \code{A} and \code{B} (+0x08, +0x0C, four
+packed INT8 elements each), \code{C00}--\code{C11} (+0x10 to +0x1C, signed
+32-bit results) and a constant \code{ID} (+0x20). A \code{START} store commits
+at one edge; the array accumulates the two products on the next two edges, so
+the latency is exactly two cycles and the instruction right after the
+\code{START} store already reads \code{BUSY}=1. Writes to \code{A}, \code{B}
+or \code{START} while busy are ignored and set the sticky \code{ERR} bit;
+unused offsets inside the window read as zero and ignore writes.
+
+\subsection{Design decisions}
+Table~\ref{tab:decisions} lists the main decisions and the reason for each.
+
+\begin{table}[t]
+\caption{Design decisions and their reasons}
+\label{tab:decisions}
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.38\columnwidth}
+                >{\raggedright\arraybackslash}p{0.56\columnwidth}@{}}
+\toprule
+Decision & Reason \\
+\midrule
+Halt on faults, \code{mcause} numbering & No CSRs or traps in scope; cause codes stay compatible with a future trap unit. \\
+\code{fault\_tval} output & Every fault is self-explaining in logs and tests. \\
+Shared 33-bit ALU adder & \code{SLT}/\code{SLTU} come from carry and sign; less area than separate comparators. \\
+Separate branch comparator and $PC{+}\mathit{imm}$ adder & Keeps the ALU free for addresses and \code{JALR}; no extra ALU input mux. \\
+Store-lane replication & Byte enables select the lane; no shifter. \\
+A/B registers double as operand capture; PE accumulators are the result registers & No duplicate registers; write-blocking while busy keeps operands stable. \\
+Broadcast 2$\times$2 array & Simplest correct form for $N{=}2$; latency is exactly $N$. \\
+Full 32-bit address decode & Stray pointers fault instead of aliasing onto MMIO. \\
+Register-file reset (optional) & Deterministic simulation; reset-free variant kept as a parameter. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------
+\section{Verification Methodology}
+\textbf{Three layers.} (1) \emph{Unit testbenches} check each module against an
+independent reference: exhaustive operand sweeps where the space is small
+(every INT8 pair for the PE, every load/store size and offset for the LSU),
+directed corner cases and seeded random stimulus elsewhere, and decoder
+vectors generated by a Python decoder. (2) \emph{Program tests} run on the
+whole SoC (\code{tb\_soc}): five ISA programs with hand-computed expected
+values, 28 fault-injection programs covering every cause code and region
+boundary, an assembly accelerator test, and two C programs, one of which
+(\code{fw\_acc}) also measures speedup. (3) \emph{Constrained-random programs}
+exercise all ALU, shift, load/store, branch and jump forms with random data,
+and some of them end in a random fault.
+
+\textbf{Independent reference model.} A Python instruction-set simulator
+(ISS), written from the specification and not from the RTL, executes the same
+memory images. Its decoder was cross-checked against the GNU \code{objdump}
+disassembler, and the random-program encoder was checked against the GNU
+assembler. Accelerator results are checked against golden vectors produced by
+a separate Python model and against a SystemVerilog reference inside
+\code{tb\_acc}.
+
+\textbf{Trace comparison.} With tracing enabled, \code{tb\_soc} writes one line
+per committed instruction (PC, encoding, register write, masked store data),
+the halt cause, and finally the complete register file and data memory. A
+script requires the RTL and ISS traces to be identical. Including the final
+state matters: a write performed by a faulting instruction never appears as a
+commit, but it does change the final state. Every cycle the testbench also
+checks invariants (aligned PC, byte enables only on stores, nothing changes
+after a halt). Gate-level runs use the same programs, but they observe only
+the SoC ports.
+
+\textbf{Mutation analysis.} To measure whether the tests detect real bugs,
+realistic faults were planted in the RTL one at a time and the regression was
+rerun~\cite{demillo-hints,jia-mutation}. Examples include \code{JALR} not
+clearing bit~0, \code{LB} zero-extending, a faulting instruction still writing
+the register file, a misaligned store still being performed, the accelerator
+using $B^{T}$, and the accelerator window aliasing. The only undetected mutant
+was equivalent (writing the storage of \code{x0} while reads stay masked has no
+architectural effect). The first round missed several mutants; this led
+directly to the final-state dump and to the region-boundary and
+\code{funct3} fault tests. The per-mutant results are recorded in the project
+README; they are not logged under \code{reports/}, so no counts are reported
+here.
+
+% ---------------------------------------------------------------------
+\section{ASIC Implementation Flow}
+The flow follows the course laboratory convention with SAED90 standard
+cells~\cite{saed-edk} at the slow (\code{max}) corner. Its stages are:
+Design Compiler synthesis, Formality equivalence checking of the
+netlist against the RTL, gate-level simulation of all 36 programs on the
+synthesized netlist, IC Compiler placement, clock-tree synthesis and routing, a
+second gate-level simulation on the routed netlist, and power analysis with
+switching activity (SAIF) from the \code{fw\_acc} workload on the routed
+netlist. The gate-level simulations use zero-delay cell models.
+
+\textbf{Memory budgets.} The real single-cycle path leaves \code{soc\_top}
+twice: $PC\rightarrow$ IMEM $\rightarrow$ decode/RF/ALU $\rightarrow$ DMEM
+$\rightarrow$ align $\rightarrow$ RF. The memories are not synthesized, so each
+receives a fixed access budget, $T_\mathrm{IMEM}=T_\mathrm{DMEM}=1.5$~ns, and
+the remaining logic time $L = 7.0$~ns is split across the three in-core
+segments: PC to \code{imem\_addr} $\le 0.350$~ns, instruction to data address
+$\le 4.200$~ns, and load data to the register file $\le 2.450$~ns. These
+budgets become input and output delays on the ports. Any period reported below
+is therefore meaningful only together with this budget.
+
+\textbf{The PrimeTime issue and the ICC fallback.} The planned power step uses
+PrimeTime PX. On the lab's RHEL~9 host, \code{pt\_shell} first failed to start
+because it loaded an older Kerberos crypto library (undefined symbol
+\code{krb5int\_c\_deprecated\_enctype}). The flow works around this by
+preloading the system \code{libk5crypto}, but \code{pt\_shell} still aborted
+during the power run and left a stack-trace dump. Power was therefore computed in IC Compiler on the routed
+design, with its extracted parasitics and the same SAIF file. The power
+summary records \code{tool=icc}. The result is a SAIF-annotated
+\code{report\_power}, not a PrimeTime PX sign-off number.
+
+% ---------------------------------------------------------------------
+\section{Results}
+\subsection{Verification}
+Table~\ref{tab:verif} summarizes the regression. All nine unit testbenches
+pass with identical check counts in VCS and Icarus Verilog, all 36 programs
+pass in both simulators, and every random program matches the ISS.
+\code{c\_smoke} alone commits 15277 instructions identical to the ISS. The 20
+VCS random programs commit 11,370 instructions, 5 of them end in an intended
+fault, and the coverage report shows no holes. Lint is clean for 12 modules.
+Both gate-level simulations pass all 36 programs. Formality reports SUCCEEDED
+with 1462 passing compare points (171 ports, 1291 flip-flops) and 0 failing.
+
+\begin{table}[t]
+\caption{Verification results (seed 1)}
+\label{tab:verif}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Item & Result \\
+\midrule
+Unit testbenches (9) & 482,927 checks, 9/9 pass \\
+\quad \code{tb\_acc\_pe} / \code{tb\_lsu} / \code{tb\_decoder} & 196609 / 62005 / 41948 \\
+\quad \code{tb\_regfile} / \code{tb\_acc} / \code{tb\_imm\_gen} & 40198 / 36195 / 25020 \\
+Programs (ISA 5, fault 28, acc./C 3) & 36/36 (VCS, Icarus) \\
+Random programs vs.\ ISS & 20/20 (VCS), 40/40 (Icarus) \\
+Commits per random program (VCS) & 544--598 \\
+Gate-level (post-syn / post-route) & 36/36 / 36/36 \\
+Formality compare points & 1462 pass, 0 fail \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Synthesis and place-and-route}
+Table~\ref{tab:impl} compares the DC and ICC results at the same 10.000~ns
+constraint, and Fig.~\ref{fig:timing} plots the slack. Synthesis produces
+165135.0547~$\mu$m$^2$ of cell area with 1291 flip-flops and no latches. The
+hierarchy (Fig.~\ref{fig:area}) is dominated by the register file
+(53.4\%); the core as a whole is 79.5\% and the accelerator 18.8\%, of which
+the MAC array is 15.2\%. After routing, utilization is 59.72\%, there are 0
+routing DRCs and 0 open nets, and hold timing is met (0.267~ns). Five nets
+still violate electrical rules (2 max-transition, 5 max-capacitance).
+
+\begin{table}[t]
+\caption{Synthesis (DC) and place-and-route (ICC), $T=10$~ns, max corner}
+\label{tab:impl}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Metric & DC & ICC (routed) \\
+\midrule
+Setup WNS (ns) & $-66.963$ & $-2.475$ \\
+TNS (ns) / violating paths & $-84364.38$ / 1457 & $-1873.76$ / 1284 \\
+Critical path length (ns) & 74.31 & 6.17 \\
+Hold slack (ns) & 0.56 & 0.267 \\
+Cell area ($\mu$m$^2$) & 165135.054671 & 164170.138072 \\
+Sequential cells & 1291 & 1291 \\
+Std-cell utilization & --- & 59.72\% \\
+Routing DRCs / open nets & --- & 0 / 0 \\
+DRV nets (max-tran / max-cap) & 0 / 0 & 2 / 5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{timing_dc_vs_icc}
+\caption{Worst setup and hold slack at 10~ns: DC wire-load estimate versus
+the routed design in ICC.}
+\label{fig:timing}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{area_breakdown}
+\caption{Hierarchical cell area after synthesis (DC).}
+\label{fig:area}
+\end{figure}
+
+\subsection{Power}
+With SAIF activity from \code{fw\_acc} on the routed netlist, dynamic power is
+1.5072~mW (cell internal 556.9552~$\mu$W, net switching 950.2643~$\mu$W) and
+leakage is 749.3384~$\mu$W; the clock network accounts for 8.80\% of the
+total. SAIF annotation covered 99.98\% of nets. Per block
+(Fig.~\ref{fig:power}), the core draws 80.9\% of the total, the register file
+alone 34.9\% and the ALU 26.4\%, while the accelerator draws 7.9\% and the
+address decoder 1.1\%; top-level cells, including the clock tree, account for
+the remaining 10.1\%.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{power_breakdown}
+\caption{Power with SAIF activity from \code{fw\_acc} (routed netlist).
+(a) Dynamic versus leakage; (b) per block, with leakage converted from pW.}
+\label{fig:power}
+\end{figure}
+
+\subsection{Accelerator speedup}
+\code{fw\_acc} times one 2$\times$2 product with the test device's cycle
+counter, in software (the core has no multiplier, so it uses shift-and-add)
+and on the accelerator. Table~\ref{tab:speedup} and Fig.~\ref{fig:speedup}
+give the result: 9.3$\times$ for the all-$(-128)$ case and 8.1$\times$ for a
+random vector. Fig.~\ref{fig:wave} shows one accelerator transaction in the
+SoC: the \code{START} store, \code{BUSY} for two cycles, then \code{DONE}.
+
+\begin{table}[t]
+\caption{Cycles for one 2$\times$2 INT8 product (\code{fw\_acc}, VCS)}
+\label{tab:speedup}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Operands & Software & Accelerator & Speedup \\
+\midrule
+All elements $-128$ & 486 & 52 & 9.3$\times$ \\
+Random vector & 440 & 54 & 8.1$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{speedup}
+\caption{Software versus accelerator cycles for one 2$\times$2 INT8 product.}
+\label{fig:speedup}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.66\textwidth]{soc_acc}
+\caption{SoC waveform around one accelerator transaction (VCS,
+\code{acc\_basic}): the \code{START} store at \code{0x4000\_0000},
+\code{BUSY} for two cycles, and the two \code{STATUS} polls at
+\code{0x4000\_0004}. The window was selected automatically from signal events.}
+\label{fig:wave}
+\end{figure*}
+
+% ---------------------------------------------------------------------
+\section{Discussion}
+\textbf{The routed critical path.} The worst routed path starts at instruction
+bit \code{imem\_rdata[22]} (an $rs2$ address bit) and ends at the output strobe
+\code{test\_we}. Its logic delay is 6.17~ns: 2.36~ns to read the register
+file, 2.19~ns through the ALU operand logic and adder, and 0.75~ns in the
+address decoder that selects the test device. The endpoint is required
+5.55~ns into the cycle because the output budget reserves time for the external
+memory, so the slack is $-2.47$~ns. The core-only part of this path,
+from the port to the data address, is 5.24~ns against its 4.200~ns segment
+budget. The violation is therefore a budget violation on the
+instruction-to-data-address segment, which is exactly the
+fetch--decode--read--add chain that defines a single-cycle core. It is not
+a local design error.
+
+\textbf{Why DC's estimate was pessimistic.} DC places the worst path at
+76.16~ns of arrival, far beyond the routed arrival of 8.02~ns for the same
+constraints. In DC's report, synthesis used the \emph{enclosed} wire-load
+mode, which assigns each net the model of the hierarchy that encloses it: the
+280000 model for \code{soc\_top} and the 140000 model for the core and the
+register file. Under those models, single cells on the path take 8.51~ns
+(a \code{DELLN1X2}), 3.96~ns and 3.54~ns. Inside the branch comparator, whose
+model is 8000, the comparable cells take 0.16--0.56~ns. On the routed path, every
+cell takes 0.06--0.55~ns. These reports are consistent with wire-load models
+that greatly overestimate the net capacitance of a large flat hierarchy.
+However, the DC and ICC reports alone do not prove the cause; for example,
+they do not explain why delay cells appear on a setup-critical path.
+Re-running synthesis in topographical mode or with a smaller wire-load
+model would test the explanation.
+
+\textbf{The branch-compare-to-register-write path.} DC's worst path is
+not a datapath result path; it is a control path. It reads $rs1$ from the
+register file, passes through the branch comparator (\code{taken} at
+46.35~ns), and ends at the register file's write enable (54.43~ns) before
+reaching a register's data input. The reason is structural: \code{br\_taken}
+feeds the redirect logic; a taken redirect to a misaligned target is a
+fault; and any fault suppresses the commit that gates \code{rf\_we\_commit}.
+A branch never writes the register file, but the netlist does not know that
+these conditions are mutually exclusive, so the comparator sits on the timing
+path of every write. The precise-halt rule thus puts the comparator in series
+with write-back. Fig.~\ref{fig:branch} illustrates the root cause: the
+comparator output is evaluated every cycle and is often 1 on non-branch
+instructions; only \code{is\_branch} qualifies it. Because a branch never
+writes $rd$, the misaligned-branch term could be left out of the condition
+that gates the register-file write, which would take the comparator off this
+path without changing the architecture.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.66\textwidth]{soc_branch}
+\caption{Branch behavior in the SoC (\code{isa\_branch}). The raw comparator
+output \code{br\_taken} is evaluated every cycle, and only \code{is\_branch}
+turns it into a PC redirect. \code{rf\_we\_commit} is gated by the same
+fault and commit logic.}
+\label{fig:branch}
+\end{figure*}
+
+\textbf{MMIO overhead dominates the accelerator latency.} The array needs two
+cycles, but a product costs 52 or 54 cycles as seen by software, so 50 and 52
+cycles respectively are spent outside the MAC array. Those cycles are the bus
+traffic and code around the computation: packing and storing the
+\code{A} and \code{B} words, the \code{START} store, polling \code{STATUS},
+four result loads, and the call and loop overhead in C. The speedup
+therefore comes from removing the software multiply rather than from the
+array's parallelism. Further gains require cheaper data movement, such as wider
+transfers, double-buffered operands or DMA~\cite{gemmini}, or a larger array,
+where the fixed interface cost is amortized over more MACs.
+
+% ---------------------------------------------------------------------
+\section{Limitations}
+\begin{itemize}
+\item \textbf{Timing closure.} Neither DC nor ICC meets 10~ns, and no clock
+      period sweep was run, so no achievable frequency is claimed. The routed
+      setup report uses an ideal clock network, while the hold report uses a
+      propagated one.
+\item \textbf{Gate-level simulation} is functional (zero-delay, no SDF), and
+      it observes only the SoC ports.
+\item \textbf{Single corner and no physical sign-off.} Only the slow corner
+      was analyzed; antenna, LVS, IR-drop and electromigration were not
+      checked, and five nets still violate electrical rules.
+\item \textbf{Power} comes from IC Compiler, not PrimeTime PX, and covers a
+      single workload.
+\item \textbf{Architecture.} The core has no CSRs, traps or interrupts, so the
+      official compliance suites~\cite{riscv-arch-test}, which require trap
+      handling, were not run;
+      the ISS comparison plays their role. The ISS does not model the
+      accelerator, so the accelerator programs are self-checking.
+\item \textbf{Mutation analysis} was run by hand and is not part of the logged
+      regression.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{Conclusion and Future Work}
+A specification-first RV32I SoC with a 2$\times$2 INT8 MAC accelerator was
+designed, verified against an independent reference model with whole-state
+trace comparison, and taken through synthesis, equivalence checking,
+gate-level simulation, place-and-route and SAIF-based power analysis. The
+routed design misses 10~ns by 2.475~ns on the
+instruction-to-data-address segment. The pre-layout estimate was far more
+pessimistic, and its worst path exposes a branch-compare-to-write-enable
+dependency created by the precise-halt rule. The accelerator gives 9.3$\times$
+and 8.1$\times$ speedups that are limited by MMIO overhead. Future work
+includes a clock-period sweep and topographical synthesis, SDF-annotated
+gate-level simulation, multi-corner analysis, a pipelined core verified with
+the same trace comparison, and a scalable $N\times N$ systolic accelerator with
+operand buffering or DMA.
+
+% ---------------------------------------------------------------------
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

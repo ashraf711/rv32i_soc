@@ -1,0 +1,215 @@
+% =====================================================================
+%  10-minute talk (Beamer, 16:9, metropolis). Build: make -C docs/slides
+%  Speaker notes: speaker_notes.md (not on the slides).
+%  Numbers: only values listed in docs/report/RESULTS_INDEX.md
+%  (checked by scripts/check_paper_numbers.py during the build).
+% =====================================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme[progressbar=frametitle,numbering=fraction]{metropolis}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,calc,arrows.meta}
+\graphicspath{{../report/figures/}}
+\newcommand{\code}[1]{\texttt{#1}}
+\setbeamertemplate{frame footer}{RV32I SoC + 2$\times$2 INT8 accelerator}
+\setbeamerfont{footnote}{size=\scriptsize}
+
+\title{A Verified RV32I SoC with a 2$\times$2 INT8 MAC Accelerator}
+\subtitle{Design, verification and SAED90 implementation}
+\author{Md Ashraf Hossain Ifty}
+\institute{CPE 527 \quad The University of Alabama in Huntsville}
+\date{}
+
+\tikzset{
+  box/.style={draw, rounded corners=2pt, align=center, fill=white, minimum height=8mm,
+              font=\small, inner sep=3pt},
+  ref/.style={box, fill=mLightBrown!15},
+  res/.style={box, fill=mLightGreen!15},
+  arr/.style={-{Stealth[length=5pt]}, thick},
+}
+
+\begin{document}
+
+% 1 -----------------------------------------------------------------
+% Hand-built title frame: metropolis' \maketitle reports a 15.6 pt overfull
+% \vbox even for a one-line title in this TeX Live version.
+\begin{frame}[plain]
+\vfill
+{\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+\vspace{2mm}
+{\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}
+\vspace{3mm}
+\usebeamertemplate*{title separator}
+\vspace{6mm}
+{\usebeamerfont{author}\insertauthor\par}
+\vspace{2mm}
+{\usebeamerfont{institute}\insertinstitute\par}
+\vfill
+\end{frame}
+
+% 2 -----------------------------------------------------------------
+\begin{frame}{Problem and goal}
+\begin{itemize}
+  \item A small CPU plus a fixed-function accelerator: a common SoC pattern
+  \item Goal: build one \emph{end to end}, from specification to routed layout
+  \item Measure what each design decision costs: area, timing, power, speedup
+  \item Rule: every reported number comes from a tool log
+\end{itemize}
+\end{frame}
+
+% 3 -----------------------------------------------------------------
+\begin{frame}{System architecture}
+\centering
+\resizebox{!}{0.84\textheight}{\input{../report/figures/system}}
+\end{frame}
+
+% 4 -----------------------------------------------------------------
+\begin{frame}{Core and accelerator}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{Single-cycle RV32I core}
+\begin{itemize}
+  \item One instruction commits per clock
+  \item Precise halt on every fault, \code{mcause}-style codes
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{2$\times$2 INT8 MAC accelerator}
+\begin{itemize}
+  \item Output-stationary: each PE keeps one $C_{ij}$
+  \item MMIO registers; START $\to$ DONE in 2 cycles
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% 5 -----------------------------------------------------------------
+\begin{frame}{Verification approach}
+\centering
+\begin{tikzpicture}
+  \node[box, minimum width=34mm] (prog) at (0, 1.25) {Directed programs\\[-1pt]\footnotesize ISA, faults, C};
+  \node[box, minimum width=34mm] (rand) at (0, 0)    {Random programs\\[-1pt]\footnotesize constrained};
+  \node[box, minimum width=34mm] (unit) at (0,-1.6)  {Unit testbenches\\[-1pt]\footnotesize exhaustive + random};
+  \node[ref, minimum width=26mm] (iss) at (5.0, 1.35) {Python ISS\\[-1pt]\footnotesize independent};
+  \node[box, minimum width=26mm] (rtl) at (5.0,-0.35) {RTL\\[-1pt]\footnotesize VCS, Icarus};
+  \node[res] (cmp) at (9.0, 0.5) {Trace compare\\[-1pt]\footnotesize every commit\\[-1pt]\footnotesize + final state};
+  \node[box] (mut) at (9.0,-1.6) {Mutation analysis\\[-1pt]\footnotesize planted bugs caught?};
+  \coordinate (j) at (2.5, 0.6);
+  \draw[thick] (prog.east) -| (j);
+  \draw[thick] (rand.east) -| (j);
+  \draw[arr] (j) |- (iss.west);
+  \draw[arr] (j) |- (rtl.west);
+  \fill (j) circle (1.5pt);
+  \draw[arr] (unit.east) -| (rtl.south);
+  \draw[arr] (iss.east) -| (cmp.north);
+  \draw[arr] (rtl.east) -| (cmp.south);
+  \draw[arr, dashed] (mut.west) -| ([xshift=8mm]rtl.south);
+\end{tikzpicture}
+\end{frame}
+
+% 6 -----------------------------------------------------------------
+\begin{frame}{Verification results}
+\centering
+\begin{tabular}{@{}lr@{}}
+\toprule
+Check & Result \\
+\midrule
+Unit testbenches & 9/9 pass, 482,927 checks \\
+Directed programs (ISA, faults, C, accelerator) & 36/36 pass \\
+Random programs vs.\ ISS & 20/20 (VCS), 40/40 (Icarus) \\
+Formality: RTL vs.\ netlist & SUCCEEDED, 0 failing points \\
+Gate-level sims: post-synthesis / post-route & 36/36 / 36/36 \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+% 7 -----------------------------------------------------------------
+\begin{frame}{Implementation flow (SAED90, max corner, 10 ns)}
+\centering
+\begin{tikzpicture}[node distance=5mm]
+  \node[box] (dc)  {Design\\Compiler};
+  \node[box, right=of dc]  (fm)  {Formality};
+  \node[box, right=of fm]  (g1)  {Gate-level\\sim};
+  \node[box, right=of g1]  (icc) {IC Compiler\\P\&R};
+  \node[box, right=of icc] (g2)  {Gate-level\\sim};
+  \node[res, right=of g2]  (pw)  {Power\\(SAIF)};
+  \foreach \a/\b in {dc/fm, fm/g1, g1/icc, icc/g2, g2/pw} \draw[arr] (\a) -- (\b);
+  \node[ref, below=12mm of dc, text width=40mm] (bud)
+       {Memory budgets\\[-1pt]\footnotesize IMEM, DMEM 1.5 ns each};
+  \draw[arr] (bud) -- (dc);
+  \node[ref, below=12mm of pw.south east, anchor=north east, text width=46mm] (pt)
+       {PrimeTime PX aborted\\[-1pt]\footnotesize power computed in ICC instead};
+  \draw[arr, dashed] (pt.north -| pw) -- (pw);
+\end{tikzpicture}
+\end{frame}
+
+% 8 -----------------------------------------------------------------
+\begin{frame}{Synthesis, place \& route and power}
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & DC (synthesis) & ICC (routed) \\
+\midrule
+Setup WNS at 10 ns & $-66.963$ ns & $-2.475$ ns \\
+Hold slack & 0.56 ns & 0.267 ns \\
+Cell area ($\mu$m$^2$) & 165135.0547 & 164170.138072 \\
+Utilization / routing DRCs & --- & 59.72\,\% / 0 \\
+Power (SAIF, \code{fw\_acc}) & --- & 1.5072 mW dyn., 749.3384 $\mu$W leak. \\
+\bottomrule
+\end{tabular}
+
+\vspace{4mm}
+\small Area: core 79.5\,\% (register file 53.4\,\%), accelerator 18.8\,\%
+\end{frame}
+
+% 9 -----------------------------------------------------------------
+\begin{frame}{Accelerator speedup}
+\centering
+\includegraphics[height=0.78\textheight]{speedup}
+\end{frame}
+
+% 10 ----------------------------------------------------------------
+\begin{frame}{Key findings}
+\begin{itemize}
+  \item \textbf{Routed path:} register file $\to$ ALU $\to$ address decoder,
+        6.17 ns of logic
+  \item \textbf{DC was pessimistic:} large wire-load models;
+        $-66.963$ ns vs.\ $-2.475$ ns routed
+  \item \textbf{MMIO dominates:} the array needs 2 cycles, a product costs 52
+\end{itemize}
+\end{frame}
+
+% 11 ----------------------------------------------------------------
+\begin{frame}[fragile]{Demo: \code{make prog TEST=fw\_acc}}
+\begin{columns}[c]
+\begin{column}{0.40\textwidth}
+\footnotesize
+\begin{verbatim}
+VALUE: 0x000001e6 (486)
+VALUE: 0x00000034 (52)
+VALUE: 0x000001b8 (440)
+VALUE: 0x00000036 (54)
+cycles=18513 retired=18510
+TEST PASSED: tb_soc
+  (37034 checks, seed 1)
+\end{verbatim}
+\end{column}
+\begin{column}{0.58\textwidth}
+\includegraphics[width=\textwidth]{soc_acc}
+\end{column}
+\end{columns}
+\end{frame}
+
+% 12 ----------------------------------------------------------------
+\begin{frame}{Conclusion and next steps}
+\begin{itemize}
+  \item Specification-first SoC, verified against an independent model,
+        taken to a routed, DRC-clean layout
+  \item Next: clock-period sweep and topographical synthesis
+  \item Next: SDF-annotated gate-level simulation, more corners
+  \item Next: pipelined core; $N\times N$ systolic array with DMA
+\end{itemize}
+\end{frame}
+
+\end{document}

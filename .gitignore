@@ -22,3 +22,13 @@ docs/report/build.log
 docs/report/report.pdf
 docs/report/*.aux
 docs/report/*.log
+docs/report/final/*.log
+docs/report/final/*.bbl
+docs/report/final/*.blg
+docs/report/final/paper.pdf
+docs/slides/*.log
+docs/slides/*.nav
+docs/slides/*.snm
+docs/slides/*.toc
+docs/slides/*.vrb
+docs/slides/slides.pdf
