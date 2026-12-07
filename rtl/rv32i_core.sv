@@ -1,38 +1,6 @@
-// =====================================================================
-// rv32i_core.sv
-// Single-cycle RV32I core (spec v1.1). One instruction commits on every
-// rising clock edge until the core halts.
-//
-// Datapath (all combinational between the PC register and the RF):
-//
-//   pc_q --> imem_addr                      imem_rdata = instr
-//             |                                   |
-//             |      +----------- decoder <-------+
-//             |      |            imm_gen <-------+
-//             v      v            regfile (rs1, rs2)
-//   pc+4 adder   pc+imm adder     |      |
-//             \      |       alu_a = rs1|pc   alu_b = rs2|imm
-//              \     |                 ALU ---> dmem_addr (loads/stores)
-//               \    |                  |       LSU: be, wdata, misaligned
-//                next_pc mux <-- jalr target {alu[31:1],0}
-//                     ^             branch_cmp(rs1, rs2)
-//                     |
-//   wb mux: ALU | LSU load_data(dmem_rdata) | pc+4  --> regfile write
-//
-// Fault handling (spec sec. 5): every fault condition is evaluated in the
-// same cycle as the instruction. If any fault is present, nothing commits
-// (no RF write, no PC update, dmem_we already suppressed for local
-// faults) and halted/fault_* are latched. Priority, highest first:
-//   1 fetch access  2 illegal  3 EBREAK/ECALL  4 misaligned target /
-//   misaligned load/store  5 load/store access fault
-//
-// Loop-freedom: dmem_err is a function of dmem_addr/re/we (address
-// decoder). dmem_re/dmem_we therefore must NOT depend on dmem_err. They
-// are gated only by locally known conditions (halted, fetch fault,
-// misalignment, decoder outputs that are already 0 for illegal
-// instructions). An access-faulting store is not written because the
-// address decoder never writes an unmapped location.
-// =====================================================================
+// rv32i_core: single-cycle RV32I core (spec v1.1); one instruction commits per clock.
+// A faulting instruction commits nothing and latches cause/pc/tval (priority in spec sec. 5).
+// dmem_re/dmem_we must not depend on dmem_err, or the address decoder forms a loop.
 `default_nettype none
 
 module rv32i_core
@@ -64,17 +32,13 @@ module rv32i_core
   output logic [31:0] fault_tval
 );
 
-  // ------------------------------------------------------------------
   // Architectural state
-  // ------------------------------------------------------------------
   logic [31:0] pc_q, pc_d;
   logic        halted_q;
   logic [3:0]  cause_q;
   logic [31:0] fault_pc_q, tval_q;
 
-  // ------------------------------------------------------------------
   // Fetch and decode
-  // ------------------------------------------------------------------
   logic [31:0] instr;
   logic [4:0]  rs1_addr, rs2_addr, rd_addr;
   logic [2:0]  funct3;
@@ -101,9 +65,7 @@ module rv32i_core
   logic [31:0] imm;
   rv32i_imm_gen u_imm_gen (.instr(instr[31:7]), .sel(imm_sel), .imm(imm));
 
-  // ------------------------------------------------------------------
   // Register file
-  // ------------------------------------------------------------------
   logic [31:0] rs1_data, rs2_data, wb_data;
   logic        rf_we_commit;
 
@@ -113,9 +75,7 @@ module rv32i_core
     .we(rf_we_commit), .rd_addr, .rd_data(wb_data)
   );
 
-  // ------------------------------------------------------------------
   // Execute
-  // ------------------------------------------------------------------
   logic [31:0] alu_a, alu_b, alu_result;
   assign alu_a = alu_a_pc  ? pc_q : rs1_data;
   assign alu_b = alu_b_imm ? imm  : rs2_data;
@@ -125,9 +85,7 @@ module rv32i_core
   logic br_taken;
   rv32i_branch_cmp u_branch_cmp (.a(rs1_data), .b(rs2_data), .funct3, .taken(br_taken));
 
-  // ------------------------------------------------------------------
   // Next PC
-  // ------------------------------------------------------------------
   logic [31:0] pc_plus4, pc_plus_imm, target, next_pc;
   logic        redirect;
 
@@ -137,9 +95,7 @@ module rv32i_core
   assign target      = is_jalr ? {alu_result[31:1], 1'b0} : pc_plus_imm;
   assign next_pc     = redirect ? target : pc_plus4;
 
-  // ------------------------------------------------------------------
   // Load/store unit
-  // ------------------------------------------------------------------
   logic [3:0]  lsu_be;
   logic [31:0] lsu_wdata, load_data;
   logic        misaligned;
@@ -160,9 +116,7 @@ module rv32i_core
   assign dmem_we    = mem_we && access_ok;
   assign dmem_be    = dmem_we ? lsu_be : 4'b0000;
 
-  // ------------------------------------------------------------------
   // Write-back
-  // ------------------------------------------------------------------
   always_comb begin
     case (wb_sel)
       WB_MEM:  wb_data = load_data;
@@ -171,9 +125,7 @@ module rv32i_core
     endcase
   end
 
-  // ------------------------------------------------------------------
   // Fault detection and priority
-  // ------------------------------------------------------------------
   logic        fault;
   logic [3:0]  cause_d;
   logic [31:0] tval_d;
@@ -210,9 +162,7 @@ module rv32i_core
   assign rf_we_commit = rf_we && commit;
   assign pc_d         = commit ? next_pc : pc_q;
 
-  // ------------------------------------------------------------------
   // State registers
-  // ------------------------------------------------------------------
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
       pc_q       <= RESET_PC;

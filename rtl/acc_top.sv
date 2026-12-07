@@ -1,27 +1,6 @@
-// =====================================================================
-// acc_top.sv
-// 2x2 INT8 matrix-multiply accelerator: MMIO register bank + controller
-// + MAC array (spec v1.1 sec. 7).
-//
-// Bus: one access per cycle, combinational read, write at rising edge.
-//   sel   region selected by the SoC address decoder
-//   we    store; be = byte enables; addr = word offset (byte offset[7:2])
-//
-// Controller (no separate operand/result capture registers needed):
-//   * A/B registers are the operand capture: writes to them are blocked
-//     while BUSY, so they are stable for the whole computation.
-//   * PE accumulators are the result registers: they only change while
-//     BUSY, so C stays stable from DONE until the next accepted START.
-//
-//            START accepted                          k == N-1
-//   IDLE ------------------------> BUSY(k=0) -> ... -> BUSY(k=N-1) --> IDLE
-//   busy=0                         busy=1, en=1                       done=1
-//
-// Timing for N = 2: START store commits at edge t. Edge t+1: C <= A*0k
-// product (first=1). Edge t+2: C += second product, BUSY<=0, DONE<=1.
-// Latency = N = 2 cycles (spec bound: <= 4). The instruction right after
-// the START store already reads BUSY=1.
-// =====================================================================
+// acc_top: 2x2 INT8 matrix-multiply accelerator (MMIO registers, controller, MAC array).
+// A/B are locked while BUSY and C only changes while BUSY, so no extra capture registers.
+// Latency is N = 2 cycles after the START store (spec sec. 7).
 `default_nettype none
 
 module acc_top
@@ -43,17 +22,13 @@ module acc_top
   localparam int N  = 2;
   localparam int KW = 1;                // $clog2(N)
 
-  // ------------------------------------------------------------------
   // Registers
-  // ------------------------------------------------------------------
   logic [31:0]          a_q, b_q;
   logic                 busy_q, done_q, err_q;
   logic [KW-1:0]        k_q;
   logic [ACC_W*N*N-1:0] c;
 
-  // ------------------------------------------------------------------
   // Bus write decode
-  // ------------------------------------------------------------------
   logic wr, wr_ctrl, wr_a, wr_b, start_req, accept;
   assign wr        = sel && we;
   assign wr_ctrl   = wr && (addr == ACC_CTRL[7:2]);
@@ -127,9 +102,7 @@ module acc_top
     .a_col, .b_row, .c
   );
 
-  // ------------------------------------------------------------------
   // Read mux (no side effects)
-  // ------------------------------------------------------------------
   always_comb begin
     case (addr)
       ACC_STATUS[7:2]: rdata = {29'd0, err_q, done_q, busy_q};

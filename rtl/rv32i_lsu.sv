@@ -1,21 +1,6 @@
-// =====================================================================
-// rv32i_lsu.sv
-// Combinational load/store alignment unit.
-//
-// Store side: byte enables from size and addr[1:0]; store data is
-// REPLICATED across lanes ({4{b}} or {2{h}}) so the addressed lane
-// always carries the data without a shifter; dmem_be selects the lane.
-//
-// Load side: memory returns the full aligned word. The addressed byte or
-// halfword is shifted down to bit 0 and sign/zero extended per funct3:
-//   LB  000 sign-extend byte    LBU 100 zero-extend byte
-//   LH  001 sign-extend half    LHU 101 zero-extend half
-//   LW  010 whole word
-//
-// Misalignment (spec Table 3, causes 4/6): halfword with addr[0]=1, word
-// with addr[1:0]!=0. Bytes are always aligned. 'misaligned' is only
-// asserted for actual loads/stores.
-// =====================================================================
+// rv32i_lsu: load/store alignment.
+// Stores replicate the data across byte lanes and set byte enables; loads shift and extend.
+// 'misaligned' is set only for real loads/stores (causes 4/6).
 `default_nettype none
 
 module rv32i_lsu
@@ -45,7 +30,7 @@ module rv32i_lsu
   assign size = funct3[1:0];
   assign ofs  = addr_lo;
 
-  // ---------------- alignment ----------------
+  // alignment
   always_comb begin
     case (size)
       2'b00:   misaligned = 1'b0;
@@ -55,7 +40,7 @@ module rv32i_lsu
     misaligned = misaligned && (is_load || is_store);
   end
 
-  // ---------------- store ----------------
+  // store
   always_comb begin
     case (size)
       2'b00: begin
@@ -74,7 +59,7 @@ module rv32i_lsu
     if (!is_store) be = 4'b0000;
   end
 
-  // ---------------- load ----------------
+  // load
   assign shifted = 16'(rdata_word >> {ofs, 3'b000});
 
   always_comb begin

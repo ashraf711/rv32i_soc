@@ -1,21 +1,5 @@
-// =====================================================================
-// rv32i_branch_cmp.sv
-// Branch condition evaluation, separate from the ALU.
-//
-// The RV32I funct3 encoding is regular:
-//   funct3[2:1] = 00 -> equality, 10 -> signed <, 11 -> unsigned <
-//   funct3[0]   = 1  -> invert (BNE, BGE, BGEU)
-// so  taken = base(funct3[2:1]) ^ funct3[0].
-//
-// funct3 = 010/011 are illegal branch encodings. Here they evaluate as
-// BEQ/BNE; the decoder flags them illegal and suppresses the branch.
-//
-// Why separate from the ALU: in this single-cycle core the ALU is free
-// during a branch, so it could do the comparison with its subtractor.
-// A dedicated comparator costs area but keeps control simpler and
-// removes the ALU from the branch-decision path. Sharing the ALU is a
-// recorded optimization candidate.
-// =====================================================================
+// rv32i_branch_cmp: branch condition from funct3 (taken = base(funct3[2:1]) ^ funct3[0]).
+// Kept apart from the ALU to keep control simple; illegal funct3 values are caught by the decoder.
 `default_nettype none
 
 module rv32i_branch_cmp (

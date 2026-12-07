@@ -1,21 +1,5 @@
-// =====================================================================
-// rv32i_regfile.sv
-// 32 x 32-bit integer register file: 2 combinational read ports,
-// 1 synchronous write port. x0 is hardwired to zero.
-//
-// Timing (single-cycle core): reads reflect the state *before* the
-// current rising edge. There is no write-to-read bypass: a write at
-// edge t is visible to reads from edge t onward (i.e. the next
-// instruction). A pipelined core would need forwarding outside this
-// module.
-//
-// x0 is not stored. Writes with rd_addr==0 are dropped and reads of
-// address 0 return 0, so no flip-flops are spent on x0.
-//
-// RESET_REGS=1 (baseline, spec sec. 10): x1..x31 clear on rst_n.
-// RESET_REGS=0 removes the reset from the 992 storage flops, which
-// lets synthesis use smaller non-reset DFFs (area optimization study).
-// =====================================================================
+// rv32i_regfile: 32 x 32 register file, 2 combinational reads, 1 synchronous write.
+// x0 is not stored. RESET_REGS=0 drops the reset from x1..x31 for the area study.
 `default_nettype none
 
 module rv32i_regfile #(

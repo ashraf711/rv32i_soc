@@ -1,16 +1,5 @@
-// =====================================================================
-// soc_addr_decoder.sv
-// Full 32-bit address decode for the memory map of spec v1.1 Table 2.
-// Combinational; no aliasing. Region sizes are powers of two and
-// naturally aligned, so each test is an equality on the upper bits.
-//
-//   IMEM 0x0000_0000 +4 KiB  fetch only    (data access -> d_err)
-//   DMEM 0x0001_0000 +4 KiB
-//   ACC  0x4000_0000 +256 B
-//   TEST 0x4000_1000 +256 B  (simulation test device, outside the SoC)
-//
-// d_err is qualified by d_re | d_we so it is 0 when no access is made.
-// =====================================================================
+// soc_addr_decoder: full 32-bit decode of the memory map (spec Table 2), no aliasing.
+// IMEM 0x0000_0000, DMEM 0x0001_0000, ACC 0x4000_0000, TEST 0x4000_1000 (simulation only).
 `default_nettype none
 
 module soc_addr_decoder

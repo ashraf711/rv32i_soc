@@ -1,29 +1,5 @@
-// =====================================================================
-// rv32i_decoder.sv
-// Purely combinational instruction decoder / main control for the
-// single-cycle RV32I core. Implements the legality rules of spec v1.1
-// sec. 3.1 exactly; any encoding not listed there as executable sets
-// 'illegal'.
-//
-// Safety rule: whenever 'illegal' is set, every control output with an
-// architectural side effect (rf_we, mem_re, mem_we, is_branch, is_jal,
-// is_jalr, is_ecall, is_ebreak) is forced to 0, so a bad encoding can
-// never write state even before the core's fault gating is applied.
-//
-// Control summary
-//   opcode   rf_we wb   a_pc b_imm imm alu      other
-//   LUI      1     ALU  0    1     U   PASS_B
-//   AUIPC    1     ALU  1    1     U   ADD
-//   JAL      1     PC4  -    -     J   -        is_jal
-//   JALR     1     PC4  0    1     I   ADD      is_jalr  (target from ALU)
-//   BRANCH   0     -    -    -     B   -        is_branch (branch_cmp)
-//   LOAD     1     MEM  0    1     I   ADD      mem_re
-//   STORE    0     -    0    1     S   ADD      mem_we
-//   OP-IMM   1     ALU  0    1     I   f3/f7
-//   OP       1     ALU  0    0     -   f3/f7
-//   FENCE    0     (no-op)
-//   SYSTEM   ECALL / EBREAK only
-// =====================================================================
+// rv32i_decoder: combinational decoder and main control (legality rules of spec sec. 3.1).
+// An illegal encoding forces every side-effect output to 0, so it can never write state.
 `default_nettype none
 
 module rv32i_decoder
@@ -72,7 +48,7 @@ module rv32i_decoder
   endfunction
 
   always_comb begin
-    // ---------- defaults: a no-op that writes nothing ----------
+    // defaults: a no-op that writes nothing
     rf_we     = 1'b0;
     wb_sel    = WB_ALU;
     alu_op    = ALU_ADD;
@@ -163,7 +139,7 @@ module rv32i_decoder
       default: illegal = 1'b1;   // unknown opcode or instr[1:0] != 2'b11
     endcase
 
-    // ---------- safety: illegal encodings have no side effects ----------
+    // safety: illegal encodings have no side effects
     if (illegal) begin
       rf_we     = 1'b0;
       mem_re    = 1'b0;

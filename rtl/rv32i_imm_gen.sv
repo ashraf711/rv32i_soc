@@ -1,16 +1,5 @@
-// =====================================================================
-// rv32i_imm_gen.sv
-// Immediate generator for the five RV32I immediate formats.
-// The sign bit is always instr[31], so sign extension needs no mux on
-// the sign source: only the bit positions differ between formats.
-//
-//   I: imm[11:0]            = instr[31:20]
-//   S: imm[11:5|4:0]        = instr[31:25] | instr[11:7]
-//   B: imm[12|10:5|4:1|11]  = instr[31] | instr[30:25] | instr[11:8] | instr[7]
-//   U: imm[31:12]           = instr[31:12]
-//   J: imm[20|10:1|11|19:12]= instr[31] | instr[30:21] | instr[20] | instr[19:12]
-// B and J immediates have imm[0]=0 implicitly.
-// =====================================================================
+// rv32i_imm_gen: immediates for the I, S, B, U and J formats.
+// The sign bit is always instr[31]; only the bit positions differ.
 `default_nettype none
 
 module rv32i_imm_gen

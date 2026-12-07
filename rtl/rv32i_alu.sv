@@ -1,21 +1,5 @@
-// =====================================================================
-// rv32i_alu.sv
-// 32-bit combinational ALU for RV32I.
-//
-// ADD, SUB, SLT and SLTU share a single 33-bit adder:
-//     sum33 = {0,a} + {0, b ^ {32{inv}}} + inv,   inv = SUB|SLT|SLTU
-// For a subtraction, sum33[32] is the carry out of a + ~b + 1, which
-// is 1 exactly when a >= b (unsigned). Therefore
-//     SLTU = ~sum33[32]
-//     SLT  = (a[31] != b[31]) ? a[31] : diff[31]
-// (with equal signs a-b cannot overflow, so the sign of the difference
-// is the answer; with different signs the negative operand is smaller).
-//
-// Shifts use b[4:0] only, as RV32I requires for both register (rs2[4:0])
-// and immediate (shamt) forms. The three barrel shifters are left
-// separate for now; merging them by bit reversal is an optimization
-// candidate to evaluate with synthesis data.
-// =====================================================================
+// rv32i_alu: 32-bit combinational ALU.
+// ADD, SUB, SLT and SLTU share one 33-bit adder; shifts use b[4:0] only.
 `default_nettype none
 
 module rv32i_alu

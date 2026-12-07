@@ -1,18 +1,11 @@
-// =====================================================================
-// rv32i_pkg.sv
-// Shared constants for the RV32I core and SoC.
-// Source of truth: docs/spec_isa_mmio.tex v1.0 and the RISC-V
-// Unprivileged ISA, ch. "RV32I Base Integer Instruction Set, v2.1".
-// =====================================================================
+// rv32i_pkg: shared constants for the core and SoC (docs/spec_isa_mmio.tex).
 `default_nettype none
 
 // Not every module uses every constant; waive package-wide.
 /* verilator lint_off UNUSEDPARAM */
 package rv32i_pkg;
 
-  // ------------------------------------------------------------------
   // Major opcodes, instr[6:0]  (RISC-V base opcode map)
-  // ------------------------------------------------------------------
   localparam logic [6:0] OPC_LOAD     = 7'b000_0011;
   localparam logic [6:0] OPC_MISC_MEM = 7'b000_1111;
   localparam logic [6:0] OPC_OP_IMM   = 7'b001_0011;
@@ -25,9 +18,7 @@ package rv32i_pkg;
   localparam logic [6:0] OPC_JAL      = 7'b110_1111;
   localparam logic [6:0] OPC_SYSTEM   = 7'b111_0011;
 
-  // ------------------------------------------------------------------
   // funct3 values
-  // ------------------------------------------------------------------
   // Branches
   localparam logic [2:0] F3_BEQ  = 3'b000;
   localparam logic [2:0] F3_BNE  = 3'b001;
@@ -57,9 +48,7 @@ package rv32i_pkg;
   localparam logic [31:0] INSTR_ECALL  = 32'h0000_0073;
   localparam logic [31:0] INSTR_EBREAK = 32'h0010_0073;
 
-  // ------------------------------------------------------------------
   // ALU operation select
-  // ------------------------------------------------------------------
   typedef enum logic [3:0] {
     ALU_ADD    = 4'd0,
     ALU_SUB    = 4'd1,
@@ -74,9 +63,7 @@ package rv32i_pkg;
     ALU_PASS_B = 4'd10   // result = b (used by LUI)
   } alu_op_e;
 
-  // ------------------------------------------------------------------
   // Immediate format select
-  // ------------------------------------------------------------------
   typedef enum logic [2:0] {
     IMM_I = 3'd0,
     IMM_S = 3'd1,
@@ -85,18 +72,14 @@ package rv32i_pkg;
     IMM_J = 3'd4
   } imm_sel_e;
 
-  // ------------------------------------------------------------------
   // Write-back source select
-  // ------------------------------------------------------------------
   typedef enum logic [1:0] {
     WB_ALU = 2'd0,   // ALU result (OP, OP-IMM, LUI, AUIPC)
     WB_MEM = 2'd1,   // aligned/extended load data
     WB_PC4 = 2'd2    // link address (JAL, JALR)
   } wb_sel_e;
 
-  // ------------------------------------------------------------------
   // Fault causes (RISC-V mcause exception numbering), spec Table 3
-  // ------------------------------------------------------------------
   localparam logic [3:0] CAUSE_INSTR_MISALIGNED = 4'd0;
   localparam logic [3:0] CAUSE_INSTR_ACCESS     = 4'd1;
   localparam logic [3:0] CAUSE_ILLEGAL          = 4'd2;
@@ -107,9 +90,7 @@ package rv32i_pkg;
   localparam logic [3:0] CAUSE_STORE_ACCESS     = 4'd7;
   localparam logic [3:0] CAUSE_ECALL            = 4'd11;
 
-  // ------------------------------------------------------------------
   // Memory map, spec Table 2
-  // ------------------------------------------------------------------
   localparam logic [31:0] RESET_PC   = 32'h0000_0000;
   localparam logic [31:0] IMEM_BASE  = 32'h0000_0000;
   localparam int unsigned IMEM_BYTES = 4096;

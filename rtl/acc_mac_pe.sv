@@ -1,17 +1,5 @@
-// =====================================================================
-// acc_mac_pe.sv
-// Output-stationary multiply-accumulate processing element.
-//
-//   prod   = a * b                       (signed 8 x 8 -> 16 bit)
-//   acc_d  = (first ? 0 : acc_q) + sext(prod)      when en = 1
-//
-// 'first' restarts accumulation without a separate clear cycle: the first
-// product of a new dot product overwrites the old result. Between
-// transactions (en = 0) acc_q holds, so it doubles as the result register.
-//
-// Range: |prod| <= 128*128 = 2^14, so K products need at most
-// 16 + ceil(log2 K) bits; ACC_W = 32 is the spec's INT32 accumulator.
-// =====================================================================
+// acc_mac_pe: one multiply-accumulate element (signed 8x8 product into ACC_W bits).
+// 'first' starts a new sum without a clear cycle; acc_q holds the result between runs.
 `default_nettype none
 
 module acc_mac_pe #(

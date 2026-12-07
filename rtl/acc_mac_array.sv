@@ -1,25 +1,6 @@
-// =====================================================================
-// acc_mac_array.sv
-// N x N output-stationary MAC array computing C = A * B, one k-step per
-// cycle. PE(i,j) owns C[i][j]. In step k, column k of A is broadcast along
-// the rows (A[i][k] -> every PE in row i) and row k of B is broadcast down
-// the columns (B[k][j] -> every PE in column j):
-//
-//        B[k][0]   B[k][1]
-//          |         |
-// A[0][k]-PE00------PE01        after K = N steps:
-//          |         |            PE(i,j) = sum_k A[i][k] * B[k][j]
-// A[1][k]-PE10------PE11
-//
-// This is a broadcast (not skewed/systolic) array: N^2 multipliers, N
-// cycles per product, no operand shift registers. A skewed systolic form
-// is a long-term extension (it scales better in wiring and fan-out).
-//
-// Flat packed ports (portable across VCS, DC, Icarus, Verilator):
-//   a_col[8*i +: 8]           = A[i][k]       (signed INT8)
-//   b_row[8*j +: 8]           = B[k][j]       (signed INT8)
-//   c[ACC_W*(i*N+j) +: ACC_W] = C[i][j]       (signed)
-// =====================================================================
+// acc_mac_array: N x N output-stationary MAC array, C = A * B.
+// Each cycle, column k of A goes along the rows and row k of B down the columns;
+// PE(i,j) keeps C[i][j]. Broadcast (not systolic), so N cycles per product.
 `default_nettype none
 
 module acc_mac_array #(
