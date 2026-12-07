@@ -1,15 +1,5 @@
-// =====================================================================
-// tb_imm_gen.sv -- self-checking testbench for rv32i_imm_gen
-//
-// 1. Golden vectors: instruction words produced by the GNU assembler
-//    (riscv64-unknown-elf-as -march=rv32i, linked at 0 so branch/jump
-//    offsets are resolved) with the immediates written in the source.
-//    This is independent of any bit-slicing done by hand.
-// 2. Random round trip: draw a legal immediate, ENCODE it into an
-//    instruction (field placement written as the inverse mapping),
-//    fill all non-immediate fields with random bits, then check the
-//    generator DECODES the same value.
-// =====================================================================
+// tb_imm_gen: checks rv32i_imm_gen with assembler-built golden words and a random
+// encode/decode round trip.
 `timescale 1ns/1ps
 `default_nettype none
 
@@ -32,7 +22,7 @@ module tb_imm_gen;
     check32($sformatf("%s %s instr=0x%08h", tag, s.name(), ins), imm, exp);
   endtask
 
-  // ---- encoders: place imm bits into an instruction whose other bits are 'base'
+  // encoders: place imm bits into an instruction whose other bits are 'base'
   function automatic logic [31:0] enc_i(logic [31:0] base, logic [31:0] v);
     logic [31:0] r = base;
     r[31:20] = v[11:0];
@@ -73,7 +63,7 @@ module tb_imm_gen;
 `endif
     tb_init_seed();
 
-    // ---------------- assembler golden vectors ----------------
+    // assembler golden vectors
     apply(32'h8001_0093, IMM_I, 32'hFFFF_F800, "gas addi x1,x2,-2048");
     apply(32'h7FF1_0093, IMM_I, 32'h0000_07FF, "gas addi x1,x2,2047");
     apply(32'hFFF2_0193, IMM_I, 32'hFFFF_FFFF, "gas addi x3,x4,-1");
@@ -95,7 +85,7 @@ module tb_imm_gen;
     apply(32'h8000_006F, IMM_J, 32'hFFF0_0000, "gas jal .-1048576");
     apply(32'h0010_00EF, IMM_J, 32'h0000_0800, "gas jal .+2048");
 
-    // ---------------- random round trip ----------------
+    // random round trip
     for (int n = 0; n < N_RANDOM; n++) begin
       base = rnd();        // random opcode/rd/rs/funct bits
       v    = rnd();

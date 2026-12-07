@@ -1,8 +1,5 @@
-// =====================================================================
-// sim_dmem.sv -- SIMULATION-ONLY data memory model (not synthesized)
-// 4 KiB, word organized, combinational read, synchronous byte-enabled
-// write at the rising clock edge. Image: +dmem=<file> (optional).
-// =====================================================================
+// sim_dmem: simulation-only 4 KiB data memory (combinational read, byte-enabled write).
+// Image from +dmem=<file> (optional).
 `timescale 1ns/1ps
 `default_nettype none
 

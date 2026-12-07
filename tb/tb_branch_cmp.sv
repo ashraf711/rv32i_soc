@@ -1,8 +1,5 @@
-// =====================================================================
-// tb_branch_cmp.sv -- self-checking testbench for rv32i_branch_cmp
-// Directed boundary cases + random vectors against a per-mnemonic
-// reference (written as a case on mnemonic, not on funct3 bit fields).
-// =====================================================================
+// tb_branch_cmp: corner-value and random test of rv32i_branch_cmp.
+// The reference switches on the mnemonic, not on funct3 bits.
 `timescale 1ns/1ps
 `default_nettype none
 

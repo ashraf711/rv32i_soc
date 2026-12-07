@@ -1,9 +1,5 @@
-// =====================================================================
-// sim_imem.sv -- SIMULATION-ONLY instruction memory model (not synthesized)
-// 4 KiB, word organized, combinational read. Unloaded words are 0, which
-// decodes as an illegal instruction, so runaway execution halts quickly.
-// Image: +imem=<file> ($readmemh, one 32-bit word per line).
-// =====================================================================
+// sim_imem: simulation-only 4 KiB instruction memory, image from +imem=<file>.
+// Unloaded words read 0, which is illegal, so a runaway program halts quickly.
 `timescale 1ns/1ps
 `default_nettype none
 

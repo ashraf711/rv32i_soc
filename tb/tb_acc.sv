@@ -1,19 +1,6 @@
-// =====================================================================
-// tb_acc.sv -- bus-level self-checking testbench for acc_top
-//
-// Drives the MMIO port exactly as the core would (one access per cycle,
-// writes commit at the rising edge, reads combinational) and checks every
-// rule of spec v1.1 sec. 7:
-//   reset values, ID, RAZ/WI offsets, CTRL reads 0
-//   exact latency (BUSY the cycle after START, DONE after 2 cycles)
-//   ERR on operand write / START while BUSY, ignored writes, ERR sticky
-//   through DONE and cleared by the next accepted START
-//   read-only registers ignore writes without ERR; START needs be[0] & bit0
-//   byte-enable writes of individual A/B elements
-//   results stable after DONE; back-to-back transactions
-//   asynchronous reset in mid-transaction
-//   golden vectors from model/acc_model.py (+vectors=) and SV random
-// =====================================================================
+// tb_acc: bus-level test of acc_top against spec sec. 7.
+// Covers reset values, latency, ERR rules, byte enables, back-to-back runs, mid-run reset,
+// and the golden vectors from model/acc_model.py (+vectors=).
 `timescale 1ns/1ps
 `default_nettype none
 
@@ -36,7 +23,7 @@ module tb_acc;
 
   always #5 clk = ~clk;
 
-  // ---------------- bus tasks ----------------
+  // bus tasks
   task automatic idle();
     sel = 0; we = 0; be = 4'h0; baddr = 8'h00; wdata = 32'h0;
   endtask
@@ -66,7 +53,7 @@ module tb_acc;
     return {29'd0, err, done, busy};
   endfunction
 
-  // ---------------- reference ----------------
+  // reference
   function automatic int sx8(logic [31:0] w, int idx);
     return int'($signed(w[8*idx +: 8]));
   endfunction
@@ -117,7 +104,7 @@ module tb_acc;
     repeat (2) @(posedge clk);
     #1 rst_n = 1;
 
-    // ---------------- reset state and constant registers ----------------
+    // reset state and constant registers
     expect_reg("reset STATUS", ACC_STATUS, 32'd0);
     expect_reg("reset A",      ACC_A,      32'd0);
     expect_reg("reset B",      ACC_B,      32'd0);
@@ -128,7 +115,7 @@ module tb_acc;
     for (int o = 8'h24; o < 256; o += 4) expect_reg($sformatf("RAZ 0x%02h", o), o[7:0], 32'd0);
     expect_reg("sub-word offset reads word", 8'h23, ACC_ID_VALUE);  // addr[1:0] ignored
 
-    // ---------------- golden vectors from Python ----------------
+    // golden vectors from Python
     if (!$value$plusargs("vectors=%s", fname)) fname = "acc_vectors.hex";
     for (int i = 0; i < MAX_VEC; i++) vec[i] = 'x;
     $readmemh(fname, vec);
@@ -140,10 +127,10 @@ module tb_acc;
       run_and_check(vec[v][191:160], vec[v][159:128], $sformatf("gold%0d", v), 1'b1,
                     vec[v][127:96], vec[v][95:64], vec[v][63:32], vec[v][31:0]);
 
-    // ---------------- SV random ----------------
+    // SV random
     for (int n = 0; n < N_RAND; n++) run_and_check(rnd(), rnd(), $sformatf("rnd%0d", n));
 
-    // ---------------- results stable after DONE ----------------
+    // results stable after DONE
     run_and_check(32'h0403_0201, 32'h0807_0605, "stable");   // 19 22 43 50
     repeat (5) @(posedge clk);
     wr(ACC_A, 32'h7F7F_7F7F);   // idle operand writes must not disturb C
@@ -154,7 +141,7 @@ module tb_acc;
     expect_reg("stable C11", ACC_C11, 32'd50);
     expect_reg("stable STATUS", ACC_STATUS, status_word(0, 1, 0));
 
-    // ---------------- byte-enable element writes ----------------
+    // byte-enable element writes
     wr(ACC_A, 32'h0000_0000);
     wr(ACC_A, 32'h0000_00AA, 4'b0001);
     wr(ACC_A, 32'h0000_BB00, 4'b0010);
@@ -165,7 +152,7 @@ module tb_acc;
     wr(ACC_B, 32'h3333_4444, 4'b1100);
     expect_reg("B half lanes", ACC_B, 32'h3333_2222);
 
-    // ---------------- writes and START while BUSY ----------------
+    // writes and START while BUSY
     a0 = 32'h0102_0304; b0 = 32'hFF7F_80FE;
     wr(ACC_A, a0); wr(ACC_B, b0);
     wr(ACC_CTRL, 32'h1);                       // accepted at t
@@ -192,7 +179,7 @@ module tb_acc;
     expect_reg("ERR from B write (t+1)", ACC_STATUS, status_word(1, 0, 1));
     @(posedge clk); #1;
 
-    // ---------------- read-only and malformed writes ----------------
+    // read-only and malformed writes
     wr(ACC_CTRL, 32'h1); @(posedge clk); @(posedge clk); #1;       // clean DONE, ERR=0
     expect_reg("clean DONE", ACC_STATUS, status_word(0, 1, 0));
     wr(ACC_STATUS, 32'hFFFF_FFFF);
@@ -211,7 +198,7 @@ module tb_acc;
     @(posedge clk); #1; idle();
     expect_reg("unselected write ignored", ACC_STATUS, status_word(0, 1, 0));
 
-    // ---------------- back-to-back transactions ----------------
+    // back-to-back transactions
     wr(ACC_A, 32'h0101_0101); wr(ACC_B, 32'h0101_0101);
     wr(ACC_CTRL, 32'h1);                       // accepted at edge t
     @(posedge clk); @(posedge clk); #1;        // t+2: DONE visible
@@ -222,7 +209,7 @@ module tb_acc;
     expect_reg("back-to-back DONE", ACC_STATUS, status_word(0, 1, 0));
     expect_reg("back-to-back C11", ACC_C11, 32'd2);
 
-    // ---------------- asynchronous reset mid-transaction ----------------
+    // asynchronous reset mid-transaction
     wr(ACC_A, 32'h7F7F_7F7F); wr(ACC_B, 32'h7F7F_7F7F);
     wr(ACC_CTRL, 32'h1);
     #2 rst_n = 0;                              // between edges

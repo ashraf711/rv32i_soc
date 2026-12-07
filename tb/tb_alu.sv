@@ -1,11 +1,5 @@
-// =====================================================================
-// tb_alu.sv -- self-checking testbench for rv32i_alu
-//
-// 1. Directed known-answer vectors (hand-computed constants).
-// 2. Random vectors vs. a reference model written differently from the
-//    RTL (native signed compare, arithmetic in 64 bits, shifts by loop)
-//    so a shared misconception is unlikely to hide a bug.
-// =====================================================================
+// tb_alu: directed and random test of rv32i_alu.
+// The reference is written differently from the RTL (64-bit math, loop shifts) to avoid shared bugs.
 `timescale 1ns/1ps
 `default_nettype none
 
@@ -21,7 +15,7 @@ module tb_alu;
 
   rv32i_alu dut (.a(a), .b(b), .op(op), .result(result));
 
-  // ---------------- reference model ----------------
+  // reference model
   function automatic logic [31:0] ref_alu(alu_op_e o, logic [31:0] x, logic [31:0] y);
     logic [63:0] wide;
     logic [31:0] r;
@@ -64,7 +58,7 @@ module tb_alu;
 `endif
     tb_init_seed();
 
-    // ---------------- directed known answers ----------------
+    // directed known answers
     apply(ALU_ADD,  32'h7FFF_FFFF, 32'h0000_0001, 32'h8000_0000, "dir"); // signed overflow wraps
     apply(ALU_ADD,  32'hFFFF_FFFF, 32'h0000_0001, 32'h0000_0000, "dir"); // carry out dropped
     apply(ALU_SUB,  32'h0000_0000, 32'h0000_0001, 32'hFFFF_FFFF, "dir");
@@ -99,7 +93,7 @@ module tb_alu;
       end
     end
 
-    // ---------------- random ----------------
+    // random
     for (int n = 0; n < N_RANDOM; n++) begin
       o = op_at(rnd() % N_OPS);
       x = rand_operand();

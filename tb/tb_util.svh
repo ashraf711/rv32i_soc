@@ -1,12 +1,5 @@
-// =====================================================================
-// tb_util.svh  --  shared self-checking helpers for all testbenches.
-// `include inside a testbench module body.
-//
-// Conventions every testbench follows (scripts/regress.sh relies on them):
-//   * exactly one line "TEST PASSED: <name> ..." or "TEST FAILED: <name> ..."
-//   * +seed=<n> plusarg selects the random seed (default 1)
-//   * +define+DUMP_VCD writes <tb>.vcd for GTKWave / DVE (vcd2vpd)
-// =====================================================================
+// tb_util.svh: shared check/count/random helpers; `include inside a testbench module.
+// Every testbench prints one TEST PASSED/FAILED line and takes +seed=<n> (default 1).
 
 int unsigned n_checks = 0;
 int unsigned n_errors = 0;
@@ -14,10 +7,7 @@ int unsigned seed     = 1;
 integer      rng_state;          // state of the portable RNG below
 localparam int unsigned MAX_ERR_PRINT = 20;
 
-// Portable, reproducible RNG. $random(state) is IEEE 1364 and gives the
-// same sequence for the same seed on VCS and Icarus. ($urandom(seed) is
-// not portable: Icarus treats the argument as in/out state and leaves
-// the global stream unseeded.) All testbench randomness goes through rnd().
+// All randomness goes through rnd(): $random(state) gives the same sequence on VCS and Icarus.
 function automatic int unsigned rnd();
   return $unsigned($random(rng_state));
 endfunction
@@ -49,9 +39,7 @@ task automatic tb_finish(input string name);
   $finish;
 endtask
 
-// Random 32-bit operand biased toward corner values (~30% of draws).
-// (Lookup written as a case so that Icarus, which lacks array literals,
-//  can run the same testbenches as VCS.)
+// Random operand, ~30% corner values. A case, not an array literal, so Icarus runs it.
 function automatic logic [31:0] corner_value(int unsigned i);
   case (i % 10)
     0: return 32'h0000_0000;  1: return 32'h0000_0001;

@@ -1,15 +1,5 @@
-// =====================================================================
-// tb_decoder.sv -- self-checking testbench for rv32i_decoder
-//
-// Expected values come from the independent Python reference decoder
-// (model/gen_decoder_vectors.py -> tests/vectors/decoder_vectors.hex).
-// Side-effect outputs (rf_we, mem_*, branch/jump, ecall/ebreak, illegal)
-// are always compared; datapath selects only where they matter.
-// Extra SV-side invariant: illegal => no side-effect output asserted.
-//
-// Plusarg: +vectors=<file> (default tests/vectors/decoder_vectors.hex,
-// relative to the simulation run directory set by the Makefile).
-// =====================================================================
+// tb_decoder: checks rv32i_decoder against vectors from model/gen_decoder_vectors.py.
+// Also checks that an illegal encoding asserts no side-effect output. +vectors=<file> overrides.
 `timescale 1ns/1ps
 `default_nettype none
 

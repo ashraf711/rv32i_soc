@@ -1,16 +1,5 @@
-// =====================================================================
-// tb_lsu.sv -- self-checking testbench for rv32i_lsu
-//
-// Reference model works byte-by-byte on a little-endian memory word
-// (no shifts by lane, no replication), so it is structurally different
-// from the RTL:
-//   store: byte i is enabled  <=>  ofs <= i < ofs+size ; its value must
-//          be store_data byte (i-ofs). Disabled lanes are don't-care.
-//   load : value = bytes[ofs .. ofs+size-1] assembled LSB-first, then
-//          extended per funct3.
-// Exhaustive over funct3 x addr[1:0] x {load,store,neither}, plus random
-// data on every combination.
-// =====================================================================
+// tb_lsu: exhaustive test of rv32i_lsu over funct3 x addr[1:0] x {load, store, none}.
+// The reference works byte by byte, so it does not share the RTL's shift/replicate structure.
 `timescale 1ns/1ps
 `default_nettype none
 
@@ -61,12 +50,12 @@ module tb_lsu;
             rdata_word = rand_operand();
             #1;
             sz = size_of(funct3);
-            // ---- misalignment ----
+            // misalignment
             exp_mis = (is_load || is_store) && ((o % sz) != 0);
             check32($sformatf("mis f3=%b ofs=%0d mode=%0d", funct3, o, mode),
                     {31'd0, misaligned}, {31'd0, exp_mis});
             if ((o % sz) == 0) begin  // data is irrelevant when misaligned
-            // ---- store ----
+            // store
             exp_be = 4'b0000;
             if (is_store) begin
               for (int i = 0; i < 4; i++) if (i >= o && i < o + sz) exp_be[i] = 1'b1;
@@ -77,7 +66,7 @@ module tb_lsu;
             end
             check32($sformatf("be f3=%b ofs=%0d st=%0d", funct3, o, is_store),
                     {28'd0, be}, {28'd0, exp_be});
-            // ---- load ----
+            // load
             if (is_load) begin
               v = 32'd0;
               for (int i = 0; i < sz; i++) v[8*i +: 8] = rdata_word[8*(o+i) +: 8];

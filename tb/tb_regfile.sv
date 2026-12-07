@@ -1,14 +1,5 @@
-// =====================================================================
-// tb_regfile.sv -- self-checking testbench for rv32i_regfile
-//
-// Checks: reset clears x1..x31; x0 reads 0 and ignores writes; write at
-// edge t is visible after t and NOT before (no bypass); two independent
-// read ports; we=0 holds state; asynchronous reset mid-run.
-// Random phase: each cycle drives random read/write traffic and compares
-// both read ports against a shadow model, sampled just before the edge.
-// Parameter RESET_REGS is set via -pvalue / -P in the Makefile; the
-// reset-specific checks are skipped when RESET_REGS=0.
-// =====================================================================
+// tb_regfile: tests rv32i_regfile (reset, x0, no bypass, two read ports, mid-run reset)
+// plus random traffic against a shadow model. Reset checks are skipped when RESET_REGS=0.
 `timescale 1ns/1ps
 `default_nettype none
 
@@ -39,8 +30,7 @@ module tb_regfile;
 
   always #(T_CLK/2) clk = ~clk;
 
-  // Inputs change 2 ns after the rising edge; outputs are checked 1 ns
-  // before the next rising edge.
+  // Inputs change 2 ns after the rising edge; outputs are checked 1 ns before the next one.
   task automatic cycle_write(logic w, logic [4:0] rd, logic [31:0] d);
     @(posedge clk); #2;
     we = w; rd_addr = rd; rd_data = d;
@@ -62,7 +52,7 @@ module tb_regfile;
     tb_init_seed();
     $display("RESET_REGS = %0d", RESET_REGS);
 
-    // ---------------- reset ----------------
+    // reset
     rst_n = 1'b0; we = 1'b0; rd_addr = '0; rd_data = '0;
     rs1_addr = '0; rs2_addr = '0;
     repeat (2) @(posedge clk);
@@ -80,14 +70,14 @@ module tb_regfile;
       check_reads("after-reset");
     end
 
-    // ---------------- x0 is hardwired ----------------
+    // x0 is hardwired
     cycle_write(1'b1, 5'd0, 32'hFFFF_FFFF);
     @(posedge clk); #1;
     rs1_addr = 5'd0; rs2_addr = 5'd0; #1;
     check32("x0 after write", rs1_data, 32'd0);
     check32("x0 port2",       rs2_data, 32'd0);
 
-    // ---------------- write timing / no bypass ----------------
+    // write timing / no bypass
     @(negedge clk);
     we = 1'b1; rd_addr = 5'd5; rd_data = 32'hCAFE_F00D;
     rs1_addr = 5'd5; rs2_addr = 5'd6; #1;
@@ -100,7 +90,7 @@ module tb_regfile;
     @(posedge clk); #1;
     check32("x5 held with we=0", rs1_data, 32'hCAFE_F00D);
 
-    // ---------------- write every register, read both ports ----------------
+    // write every register, read both ports
     for (int r = 1; r < 32; r++) begin
       cycle_write(1'b1, r[4:0], {r[7:0], 8'hA5, ~r[7:0], 8'h5A});
       model[r] = {r[7:0], 8'hA5, ~r[7:0], 8'h5A};
@@ -111,7 +101,7 @@ module tb_regfile;
       check_reads("walk");
     end
 
-    // ---------------- random traffic ----------------
+    // random traffic
     for (int n = 0; n < N_RANDOM; n++) begin
       @(posedge clk); #2;
       we       = rnd() % 2;
@@ -126,7 +116,7 @@ module tb_regfile;
     end
     @(posedge clk); #2 we = 1'b0;
 
-    // ---------------- asynchronous reset mid-cycle ----------------
+    // asynchronous reset mid-cycle
     if (RESET_REGS) begin
       @(negedge clk); #1 rst_n = 1'b0;   // no clock edge involved
       #1;

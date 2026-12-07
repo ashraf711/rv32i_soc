@@ -1,10 +1,5 @@
-// =====================================================================
-// tb_acc_pe.sv -- self-checking testbench for acc_mac_pe
-// Exhaustive over all 65,536 signed INT8 pairs (first = 1), each followed
-// by an accumulate step with a random pair and a hold cycle (en = 0).
-// Reference uses 32-bit 'int' arithmetic, so 8x8 sizing/sign errors in the
-// RTL multiplier cannot be mirrored by the model.
-// =====================================================================
+// tb_acc_pe: exhaustive test of acc_mac_pe over all 65,536 INT8 pairs.
+// Each pair is followed by a random accumulate step and a hold cycle; the model uses 32-bit ints.
 `timescale 1ns/1ps
 `default_nettype none
 

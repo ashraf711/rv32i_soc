@@ -1,31 +1,7 @@
-// =====================================================================
-// tb_soc.sv -- program-level testbench: soc_top + memory models + test
-// device. Runs a program until the core halts and judges the outcome.
-//
-// Plusargs
-//   +imem=<hex> +dmem=<hex>  program images (see sw/Makefile flow)
-//   +expect_cause=<n>        expected halt cause (default 11 = ECALL)
-//   +expect_status=<hex>     expected TEST_STATUS (default 1 = pass;
-//                            0 = program must NOT write TEST_STATUS)
-//   +max_cycles=<n>          timeout (default 2,000,000)
-//   +trace=<file>            write the commit trace (format shared with
-//                            model/rv32i_iss.py; compared by
-//                            scripts/compare_trace.py)
-//   +quiet                   suppress CONSOLE output (VALUE lines are always logged)
-//
-// Gate-level mode (+define+GATE_SIM, used by scripts/run_gls.sh): the DUT is
-// a synthesized or placed-and-routed netlist, so no internal RTL names
-// exist. Only port-level checks run (halt cause, TEST_STATUS, no stores and
-// frozen imem_addr after halt); +trace is ignored. With +define+DUMP_VCD the
-// switching activity of tb_soc.dut is written to +vcd=<file> (default
-// soc.vcd) for PrimeTime power analysis.
-//
-// Built-in invariant checks in RTL mode (every cycle):
-//   * PC is word aligned
-//   * dmem byte enables are nonzero exactly when a store is issued
-//   * once halted: no RF write, no store, PC frozen, fault info frozen
-//   * the halt cause equals what the fault logic computed that cycle
-// =====================================================================
+// tb_soc: runs a program on soc_top with the memory models until the core halts.
+// Plusargs: +imem= +dmem= +expect_cause= (default 11) +expect_status= (default 1; 0 = must not write)
+// +max_cycles= +trace=<file> +quiet. RTL mode also checks invariants every cycle.
+// GATE_SIM: netlist DUT, port-level checks only; DUMP_VCD writes +vcd=<file> for power.
 `timescale 1ns/1ps
 `default_nettype none
 
@@ -41,7 +17,7 @@ module tb_soc;
   logic rst_n;
   always #5 clk = ~clk;
 
-  // ---------------- DUT and models ----------------
+  // DUT and models
   logic [31:0] imem_addr, imem_rdata, ext_addr, ext_wdata, dmem_rdata, test_rdata;
   logic [3:0]  ext_be;
   logic        dmem_we, test_we, halted;
@@ -67,7 +43,7 @@ module tb_soc;
                        .wdata(ext_wdata), .rdata(test_rdata),
                        .status_q, .status_set, .quiet);
 
-  // ---------------- configuration ----------------
+  // configuration
   int unsigned exp_cause, max_cycles;
   logic [31:0] exp_status;
   string       trace_file;
@@ -75,7 +51,7 @@ module tb_soc;
   int          trace_fd;
   bit          do_trace;
 
-  // ---------------- commit trace + invariants ----------------
+  // commit trace + invariants
   // Sampled at the falling edge: all combinational signals of the
   // instruction that commits at the next rising edge are stable.
   longint unsigned cycles, retired;
@@ -132,7 +108,7 @@ module tb_soc;
   always @(posedge halted) halt_pc_snapshot = dut.u_core.pc_q;
 `endif
 
-  // ---------------- main ----------------
+  // main
   initial begin
     logic [31:0] cause32;
     tb_init_seed();
@@ -173,8 +149,7 @@ module tb_soc;
     if (do_trace) begin
       if (halted)
         $fwrite(trace_fd, "HALT cause=%0d pc=%08x tval=%08x\n", fault_cause, fault_pc, fault_tval);
-      // Final architectural state: exposes writes by a faulting instruction,
-      // which never appear as a commit line.
+      // Final state: shows writes by a faulting instruction, which have no commit line.
 `ifndef GATE_SIM
       for (int r = 1; r < 32; r++)
         $fwrite(trace_fd, "FINAL x%0d=%08x\n", r, dut.u_core.u_regfile.regs_q[r]);

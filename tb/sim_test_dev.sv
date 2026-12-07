@@ -1,10 +1,5 @@
-// =====================================================================
-// sim_test_dev.sv -- SIMULATION-ONLY test device (spec v1.1 sec. 8)
-//   +0x00 TEST_STATUS  RW  1 = pass, other nonzero = fail code, 0 ignored
-//   +0x04 CYCLE        R   cycles since reset release
-//   +0x08 CONSOLE      W   byte lane 0 is printed as a character
-//   +0x0C VALUE        W   word is logged as "VALUE: 0x... (dec)"
-// =====================================================================
+// sim_test_dev: simulation-only test device (spec sec. 8).
+// +0x00 TEST_STATUS, +0x04 CYCLE, +0x08 CONSOLE (prints a char), +0x0C VALUE (logs a word).
 `timescale 1ns/1ps
 `default_nettype none
 
