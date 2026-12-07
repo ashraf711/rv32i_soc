@@ -33,3 +33,7 @@ docs/slides/*.toc
 docs/slides/*.vrb
 docs/slides/slides.pdf
 submission/
+
+# local assistant configuration (kept locally, not in the repository)
+CLAUDE.md
+.claude/
