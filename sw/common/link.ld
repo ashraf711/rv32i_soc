@@ -1,10 +1,5 @@
-/* =====================================================================
- * link.ld -- linker script for the RV32I SoC (spec v1.1 Table 2, sec. 9)
- *
- * Harvard memory: IMEM is fetch-only, so everything that is read with a
- * load instruction (.rodata, .data, .sdata, .bss, stack) lives in DMEM.
- * DMEM is preloaded from dmem.hex, so .data needs no copy loop (VMA=LMA).
- * ===================================================================== */
+/* link.ld -- linker script (spec Table 2, sec. 9).
+ * IMEM is fetch-only, so all loaded data (.rodata, .data, .bss, stack) lives in DMEM. */
 OUTPUT_ARCH("riscv")
 ENTRY(_start)
 

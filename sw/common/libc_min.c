@@ -1,7 +1,4 @@
-/* =====================================================================
- * libc_min.c -- the few libc routines GCC may emit calls to in a
- * freestanding build (struct copies, array initialisation).
- * ===================================================================== */
+/* libc_min.c -- the few libc routines GCC may call in a freestanding build. */
 #include <stddef.h>
 
 void *memcpy(void *dst, const void *src, size_t n)

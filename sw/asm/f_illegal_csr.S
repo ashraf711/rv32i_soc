@@ -1,7 +1,5 @@
 /* f_illegal_csr.S -- fault injection: CSR instruction (Zicsr excluded): csrrw x0, mscratch, x0.
- * Expected: halt with cause 2; TEST_STATUS never written.
- * The instructions before the fault must commit; the faulting one must
- * not (checked by trace comparison against the ISS). */
+ * Expected: halt with cause 2; TEST_STATUS never written; the faulting instruction must not commit. */
     .section .text.init, "ax"
     .globl _start
 _start:

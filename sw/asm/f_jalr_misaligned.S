@@ -1,7 +1,5 @@
 /* f_jalr_misaligned.S -- fault injection: JALR to an address with bit 1 set (link must not be written).
- * Expected: halt with cause 0; TEST_STATUS never written.
- * The instructions before the fault must commit; the faulting one must
- * not (checked by trace comparison against the ISS). */
+ * Expected: halt with cause 0; TEST_STATUS never written; the faulting instruction must not commit. */
     .section .text.init, "ax"
     .globl _start
 _start:

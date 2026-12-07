@@ -1,7 +1,5 @@
 /* f_ebreak.S -- fault injection: EBREAK.
- * Expected: halt with cause 3; TEST_STATUS never written.
- * The instructions before the fault must commit; the faulting one must
- * not (checked by trace comparison against the ISS). */
+ * Expected: halt with cause 3; TEST_STATUS never written; the faulting instruction must not commit. */
     .section .text.init, "ax"
     .globl _start
 _start:

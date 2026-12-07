@@ -1,13 +1,6 @@
-/* =====================================================================
- * c_smoke.c -- compiler-generated code on the core (no accelerator).
- * Exercises what hand-written assembly tests miss: function calls with
- * stack frames, recursion, a switch compiled to a jump table and a CRC
- * lookup table (both in .rodata, i.e. DMEM, per the linker script),
- * function pointers, struct
- * copies (memcpy), byte/halfword arrays, signed/unsigned division by
- * shifts, and .data/.bss initialisation.
- * Self-checking; also runs on the Python ISS for trace comparison.
- * ===================================================================== */
+/* c_smoke.c -- compiler-generated code on the core (no accelerator).
+ * Covers what hand-written tests miss: calls, recursion, jump tables and .rodata in DMEM,
+ * function pointers, struct copies, and .data/.bss setup. Also compared against the ISS. */
 #include <stdint.h>
 #include "soc.h"
 

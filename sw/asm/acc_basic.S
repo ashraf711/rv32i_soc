@@ -1,13 +1,6 @@
-/* acc_basic.S -- CPU-visible accelerator behaviour at instruction level.
- * Because the core is single-cycle, instruction n+1 executes exactly one
- * cycle after instruction n, so the documented 2-cycle latency is directly
- * observable:
- *   sw START   (edge t)       -> next lw STATUS sees BUSY=1, DONE=0
- *   a write in cycle t+1 sees BUSY; a status read in cycle t+1 shows
- *   BUSY, any read from cycle t+2 on shows DONE
- * Also: ID register, byte writes (sb) into A, ERR on write while BUSY,
- * ERR sticky through DONE and cleared by the next START, RAZ offsets,
- * sub-word loads (lb/lhu) from MMIO. */
+/* acc_basic.S -- accelerator behaviour as seen by instructions.
+ * The core is single-cycle, so the 2-cycle latency is visible: the lw right after START sees BUSY.
+ * Also checks ID, byte writes, ERR rules, RAZ offsets and sub-word MMIO loads. */
 #include "test_macros.S"
 #define ACC 0x40000000
     .section .text.init, "ax"

@@ -1,7 +1,5 @@
 /* f_fetch_imem_end.S -- fault injection: jump to 0x00001000 (first word past IMEM).
- * Expected: halt with cause 1; TEST_STATUS never written.
- * The instructions before the fault must commit; the faulting one must
- * not (checked by trace comparison against the ISS). */
+ * Expected: halt with cause 1; TEST_STATUS never written; the faulting instruction must not commit. */
     .section .text.init, "ax"
     .globl _start
 _start:

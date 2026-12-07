@@ -1,6 +1,5 @@
-/* isa_branch.S -- all six branches, taken and not taken, signed vs unsigned
- * disagreement, backward loop, and a NOT-taken branch whose target is
- * misaligned (must not fault). */
+/* isa_branch.S -- all six branches taken and not taken, signed vs unsigned, a backward
+ * loop, and a not-taken branch to a misaligned target (must not fault). */
 #include "test_macros.S"
 
 /* BR_T: branch must be taken; BR_N: must fall through */

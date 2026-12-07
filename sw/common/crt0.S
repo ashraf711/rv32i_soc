@@ -1,9 +1,5 @@
-/* =====================================================================
- * crt0.S -- C runtime start-up for the RV32I SoC (spec v1.1 sec. 9)
- *   sp = 0x0001_1000, zero .bss, call main(),
- *   TEST_STATUS = (ret == 0) ? 1 : (0x8000_0000 | ret), then ECALL.
- * No gp setup: programs are linked with --no-relax, so gp is unused.
- * ===================================================================== */
+/* crt0.S -- C start-up (spec sec. 9): set sp, clear .bss, call main, write TEST_STATUS, ECALL.
+ * No gp setup: programs are linked with --no-relax. */
     .section .text.init, "ax"
     .globl _start
 _start:

@@ -1,7 +1,5 @@
 /* f_illegal_op_f7.S -- fault injection: OP funct7=0100000 with funct3=001 (no such instruction).
- * Expected: halt with cause 2; TEST_STATUS never written.
- * The instructions before the fault must commit; the faulting one must
- * not (checked by trace comparison against the ISS). */
+ * Expected: halt with cause 2; TEST_STATUS never written; the faulting instruction must not commit. */
     .section .text.init, "ax"
     .globl _start
 _start:

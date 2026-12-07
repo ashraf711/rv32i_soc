@@ -1,7 +1,5 @@
 /* f_load_acc_hole.S -- fault injection: LW from 0x40000100 (just past the 256 B accelerator window).
- * Expected: halt with cause 5; TEST_STATUS never written.
- * The instructions before the fault must commit; the faulting one must
- * not (checked by trace comparison against the ISS). */
+ * Expected: halt with cause 5; TEST_STATUS never written; the faulting instruction must not commit. */
     .section .text.init, "ax"
     .globl _start
 _start:

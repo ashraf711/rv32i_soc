@@ -1,6 +1,4 @@
-/* =====================================================================
- * soc.h -- register map and helpers for C firmware (spec v1.1)
- * ===================================================================== */
+/* soc.h -- register map and helpers for C firmware (spec v1.1). */
 #ifndef SOC_H
 #define SOC_H
 #include <stdint.h>

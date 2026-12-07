@@ -1,14 +1,6 @@
-/* =====================================================================
- * test_macros.S -- self-checking helpers for assembly tests.
- *
- * Register conventions inside tests: t6 = scratch for expected values,
- * gp = id of the current check (reported on failure). Tests must not
- * use gp or t6 for their own data.
- *
- *   CHECK  reg, expected, id   fail with id if reg != expected
- *   TEST_PASS                  TEST_STATUS = 1, ECALL
- *   fail handler               TEST_STATUS = 0xBAD00000 | id, ECALL
- * ===================================================================== */
+/* test_macros.S -- self-checking helpers for assembly tests.
+ * CHECK reg, expected, id fails with id; TEST_PASS writes TEST_STATUS = 1 and runs ECALL.
+ * Tests must not use gp (check id) or t6 (scratch) for their own data. */
 #define TEST_STATUS_ADDR 0x40001000
 
 .macro CHECK reg, val, id

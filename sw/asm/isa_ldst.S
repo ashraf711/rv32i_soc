@@ -1,6 +1,5 @@
-/* isa_ldst.S -- byte/halfword/word loads and stores in every legal lane,
- * sign/zero extension, byte-enable isolation of neighbouring bytes,
- * negative offsets, and loads into x0. */
+/* isa_ldst.S -- loads and stores of every size and lane, sign/zero extension, byte-enable
+ * isolation, negative offsets, and loads into x0. */
 #include "test_macros.S"
     .section .text.init, "ax"
     .globl _start
