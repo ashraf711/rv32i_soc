@@ -1,43 +1,8 @@
-# =====================================================================
-# RV32I SoC + 2x2 INT8 MAC accelerator -- top-level flow
-#
-# Simulation (SIM=vcs is the default; SIM=iverilog is a free pre-check)
-#   make unit                      all module-level unit tests
-#   make sim TB=tb_alu [SEED=n]    one unit test
-#   make prog TEST=isa_alu         run one program on the SoC (tb_soc)
-#   make programs                  all programs in tests/programs.txt
-#                                  (+ commit-trace comparison against the ISS)
-#   make random [NRAND=20 SEED=1]  random-program regression vs the ISS
-#   make all_tests                 unit + programs + random
-#   options: WAVES=1 (VCD dump), RF_RESET=0, PLUSARGS="..."
-#
-# Software / vectors (only needed if programs or models change)
-#   make sw                        rebuild tests/*/{imem,dmem}.hex (needs RISC-V GCC)
-#   make vectors                   regenerate decoder/accelerator vector files
-#   make figures                   report figures in docs/report/figures/: timing diagrams from
-#                                  docs/report/waves/*.vcd and result charts from reports/
-#                                  (values checked against RESULTS_INDEX.md; PLOT_PY=python3 if it has matplotlib)
-#
-# Lint
-#   make lint                      Verilator -Wall on every RTL module
-#
-# ASIC implementation flow (UAH lab convention; needs the Synopsys tools:
-#   source /apps/synopsys2023/synopsys2023.bashrc)
-#   make syn  [DESIGN=soc_top] [CLK_NS=10]  1 Design Compiler   -> build/dc-syn/<design>
-#   make fm   [DESIGN=soc_top]              2 Formality (RTL vs netlist)
-#   make gls_syn                            3 post-synthesis gate-level simulation
-#   make par                                4 IC Compiler place & route -> build/icc-par
-#   make gls_par                            5 post-P&R gate-level simulation
-#   make power [POWER_TEST=fw_acc]          6 PrimeTime PX power      -> build/pt-pwr
-#   make power_icc                          6' fallback: power in ICC if pt_shell fails
-#   make impl_all                           steps 1-6 in order for soc_top
-#   make syn_all                            synthesize soc_top, rv32i_core, acc_top
-#   make sweep DESIGN=soc_top PERIODS="12 10 8 6"   clock-period sweep
-#   Results are copied to reports/impl/ (kept in git; used by the report).
-#
-#   make clean                     simulation builds only
-#   make clean_impl                implementation work directories (build/dc-syn, ...)
-# =====================================================================
+# Top-level flow for the RV32I SoC + 2x2 INT8 MAC accelerator (README.md lists every target).
+#   Simulation (SIM=vcs default, SIM=iverilog): unit, sim TB=, prog TEST=, programs, random, all_tests, lint
+#   Sources: sw, vectors, figures
+#   ASIC flow: syn -> fm -> gls_syn -> par -> gls_par -> power (or impl_all); syn_all, sweep
+#   clean, clean_impl
 
 SIM      ?= vcs
 TB       ?= tb_alu
@@ -49,9 +14,7 @@ PYTHON   ?= python3
 PLOT_PY  ?= uv run --with matplotlib python3
 PLUSARGS ?=
 
-# ---------------------------------------------------------------------
 # Sources (dependency order)
-# ---------------------------------------------------------------------
 PKG      := rtl/rv32i_pkg.sv
 CORE_RTL := rtl/rv32i_alu.sv rtl/rv32i_branch_cmp.sv rtl/rv32i_imm_gen.sv \
             rtl/rv32i_regfile.sv rtl/rv32i_decoder.sv rtl/rv32i_lsu.sv \
@@ -113,9 +76,7 @@ endif
 .PHONY: compile sim unit prog programs random all_tests sw vectors figures lint syn syn_all fm gls_syn par gls_par \
         power power_icc impl_all sweep clean clean_impl
 
-# ---------------------------------------------------------------------
 # Simulation
-# ---------------------------------------------------------------------
 compile:
 	@mkdir -p $(BUILD) reports/sim
 	$(COMPILE)
@@ -127,8 +88,7 @@ sim: compile
 unit:
 	@SIM=$(SIM) SEED=$(SEED) scripts/regress.sh $(UNIT_TESTS)
 
-# One program on the SoC. Expectations default to a clean pass; the
-# programs list supplies STATUS/CAUSE for fault-injection tests.
+# One program on the SoC; fault tests pass STATUS/CAUSE (see tests/programs.txt).
 TEST   ?= isa_alu
 STATUS ?= 1
 CAUSE  ?= 11
@@ -153,9 +113,7 @@ random:
 all_tests:
 	@SIM=$(SIM) scripts/run_all.sh
 
-# ---------------------------------------------------------------------
 # Software and vectors
-# ---------------------------------------------------------------------
 sw:
 	$(MAKE) -C sw
 
@@ -167,18 +125,14 @@ figures:
 	$(PLOT_PY) scripts/vcd_plot.py --waves docs/report/waves --out docs/report/figures all
 	$(PLOT_PY) scripts/result_plots.py --out docs/report/figures all
 
-# ---------------------------------------------------------------------
 # Lint (Verilator) and synthesis (Design Compiler)
-# ---------------------------------------------------------------------
 lint:
 	@for m in $(basename $(notdir $(filter-out $(PKG),$(ALL_RTL)))); do \
 	  verilator --lint-only -Wall $(ALL_RTL) --top-module $$m \
 	    && echo "lint clean: $$m" || exit 1; \
 	done
 
-# ---------------------------------------------------------------------
 # ASIC implementation flow (DC -> Formality -> GLS -> ICC -> GLS -> PT)
-# ---------------------------------------------------------------------
 DESIGN     ?= soc_top
 CLK_NS     ?= 10.0
 POWER_TEST ?= fw_acc

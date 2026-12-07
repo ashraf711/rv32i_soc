@@ -1,15 +1,5 @@
-# =====================================================================
-# sw/Makefile -- build test programs into ../tests/<name>/{imem,dmem}.hex
-#
-#   make            build every assembly test (asm/*.S) and C program (c/*.c)
-#   make NAME       build one program, e.g. make isa_alu
-#   make clean
-#
-# Requires a RISC-V GNU toolchain with rv32i/ilp32 multilib (libgcc):
-#   CROSS=riscv64-unknown-elf-   (default; riscv32-unknown-elf- also works)
-# Pre-built images are committed under ../tests, so the toolchain is only
-# needed when programs are changed.
-# =====================================================================
+# sw/Makefile -- build test programs into ../tests/<name>/{imem,dmem}.hex (make, make NAME, make clean).
+# Needs a RISC-V GCC with rv32i/ilp32 multilib (CROSS=riscv64-unknown-elf-); images are prebuilt.
 CROSS   ?= riscv64-unknown-elf-
 CC      := $(CROSS)gcc
 OBJDUMP := $(CROSS)objdump
@@ -29,14 +19,14 @@ CPROG   := $(basename $(notdir $(wildcard c/*.c)))
 .PHONY: all clean $(ASM) $(CPROG)
 all: $(ASM) $(CPROG)
 
-# ---- assembly tests: self-contained, provide their own _start ----
+# assembly tests: self-contained, provide their own _start
 $(ASM): %: $(OUT)/%/imem.hex
 $(OUT)/%/imem.hex: asm/%.S include/test_macros.S common/link.ld
 	@mkdir -p $(OUT)/$*
 	$(CC) $(ASFLAGS) -T common/link.ld -Wl,--no-relax -o $(OUT)/$*/prog.elf $< $(LIBS)
 	$(call finish,$*)
 
-# ---- C programs: crt0 + minimal libc + program ----
+# C programs: crt0 + minimal libc + program
 $(CPROG): %: $(OUT)/%/imem.hex
 c/fw_acc.c: include/acc_vectors.h
 include/acc_vectors.h: ../model/acc_model.py
@@ -47,7 +37,7 @@ $(OUT)/%/imem.hex: c/%.c common/crt0.S common/libc_min.c common/link.ld include/
 	    common/crt0.S common/libc_min.c $< $(LIBS)
 	$(call finish,$*)
 
-# ---- ELF -> hex, disassembly, byte-order check against objdump ----
+# ELF -> hex, disassembly, byte-order check against objdump
 define finish
 	$(OBJDUMP) -d -M no-aliases,numeric $(OUT)/$(1)/prog.elf > $(OUT)/$(1)/prog.dis
 	$(PYTHON) ../scripts/elf2hex.py $(OUT)/$(1)/prog.elf $(OUT)/$(1)
